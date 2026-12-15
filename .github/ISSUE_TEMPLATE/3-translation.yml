@@ -1,0 +1,14 @@
+name: Çeviri · Translation
+description: Bir çeviriyi düzelt ya da yeni bir dil ekle · Fix a translation or add a language
+labels: [translation]
+body:
+  - type: input
+    attributes:
+      label: Dil · Language
+      placeholder: Zazaki, Kurmancî, Kiswahili…
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Ne değişmeli? · What should change?
+      description: "Yanlış metin → doğrusu. Ya da yeni dil dosyasını buraya ekle. · Wrong text → right text. Or attach a new language file."

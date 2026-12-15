@@ -76,6 +76,15 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 
 `focus` is milliseconds of focused time (pauses removed). Sessions with `adj` are manual +/- corrections.
 
+## 5b. Newer parts
+
+- **Blocks** (`BLX`): items the person can add to the main screen from Extra → Blocks. A block is either a layout id hidden or shown through `S.settings.layout.hid`, or a setting (`set:`). New users start with only the timer and today's list. `suggPick()` offers one hidden block now and then after a session; `S.settings.sugg` remembers what was declined.
+- **Accessibility** (`applyA11y()`): `fs` (text size %), `font` (`lexend` | `atk` | `sys`), `lh`, `hc`, `rm`, `noGoal`. Screen reader announcements go through `say()` into the `#sr` live region. Goal-free mode routes every target shown on screen through `tView()` / `eView()`.
+- **Languages**: `L` holds Turkish and English. Other languages live in `lang/<code>.json` with the keys from `L`; missing keys fall back to English. Placeholders are `{0}`, `{1}`; a key ending in `N` is the variant without a target. Right-to-left codes are in `RTL`.
+- **Safety net**: `snap()` writes a daily snapshot to IndexedDB (`flowy` → `snaps`, last 14 days). Restoring goes through `importJson()`, which only adds and never deletes. If `localStorage` can't be parsed, the raw text is kept under `akis.broken.<time>` and the newest snapshot is loaded.
+- **Updates**: `APP_VER` in `index.html` and `version.json` in the repo. `sw.js` serves from its cache and only refreshes when the page sends `update`. Each release also goes into `versions/<APP_VER>.html`.
+- **Needs and feelings** (`NV`): optional; stored on a session as `nvc: {need, feel, met, unmet, why}`.
+
 ## 6. Compatibility and size
 
 - A generated block between `/*compat:light-dark*/` and `/*/compat*/` gives older browsers (before 2024) the same colors without `light-dark()`. If you change theme colors, update that block too (or regenerate it from the `light-dark()` rules).
@@ -85,6 +94,7 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 ## 7. Testing checklist
 
 - Open the file in a browser, start and stop a block, check the break suggestion.
-- Switch language (Settings → Look) and check that your new texts appear in both.
+- Switch language (Settings → Look) and check that your new texts appear in Turkish and English. Try one right-to-left language (Arabic) too.
+- Turn on a few accessibility settings and check that nothing overlaps at 150% text size.
 - Reload the page: data should still be there.
 - Try both light and dark mode.

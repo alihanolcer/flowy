@@ -1,0 +1,12 @@
+name: Fikir · Idea
+description: Flowy'ye eklenmesini istediğin bir şey · Something you'd like Flowy to have
+labels: [idea]
+body:
+  - type: textarea
+    attributes:
+      label: Fikrin ne? · What's your idea?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Hangi ihtiyacına yardım eder? · Which need of yours would it help with?

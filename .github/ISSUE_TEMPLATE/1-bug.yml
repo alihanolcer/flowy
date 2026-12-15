@@ -1,0 +1,16 @@
+name: Hata · Bug
+description: Bir şey beklediğin gibi çalışmadı · Something didn't work as you expected
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: Ne oldu? · What happened?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Ne olmasını bekliyordun? · What did you expect?
+  - type: input
+    attributes:
+      label: Cihaz ve tarayıcı · Device and browser
+      placeholder: iPhone 15, Safari · Windows 11, Chrome

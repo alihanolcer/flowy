@@ -1,0 +1,13 @@
+name: Erişilebilirlik · Accessibility
+description: Bir şey zor geldi ya da yardımcı teknolojiyle çalışmadı · Something was hard to use or didn't work with assistive technology
+labels: [accessibility]
+body:
+  - type: textarea
+    attributes:
+      label: Ne zor geldi? · What was hard?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Cihaz ve yardımcı teknoloji · Device and assistive technology
+      placeholder: iPhone, VoiceOver · Windows, NVDA · Android, büyük yazı
