@@ -1,6 +1,8 @@
-# Supabase setup (for forks)
+# Supabase setup
 
-Flowy's optional sync uses one table. Run this once in your Supabase project (SQL Editor), then put your Project URL and publishable key into `SB_URL` and `SB_KEY` in `index.html`.
+Flowy has no shared server. Anyone who wants sync connects their own free Supabase project. The app has a built-in wizard for this (Settings → My data). These are the same steps by hand.
+
+Flowy's sync uses one table. Run this once in your project's SQL Editor, then paste your Project URL and publishable key into Flowy under Settings → My data.
 
 ```sql
 create table public.flowy_docs (
@@ -19,4 +21,6 @@ revoke all on public.flowy_docs from anon;
 grant select, insert, update, delete on public.flowy_docs to authenticated;
 ```
 
-Also set **Authentication → URL Configuration → Site URL** to where you host Flowy. Never put a secret / service_role key in the page.
+Also set **Authentication → URL Configuration → Site URL** to where you host Flowy. After you create your own account, turn off **Authentication → Sign In / Providers → Allow new users to sign up**, so nobody else can open an account on your project. Never put a secret / service_role key in the page.
+
+Study rooms use Supabase Realtime broadcast on the host's project. Nothing in a room is stored. Someone who joins from a link connects to the host's project for that room only.

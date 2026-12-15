@@ -27,7 +27,7 @@ Flowy ileri sayan bir çalışma sayacı. Durdurduğunda, ne kadar çalıştığ
 
 ### Kayıtların
 
-Kayıtların varsayılan olarak yalnızca kendi cihazında durur. Hesap açarsan cihazların arasında eşitlenir. Sunucuda herkes yalnızca kendi kayıtlarını görebilir. Uçtan uca şifrelemeyi açarsan sunucuda sadece şifreli hali durur. Parolayı unutursan sunucudaki kopya açılamaz, cihazındaki kopya kalır.
+Kayıtların varsayılan olarak yalnızca kendi cihazında durur. Flowy'de ortak bir sunucu yok: senkron istersen uygulamadaki sihirbazla kendi ücretsiz Supabase sunucunu yaklaşık 5 dakikada kurarsın. Böylece kayıtlarını senden başka kimse, Flowy'yi yapan kişi de dahil, göremez. Uçtan uca şifrelemeyi açarsan sunucuda sadece şifreli hali durur. Parolayı unutursan sunucudaki kopya açılamaz, cihazındaki kopya kalır.
 
 ### Kendine göre değiştir
 
@@ -60,7 +60,7 @@ Flowy is a study timer that counts up. When you stop, it suggests a break based 
 
 ### Your data
 
-By default your data stays only on your own device. Create an account and it syncs across your devices. On the server, everyone can see only their own data. Turn on end-to-end encryption and the server only holds the encrypted form. If you forget the passphrase, the server copy can't be opened, and the copy on your device stays.
+By default your data stays only on your own device. Flowy has no shared server: if you want sync, the in-app wizard helps you set up your own free Supabase server in about 5 minutes. That way nobody but you can see your data, not even the person who made Flowy. Turn on end-to-end encryption and the server only holds the encrypted form. If you forget the passphrase, the server copy can't be opened, and the copy on your device stays.
 
 ### Make it your own
 
