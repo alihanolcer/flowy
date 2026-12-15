@@ -32,12 +32,14 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 | `#v-ayar` | Settings, split into sections with an icon sub-nav (`data-sec`, `data-ico`) |
 | `/* texts */` | `const L = { key: ['Türkçe', 'English'] }` and `t(key)` |
 | `/* state */` | `fresh()`, default tasks `DEF`, `fix()`, `migrate()`, `save()`, helpers like `targetOn()`, `focusOn()`, `breakFor()` |
-| `/* sound & signals */` | `chime()` (WebAudio tones) and `signal()` (sound, banner, notification per event) |
+| `/* sound & signals */` | `chime()` (WebAudio tones) and `signal()` (sound, banner, notification, vibration per event; settings in `S.settings.sig`) |
 | `/* look */` | Theme decorations `DECO`, theme list `SKINS`, `applySkin()`, custom-color theme |
 | `/* views */` | `render*()` functions for each screen, `barHTML()` for progress bars |
 | `/* phone */`, `/* mac app */` | iPhone Shortcut helper, desktop app hooks (only active inside Claude) |
 | `/* e2e */`, `/* sync */` | Optional encryption and cloud sync. **Only active when the page runs inside Claude** (`window.claude` exists). In the downloaded file they are inactive and harmless. |
-| `/* export / import */` | JSON/CSV backup and import, text report |
+| `/* export / import */` | JSON/CSV backup and import |
+| `report()`, `repOpt()` | Customizable report (sections, task filter, txt / Markdown / CSV), options in `S.settings.rep` |
+| `/* layout */` | `LAY` registry: show/hide/reorder tabs and blocks (`S.settings.layout`). `ADV` list: items hidden unless "Advanced settings" is on (`S.settings.adv`) |
 | `/* events */` | One delegated click handler: buttons use `data-act="name"` and are handled in a long `if / else if` chain |
 
 ## 4. How to do common changes
