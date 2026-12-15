@@ -1,81 +1,59 @@
-# Flowy 🌈
+# Flowy
 
-**Flowy, ne kadar süre odaklandığını ölçen sakin bir çalışma zamanlayıcısı.**
-Sayaç ileri sayar. Sen durdurunca, ne kadar çalıştıysan ona göre bir mola önerir. Başarıyı "kaç sayfa bitirdim" diye değil, "kaç dakika gerçekten odaklandım" diye ölçer.
+Flowy is a study timer that counts up. When you stop, it suggests a break based on how long you worked. It tracks minutes of focus per task, not pages or checkboxes.
 
-*English below.* 👇
+English below.
 
----
+Open it in a browser: https://alihanolcer.github.io/flowy/
 
 ## Ne yapar?
 
-- ⏱️ **İleri sayan sayaç:** 25 dakikada zorla durmazsın, akıştaysan devam edersin.
-- ☕ **Hak edilmiş mola:** Ne kadar uzun çalıştıysan mola o kadar uzun olur.
-- 🎯 **Günlük ve haftalık hedefler:** Her görev için dakika hedefi. Fazladan çalıştığın süre ayrı renkte parlar.
-- 🗓️ **Hafta düzeni:** Gün gün plan, ders saatleri, ECTS'den tahmini çalışma süresi.
-- 📝 **Ne yaptım?:** Her bloğun sonunda kısa bir not. İstediğin tarih aralığı için rapor alabilirsin.
-- 🧠 **Park et:** Aklına takılan düşünceyi yaz, işine dön.
-- 🎨 **Temalar:** Rüzgâr, gökkuşağı, gece, orman, ya da kendi renklerin.
-- 🇹🇷 / 🇬🇧 Türkçe ve İngilizce.
+- Sayaç ileri sayar. 25. dakikada seni durdurmaz.
+- Durduğunda, ne kadar çalıştıysan ona göre bir mola önerir.
+- Her görev için günlük ve haftalık dakika hedefi koyarsın. Hedefi aşan süre ayrı renkte görünür.
+- Hafta düzeninde gün gün plan, ders saatleri ve ECTS'den tahmini çalışma süresi var.
+- Her bloğun sonunda ne yaptığını bir cümleyle yazabilirsin. İstediğin tarih aralığı için rapor alırsın (metin, Markdown ya da CSV).
+- Çalışırken aklına gelen bir şeyi "park et" kutusuna yazıp işine dönersin.
+- Birkaç tema, kendi renklerin, Türkçe ve İngilizce.
 
-## Hemen dene
+## Kurulum yok
 
-1. Bu sayfadaki **`index.html`** dosyasını indir (dosyaya tıkla, sağ üstte ⬇️ simgesi).
-2. Çift tıkla, tarayıcında açılır.
-3. Bitti. İnternet gerekmez, kurulum yok, hesap yok.
+`index.html` dosyasını indirip çift tıkla. İnternet, hesap ya da kurulum gerekmez. Kayıtların kendi tarayıcında durur ve hiçbir yere gönderilmez. Yedek için: Ayarlar → Kayıt ve yedek → JSON indir.
 
-Kayıtların **sadece kendi tarayıcında** durur. Kimseye gönderilmez. Yedek almak için: Ayarlar → Kayıt ve yedek → JSON indir.
+## Cihazlar arası eşitleme (isteğe bağlı)
 
-Ya da kurulum yapmadan tarayıcıdan aç: **https://alihanolcer.github.io/flowy/**
+Ayarlar → Gelişmiş ayarlar → Kayıt ve yedek → Hesap aç. Giriş yaparsan telefonla bilgisayar arasında kayıtların eşitlenir.
 
-### Cihazlar arası eşitleme (isteğe bağlı) 🔄
+Sunucuda herkes yalnızca kendi satırlarını görebilir (Supabase Row Level Security). Uçtan uca şifrelemeyi açarsan kayıtlar cihazından çıkmadan senin parolanla şifrelenir ve sunucuda sadece şifreli hali durur. Parolayı unutursan sunucudaki kopya açılamaz, cihazındaki kopya kalır. Giriş yapmazsan hiçbir şey gönderilmez.
 
-Ayarlar → Kayıt ve yedek → **Hesap aç / Giriş yap**. Telefonla bilgisayar arasında kayıtların eşitlenir.
+## Kendine göre değiştirmek
 
-- Sunucuda her kullanıcı **yalnızca kendi** satırlarını görebilir (Supabase Row Level Security).
-- **Uçtan uca şifrelemeyi** açarsan kayıtlar cihazından çıkmadan senin parolanla şifrelenir; sunucuda sadece şifreli hali durur. Parolayı unutursan sunucudaki kopya açılamaz, cihazındaki kopya kalır.
-- Giriş yapmazsan hiçbir şey hiçbir yere gönderilmez.
+Flowy tek bir dosya, bu yüzden bir yapay zekâ asistanıyla değiştirmesi kolay. `index.html` ile `AI-GUIDE.md` dosyalarını sohbete yükle ve ne istediğini düz bir dille yaz. Örnek istekler:
 
-## Kendine göre değiştir (kod bilmeden) 🛠️
+- "Varsayılan görevleri Anatomi, Fizyoloji ve İngilizce yap."
+- "Mor tonlarında sakin bir tema ekle."
+- "Mola bitince kısa bir kuş sesi çalsın."
 
-Flowy tek bir dosya. Bu yüzden bir yapay zekâ asistanıyla (Claude, ChatGPT, Gemini…) kolayca değiştirilebilir.
+Sana yeni bir `index.html` verir. Beğenmezsen eskisi duruyor. `AI-GUIDE.md` dosyası yapay zekâya kodun haritasını verir, böylece neyi nerede değiştireceğini bilir.
 
-1. **`index.html`** ve **`AI-GUIDE.md`** dosyalarını indir.
-2. İkisini birden yapay zekâ sohbetine yükle.
-3. Ne istediğini düz bir dille yaz. Örnekler:
-   - *"Varsayılan görevleri benim derslerimle değiştir: Anatomi, Fizyoloji, İngilizce."*
-   - *"Mor tonlarında, sakin bir tema ekle."*
-   - *"Mola bitince kuş sesi çalsın."*
-   - *"Haftalık raporu CSV olarak da indirebileyim."*
-4. Sana yeni bir `index.html` verecek. Onu aç ve dene. Beğenmezsen eski dosyan duruyor.
+## Paylaşmak ve katkı
 
-`AI-GUIDE.md` yapay zekâya dosyanın haritasını verir. Böylece neyi nerede değiştireceğini bilir ve bir şeyleri bozmaz.
+Flowy özgür ve açık kaynak ([GPL-3.0](LICENSE)). Kendin için istediğin gibi kullan ve değiştir. Başkalarına dağıtırsan açık kaynak kalmasını ve emeği geçenlerin adlarının durmasını rica ediyorum, lisans da bunu istiyor.
 
-## Paylaşmak ve geliştirmek 💛
+Bir hata, fikir ya da düzeltme için Issues sekmesine yazabilir veya Pull Request gönderebilirsin. Katkın kabul edilirse adın [CONTRIBUTORS.md](CONTRIBUTORS.md) dosyasına eklenir.
 
-Flowy **özgür ve açık kaynak** bir yazılım ([GPL-3.0](LICENSE)).
-
-- **Kendin için:** Dilediğin gibi kullan, değiştir, kırp, süsle. Hiçbir şart yok.
-- **Başkalarıyla paylaşırsan:** Tek ricam, Flowy'nin açık kaynak kalması ve emeği geçenlerin adlarının durması. Lisans da bunu istiyor.
-- **Bir şeyi geliştirdiysen:** Paylaşırsan çok sevinirim! Bir *Issue* açabilir ya da *Pull Request* gönderebilirsin. Adın [CONTRIBUTORS.md](CONTRIBUTORS.md) dosyasına eklenir.
-- **Fikir, hata, öneri:** Bu sayfanın üstündeki **Issues** sekmesinden yaz. Kısa bir cümle de yeter.
-
-## Bilimsel arka plan 📚
-
-Molalar ve hedefler kafadan uydurulmadı. Ayarlar → Araştırmalar bölümünde dayandığı çalışmaların listesi var. Örneğin: Flowtime, Pomodoro ve kendi belirlediğin molaları karşılaştıran çalışmalar, mikro mola meta-analizleri, "eğer-o zaman" planları.
+Molalar ve hedefler hangi araştırmalara dayanıyor, uygulamada Ayarlar → Araştırmalar bölümünde listeli.
 
 ---
 
 ## English
 
-**Flowy is a calm study timer that measures how long you actually focused.** It counts up. When you stop, it suggests a break sized to how long you worked. Success means focused minutes, not pages done.
+Flowy counts up while you work. When you stop, it suggests a break sized to how long you focused. It measures minutes of focus per task, and keeps a log you can export as text, Markdown or CSV.
 
-**Try it:** download `index.html`, double-click, done. No install, no account, works offline. Your data stays in your own browser.
+Download `index.html` and open it. No install, no account, works offline, and your data stays in your browser. Optional sync between devices uses Supabase with row-level security and optional end-to-end encryption.
 
-**Make it yours with AI:** give `index.html` and `AI-GUIDE.md` to any AI assistant and say what you want, in plain words. It will hand back a new `index.html`.
+To change it, give `index.html` and `AI-GUIDE.md` to any AI assistant and describe what you want.
 
-**License:** free and open source, [GPL-3.0](LICENSE). Use and change it however you like for yourself. If you share it, please keep it open source and keep the credits. Ideas and fixes are very welcome via Issues or Pull Requests.
+License: GPL-3.0. Use and modify it however you like. If you distribute it, keep it open source and keep the credits. Issues and pull requests are welcome.
 
----
-
-Made with care by **Alihan Ölçer**. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+Made by Alihan Ölçer. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
