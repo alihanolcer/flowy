@@ -8,21 +8,21 @@ https://alihanolcer.github.io/flowy/
 
 ## Türkçe
 
-Flowy ileri sayan bir çalışma sayacı. Durdurduğunda, ne kadar çalıştığına göre bir mola önerir. Başarıyı bitirdiğin sayfayla değil, gerçekten odaklandığın dakikalarla ölçer.
+Flowy ileri sayan bir çalışma sayacı. Durdurduğunuzda, ne kadar çalıştığınıza göre bir mola önerir. Başarıyı bitirdiğiniz sayfayla değil, gerçekten odaklandığınız dakikalarla ölçer.
 
-### Neler yapabilirsin
+### Neler yapabilirsiniz
 
-- Sayacı başlat, akışın bozulmadıkça devam et. 25. dakikada zorla durmaz.
-- Ana ekranda sadece sayaç ve bugünün listesi var. İlk adım, sonra bakarız listesi, beraber çalışma, −5 / +5 düzeltme ve ihtiyaç-duygu notları Ekstra → Bloklar'dan eklenir. Flowy da arada bir birini önerir, istemezsen bir daha sormaz.
-- Her görev için günlük ve haftalık dakika hedefi koy ya da hedefleri tamamen gizle.
-- Haftanı gün gün planla. Ders saatlerini ve ECTS'den tahmini çalışma süresini ekle.
-- Her bloğun sonunda ne yaptığını bir cümleyle yaz. İstediğin tarih aralığı için metin, Markdown ya da CSV rapor al.
-- Arkadaşlarınla aynı odada çalış. Odakta mı, molada mı, hangi görevde, kaç dakikadır: neyi paylaşacağını herkes kendi seçer. Oda hiçbir şeyi kaydetmez.
-- 12 tema arasından seç: rüzgâr, gökkuşağı, gece, orman, sevgi, bilim, büyü, güneş-ay-gerçek ve dört element.
+- Sayacı başlatın, akışınız bozulmadıkça devam edin. 25. dakikada zorla durmaz.
+- Ana ekran sade: sayaç, bugünün listesi, ilk adım, sonra bakarız listesi ve −5 / +5 düzeltme. Beraber çalışma, ihtiyaç-duygu notları ve diğerleri Ekstra → Bloklar'dan eklenir, istemediğinizi de oradan kaldırırsınız. Flowy arada bir birini önerir, istemezseniz bir daha sormaz.
+- Her görev için günlük ve haftalık dakika hedefi koyabilir ya da hedefleri tamamen gizleyebilirsiniz.
+- Haftanızı gün gün planlayabilir, ders saatlerini ve ECTS'den tahmini çalışma süresini ekleyebilirsiniz.
+- Her bloğun sonunda ne yaptığınızı bir cümleyle yazabilir, istediğiniz tarih aralığı için metin, Markdown ya da CSV rapor alabilirsiniz.
+- Arkadaşlarınızla aynı odada çalışabilirsiniz. Odakta mı, molada mı, hangi görevde, kaç dakikadır: neyi paylaşacağını herkes kendisi seçer. Oda hiçbir şeyi kaydetmez.
+- 12 tema arasından seçebilirsiniz: rüzgâr, gökkuşağı, gece, orman, sevgi, bilim, büyü, güneş-ay-gerçek ve dört element.
 
 ### Erişilebilirlik
 
-Yazı boyutu, okuması kolay bir yazı tipi (Atkinson Hyperlegible), geniş satır aralığı, yüksek kontrast, hareketleri azaltma ve hedefleri gizleme Ayarlar → Erişilebilirlik bölümünde. Ekran okuyucu kullanıyorsan sayacın başladığını, durduğunu ve molayı sesli duyarsın. Neyi test ettiğimiz ve neyi henüz edemediğimiz [ACCESSIBILITY.md](ACCESSIBILITY.md) dosyasında.
+Yazı boyutu, okuması kolay bir yazı tipi (Atkinson Hyperlegible), geniş satır aralığı, yüksek kontrast, hareketleri azaltma ve hedefleri gizleme Ayarlar → Erişilebilirlik bölümünde. Ekran okuyucu kullanıyorsanız sayacın başladığını, durduğunu ve molayı sesli duyarsınız. Neyi test ettiğimiz ve neyi henüz edemediğimiz [ACCESSIBILITY.md](ACCESSIBILITY.md) dosyasında.
 
 ### Diller
 
@@ -30,35 +30,35 @@ Türkçe ve İngilizce tam. Kurmancî, Soranî, Arapça, Farsça, Azerbaycanca, 
 
 ### Nasıl açılır
 
-1. Tarayıcıda yukarıdaki adresi aç.
-2. Telefona ya da bilgisayara uygulama olarak kur. Adımlar uygulamada Ayarlar → Cihazlar bölümünde, cihazına göre yazıyor.
-3. Tamamen çevrimdışı kullanmak için Ayarlar → Hakkında → Çevrimdışı sürümü indir. Dosyaya çift tıklaman yeterli.
+1. Tarayıcıda yukarıdaki adresi açın.
+2. Telefona ya da bilgisayara uygulama olarak kurabilirsiniz. Adımlar uygulamada Ayarlar → Cihazlar bölümünde, cihazınıza göre yazıyor.
+3. Tamamen çevrimdışı kullanmak için Ayarlar → Hakkında → Çevrimdışı sürümü indir'e basın. Dosyaya çift tıklamanız yeterli.
 
-### Kayıtların
+### Kayıtlarınız
 
-Kayıtların varsayılan olarak yalnızca kendi cihazında durur. Flowy her gün cihazına bir yedek alır ve son 14 günü saklar. Yedekten geri getirmek eksik kayıtları ekler, hiçbir şeyi silmez. İstersen bilgisayarındaki bir klasöre de her gün yedek dosyası yazar (Chrome ve Edge'in masaüstü sürümlerinde).
+Kayıtlarınız varsayılan olarak yalnızca kendi cihazınızda durur. Flowy her gün cihazınıza bir yedek alır ve son 14 günü saklar. Yedekten geri getirmek eksik kayıtları ekler, hiçbir şeyi silmez. İsterseniz bilgisayarınızdaki bir klasöre de her gün yedek dosyası yazar (Chrome ve Edge'in masaüstü sürümlerinde).
 
-Flowy'de ortak bir sunucu yok. Senkron istersen uygulamadaki sihirbazla kendi ücretsiz Supabase sunucunu yaklaşık 5 dakikada kurarsın. Böylece kayıtlarını senden başka kimse, Flowy'yi yapan kişi de dahil, göremez. Uçtan uca şifrelemeyi açarsan sunucuda sadece şifreli hali durur.
+Flowy'de ortak bir sunucu yok. Senkron isterseniz uygulamadaki sihirbazla kendi ücretsiz Supabase sunucunuzu yaklaşık 5 dakikada kurarsınız. Böylece kayıtlarınızı sizden başka kimse, Flowy'yi yapan kişi de dahil, göremez. Uçtan uca şifrelemeyi açarsanız sunucuda sadece şifreli hali durur.
 
 ### Güncellemeler
 
-Flowy sana sormadan değişmez. Yeni sürüm çıkınca neyin değiştiğini görürsün, istersen güncellersin. İstersen Ayarlar → Hakkında'dan güncellemelerin kendiliğinden yapılmasını seçebilirsin. Eski sürümlerin hepsi [versions](versions/) klasöründe durur.
+Flowy size sormadan değişmez. Yeni sürüm çıkınca neyin değiştiğini görürsünüz, isterseniz güncellersiniz. İsterseniz Ayarlar → Hakkında'dan güncellemelerin kendiliğinden yapılmasını da seçebilirsiniz. Eski sürümlerin hepsi [versions](versions/) klasöründe durur.
 
 ### Neden böyle
 
-Flowy'de reklam yok, takip yok, kayıtlarınız kimseye satılmaz ve hep ücretsiz kalacak. Sizi kimseyle yarıştırmaz: sıralama tablosu da seri baskısı da yok. Hedef koymak, not yazmak, blok eklemek hep sizin seçiminiz. Verimlilik, rahatlık, özgürlük ve bir insan olarak değerli olduğunuzu, düşünüldüğünüzü hissetmek: Flowy'yi bu ihtiyaçlarınıza katkı olsun diye yaptım.
+Flowy'de reklam yok, takip yok, kayıtlarınız kimseye satılmaz ve hep ücretsiz kalacak. Sizi kimseyle yarıştırmaz: sıralama tablosu da seri baskısı da yok. Hedef koymak, not yazmak, blok eklemek hep sizin seçiminiz. Verimlilik, rahatlık, özgürlük ve bir insan olarak değerli olduğunuzu, düşünüldüğünüzü hissetmek: Flowy'yi bu ihtiyaçlarınıza katkı olsun diye, sizin için FOSS olarak yayımlıyorum.
 
 ### Hikâye
 
-Flowy, yüksek lisansımın ilk döneminde kendi çalışmam için yaptığım bir sayaç olarak başladı. İlk adı Akış'tı ve Claude'un içinde çalışıyordu. Flowtime yöntemini, yani ileri sayan bir sayacı ve molayı çalıştığın süreye göre seçmeyi, kendime uydurmak istedim. Arkadaşlarım da kullanmak isteyince herkesin kendi kayıtlarına sahip olduğu açık kaynak bir uygulamaya dönüştü ve adı Flowy oldu.
+Flowy, yüksek lisansımın ilk döneminde kendi çalışmam için yaptığım bir sayaç olarak başladı. İlk adı Akış'tı ve Claude'un içinde çalışıyordu. Flowtime yöntemini, yani ileri sayan bir sayacı ve molayı çalışılan süreye göre seçmeyi, kendime uydurmak istedim. Arkadaşlarım da kullanmak isteyince herkesin kendi kayıtlarına sahip olduğu açık kaynak bir uygulamaya dönüştü ve adı Flowy oldu.
 
-### Kendine göre değiştir
+### Kendinize göre değiştirin
 
-Flowy tek bir dosya. `index.html` ve `AI-GUIDE.md` dosyalarını bir yapay zekâ asistanına ver ve ne istediğini yaz, örneğin "mor bir tema ekle" ya da "mola bitince kuş sesi çalsın". Sana yeni bir `index.html` verir. Kendi Supabase sunucunu elle kurmak istersen adımlar `SUPABASE.md` dosyasında.
+Flowy tek bir dosya. `index.html` ve `AI-GUIDE.md` dosyalarını bir yapay zekâ asistanına verip ne istediğinizi yazabilirsiniz, örneğin "mor bir tema ekle" ya da "mola bitince kuş sesi çalsın". Size yeni bir `index.html` verir. Kendi Supabase sunucunuzu elle kurmak isterseniz adımlar `SUPABASE.md` dosyasında.
 
 ### Lisans ve katkı
 
-Flowy özgür ve açık kaynak, lisansı [GPL-3.0](LICENSE). Kendin için istediğin gibi kullan ve değiştir. Başkalarına dağıtırsan açık kaynak kalmasını ve emeği geçenlerin adlarının durmasını rica ediyorum. Lisans da bunu istiyor. Hata, fikir, çeviri ya da erişilebilirlik sorunu için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bak. Katkın kabul edilirse adın [CONTRIBUTORS.md](CONTRIBUTORS.md) dosyasına eklenir.
+Flowy özgür ve açık kaynak, lisansı [GPL-3.0](LICENSE). Kendiniz için istediğiniz gibi kullanabilir ve değiştirebilirsiniz. Başkalarına dağıtırsanız açık kaynak kalmasını ve emeği geçenlerin adlarının durmasını rica ediyorum. Lisans da bunu istiyor. Hata, fikir, çeviri ya da erişilebilirlik sorunu için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakabilirsiniz. Katkınız kabul edilirse adınız [CONTRIBUTORS.md](CONTRIBUTORS.md) dosyasına eklenir.
 
 ---
 
@@ -69,7 +69,7 @@ Flowy is a study timer that counts up. When you stop, it suggests a break based 
 ### What you can do
 
 - Start the timer and keep going while you're in flow. It won't stop you at minute 25.
-- The main screen only has the timer and today's list. The first step, the later list, studying together, −5 / +5 fixes and needs-and-feelings notes are added from Extras → Blocks. Flowy also suggests one now and then, and stops asking if you say no.
+- The main screen is simple: the timer, today's list, the first step, the later list and −5 / +5 fixes. Studying together, needs-and-feelings notes and the rest are added from Extras → Blocks, where you can also remove what you don't need. Flowy suggests one now and then, and stops asking if you say no.
 - Set daily and weekly minute targets for each task, or hide targets completely.
 - Plan your week day by day. Add class hours and estimated study time from ECTS.
 - Write one sentence about what you did after each block. Export a text, Markdown or CSV report for any date range.
@@ -102,7 +102,7 @@ Flowy doesn't change without asking you. When a new version comes out, you see w
 
 ### Why it works this way
 
-Flowy has no ads and no tracking, your data is never sold, and it will stay free. It doesn't make you compete with anyone: there's no leaderboard and no streak pressure. Setting targets, writing notes and adding blocks are always your choice. Getting things done, ease, freedom, and feeling valued and cared for as a person: I made Flowy to help meet these needs.
+Flowy has no ads and no tracking, your data is never sold, and it will stay free. It doesn't make you compete with anyone: there's no leaderboard and no streak pressure. Setting targets, writing notes and adding blocks are always your choice. Getting things done, ease, freedom, and feeling valued and cared for as a person: I'm publishing Flowy as FOSS for you, to help meet these needs.
 
 ### Story
 

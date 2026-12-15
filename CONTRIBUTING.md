@@ -4,28 +4,28 @@
 
 ## Türkçe
 
-Flowy'ye katkı vermek istemene çok sevindim. Bir hata, bir fikir, bir çeviri ya da erişilebilirlik sorunu: hepsi değerli.
+Flowy'ye katkı vermek istemenize çok sevindim. Bir hata, bir fikir, bir çeviri ya da erişilebilirlik sorunu: hepsi değerli.
 
 ### Nasıl yazılır
 
-GitHub'da Issues → New issue'ya bas ve sana uyan şablonu seç: Hata, Fikir, Çeviri ya da Erişilebilirlik. Ne gördüğünü ve ne olmasını beklediğini yazman yeterli. Ekran görüntüsü varsa daha da kolay olur.
+GitHub'da Issues → New issue'ya basıp size uyan şablonu seçin: Hata, Fikir, Çeviri ya da Erişilebilirlik. Ne gördüğünüzü ve ne olmasını beklediğinizi yazmanız yeterli. Ekran görüntüsü varsa daha da kolay olur.
 
 ### Çeviri
 
-1. `lang/` klasöründen kendi dilinin dosyasını aç. Dosya yoksa `lang/es.json` dosyasını kopyalayıp dil koduyla adlandır (örneğin `zza.json`).
-2. Her satırda solda bir anahtar, sağda metin var. Sadece metni değiştir. `{0}` ve `{1}` gibi yerler sayılar için, onları olduğu gibi bırak.
-3. Yeni bir dil eklediysen `index.html` içinde `LANGS` listesine dilin kodunu ve kendi dilindeki adını ekle. Sağdan sola yazılan bir dilse `RTL` listesine de ekle.
-4. Pull Request gönder ya da dosyayı bir Issue'ya ekle.
+1. `lang/` klasöründen kendi dilinizin dosyasını açın. Dosya yoksa `lang/es.json` dosyasını kopyalayıp dil koduyla adlandırın (örneğin `zza.json`).
+2. Her satırda solda bir anahtar, sağda metin var. Sadece metni değiştirin. `{0}` ve `{1}` gibi yerler sayılar için, onları olduğu gibi bırakın.
+3. Yeni bir dil eklediyseniz `index.html` içinde `LANGS` listesine dilin kodunu ve kendi dilindeki adını ekleyin. Sağdan sola yazılan bir dilse `RTL` listesine de ekleyin.
+4. Pull Request gönderin ya da dosyayı bir Issue'ya ekleyin.
 
-Kod yazmak zorunda değilsin. Sadece "şu kelime yanlış, doğrusu bu" demen de çok işe yarar.
+Kod yazmak zorunda değilsiniz. Sadece "şu kelime yanlış, doğrusu bu" demeniz de çok işe yarar.
 
 ### Kod
 
-Flowy tek bir `index.html` dosyası. Yapısı `AI-GUIDE.md` dosyasında anlatılıyor. Değişiklik yaptıysan açık ve koyu modda, telefonda ve bir de sağdan sola bir dilde (Arapça) dener misin?
+Flowy tek bir `index.html` dosyası. Yapısı `AI-GUIDE.md` dosyasında anlatılıyor. Değişiklik yaptıysanız açık ve koyu modda, telefonda ve bir de sağdan sola bir dilde (Arapça) dener misiniz?
 
 ### Birlikte
 
-Burada herkesin rahat hissetmesini istiyorum. Bir şey seni rahatsız ederse bana yaz, birlikte konuşalım.
+Burada herkesin rahat hissetmesini istiyorum. Bir şey sizi rahatsız ederse bana yazın, birlikte konuşalım.
 
 ## English
 

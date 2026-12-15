@@ -32,7 +32,7 @@ Flowy'yi görme, okuma, dikkat ya da hareketle ilgili farklı ihtiyaçları olan
 - Atkinson Hyperlegible yazı tipinde büyük "İ" harfi yok. O harf Lexend ile görünür.
 - Türkçe ve İngilizce dışındaki çeviriler taslak.
 
-Bir şey zor geldiyse ya da hiç çalışmadıysa, GitHub'da "Erişilebilirlik" şablonuyla yazarsan çok sevinirim. Hangi cihaz ve yardımcı teknolojiyi kullandığını yazman, sorunu bulmamızı kolaylaştırır.
+Bir şey zor geldiyse ya da hiç çalışmadıysa, GitHub'da "Erişilebilirlik" şablonuyla yazarsanız çok sevinirim. Hangi cihaz ve yardımcı teknolojiyi kullandığınızı yazmanız, sorunu bulmamızı kolaylaştırır.
 
 ## English
 
