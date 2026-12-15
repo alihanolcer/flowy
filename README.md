@@ -14,7 +14,16 @@ Open it in a browser: https://alihanolcer.github.io/flowy/
 - Hafta düzeninde gün gün plan, ders saatleri ve ECTS'den tahmini çalışma süresi var.
 - Her bloğun sonunda ne yaptığını bir cümleyle yazabilirsin. İstediğin tarih aralığı için rapor alırsın (metin, Markdown ya da CSV).
 - Çalışırken aklına gelen bir şeyi "park et" kutusuna yazıp işine dönersin.
+- İsteğe bağlı zorluk seviyesi: fazla çalıştığın süre haftanın kalanına ya da ertesi güne geçebilir.
 - Birkaç tema, kendi renklerin, Türkçe ve İngilizce.
+
+## Nasıl kullanılır
+
+Üç yol var, üçü de ücretsiz:
+
+1. **Tarayıcıda:** https://alihanolcer.github.io/flowy/ adresini aç.
+2. **Telefona uygulama gibi:** Aynı adresi aç. iPhone'da Safari'de Paylaş → Ana Ekrana Ekle, Android'de Chrome'da ⋮ → Ana ekrana ekle. Bir kez açtıktan sonra internetsiz de çalışır.
+3. **Tek dosya, tamamen çevrimdışı:** Uygulamada Ayarlar → Hakkında → Çevrimdışı sürümü indir, ya da buradan `index.html` dosyasını indir. Çift tıklayınca açılır.
 
 ## Kurulum yok
 

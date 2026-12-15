@@ -23,6 +23,7 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 | Where | What |
 |---|---|
 | Top `<!-- ... -->` | License header (keep) |
+| `manifest.webmanifest`, `sw.js`, icons | Install-to-home-screen and offline cache for the hosted copy (GitHub Pages). Bump the cache name in `sw.js` when you change file names. |
 | `<style>` | All CSS. Themes are `html[data-skin=...]` blocks with variables: `--bg`, `--card`, `--ink`, `--acc`, `--sup`, `--line`, `--deco`. Colors use `light-dark(light, dark)`. |
 | `<header>` / `<nav>` | Logo and the 4 tabs: Şimdi (Now), Plan, Kayıtlar (Log), Ayarlar (Settings) |
 | `#v-simdi` | Timer screen: big ring, start/stop, task picker, "park" field, today panel |
@@ -52,6 +53,8 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 **Add a theme:** add a CSS block `html[data-skin=myskin]{...variables...}`, an SVG in `DECO.myskin`, and `['myskin','<css gradient for the preview card>']` in `SKINS`. Add its name to `L`.
 
 **Add a button:** `<button data-act="doThing">...</button>`, then in the events handler add `else if(d.act==='doThing') doThing();`.
+
+**Carry-over (Difficulty):** `S.settings.carry` is `off`, `spread` or `story`. `creditOn(id, day)` computes the credit from earlier days in the same week (max half a day's target); `tEff()` is the target minus credit. `S.settings.carryOff` lists days where the user switched credit off.
 
 **Change the break rule:** see `breakFor(minutes)` and the settings `rule` (`table` = research-based table, `ratio` = focus ÷ N, `manual` = fixed minutes).
 
