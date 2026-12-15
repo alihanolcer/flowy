@@ -46,7 +46,7 @@ Flowy sana sormadan değişmez. Yeni sürüm çıkınca neyin değiştiğini gö
 
 ### Neden böyle
 
-Flowy'de reklam yok, takip yok, kayıtların kimseye satılmaz ve hep ücretsiz kalacak. Seni kimseyle yarıştırmaz: sıralama tablosu da seri baskısı da yok. Hedef koymak, not yazmak, blok eklemek hep senin seçimin. Verimlilik, rahatlık, özgürlük ve düşünüldüğünü hissetmek: Flowy'yi bu ihtiyaçlara katkı olsun diye yaptım.
+Flowy'de reklam yok, takip yok, kayıtlarınız kimseye satılmaz ve hep ücretsiz kalacak. Sizi kimseyle yarıştırmaz: sıralama tablosu da seri baskısı da yok. Hedef koymak, not yazmak, blok eklemek hep sizin seçiminiz. Verimlilik, rahatlık, özgürlük ve bir insan olarak değerli olduğunuzu, düşünüldüğünüzü hissetmek: Flowy'yi bu ihtiyaçlarınıza katkı olsun diye yaptım.
 
 ### Hikâye
 
@@ -102,7 +102,7 @@ Flowy doesn't change without asking you. When a new version comes out, you see w
 
 ### Why it works this way
 
-Flowy has no ads and no tracking, your data is never sold, and it will stay free. It doesn't make you compete with anyone: there's no leaderboard and no streak pressure. Setting targets, writing notes and adding blocks are always your choice. Getting things done, ease, freedom and feeling cared about: I made Flowy to help meet these needs.
+Flowy has no ads and no tracking, your data is never sold, and it will stay free. It doesn't make you compete with anyone: there's no leaderboard and no streak pressure. Setting targets, writing notes and adding blocks are always your choice. Getting things done, ease, freedom, and feeling valued and cared for as a person: I made Flowy to help meet these needs.
 
 ### Story
 
