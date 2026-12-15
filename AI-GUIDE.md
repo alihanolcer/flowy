@@ -75,7 +75,13 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 
 `focus` is milliseconds of focused time (pauses removed). Sessions with `adj` are manual +/- corrections.
 
-## 6. Testing checklist
+## 6. Compatibility and size
+
+- A generated block between `/*compat:light-dark*/` and `/*/compat*/` gives older browsers (before 2024) the same colors without `light-dark()`. If you change theme colors, update that block too (or regenerate it from the `light-dark()` rules).
+- The Lexend font is embedded and subset to the characters Flowy uses (about 25 KB). Characters outside the subset fall back to the system font.
+- `focusOn()` reads from a per-day cache that rebuilds after each `save()`. Always call `save()` after changing `S.sessions`.
+
+## 7. Testing checklist
 
 - Open the file in a browser, start and stop a block, check the break suggestion.
 - Switch language (Settings → Look) and check that your new texts appear in both.
