@@ -388,7 +388,8 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <div class="sec" id="s-data"><h2><i data-ico="data"></i><span data-l10n="secData">Kayıt ve yedek</span></h2>
 <div class="panel set">
 <p id="store"></p>
-<div id="e2e" class="panel claude-only" style="margin:6px 0 12px"></div>
+<div id="sbbox" class="panel" style="margin:6px 0 12px" hidden></div>
+<div id="e2e" class="panel" style="margin:6px 0 12px"></div>
 <div class="row" style="justify-content:flex-start">
 <button data-act="csv" data-l10n="dlCsv">CSV indir</button><button data-act="json" data-l10n="dlJson">Yedek indir (JSON)</button><button data-act="copycsv" data-l10n="cpCsv">CSV'yi kopyala</button><button data-act="copyjson" data-l10n="cpJson">Yedeği kopyala</button>
 </div>
@@ -493,7 +494,7 @@ obWhat:['Ne için kullanacaksın?','What will you use it for?'],obWhatP:['Birka�
 obN_ders:['Ders 1, Ders 2, Ders 3','Class 1, Class 2, Class 3'],obN_proje:['Proje','Project'],obN_okuma:['Okuma','Reading'],obN_is:['İş','Work'],obN_kisisel:['Kişisel','Personal'],
 obHours:['Günde ne kadar odaklanmak istersin?','How much focus a day?'],obHoursP:['Gerçekçi bir sayı seç. Hedefler görevlere eşit dağılır.','Pick a realistic number. It’s split across your tasks.'],obH:[h=>h+' sa',h=>h+' h'],obDays:['Hangi günler?','Which days?'],obWk:['Hafta içi','Weekdays'],obAll:['Her gün','Every day'],
 obBrk:['Molalar ve görünüm','Breaks and look'],obR_table:['Odak süresine göre (önerilen)','By focus length (recommended)'],obR_ratio:['Odak ÷ 5','Focus ÷ 5'],obR_manual:['Hep 10 dakika','Always 10 minutes'],obTheme:['Tema','Theme'],
-obGuide:['Nasıl kullanılır','How to use it'],obG1:['Şimdi’de bir görev seç ve Başlat’a bas. Sayaç ileri sayar, akıştaysan devam et.','On Now, pick a task and press Start. It counts up; keep going while you’re in flow.'],obG2:['Durunca ne kadar çalıştıysan ona göre bir mola önerir.','When you stop, it suggests a break sized to your work.'],obG3:['Plan’da hedeflerini ayarla, Kayıtlar’da ne yaptığını gör.','Set targets in Plan, see what you did in Log.'],obG4:['Her şey Ayarlar’dan değişir. Bu rehber Ayarlar → Hakkında’da.','Everything is in Settings. This guide lives in Settings → About.'],qMinus:[n=>n+': kayıttan 5 dakika çıkar',n=>n+': remove 5 minutes from the log'],qPlus:[n=>n+': kayda 5 dakika ekle',n=>n+': add 5 minutes to the log'],qTip:['−5 / +5: Bugünün kaydına 5 dakika odak ekler ya da çıkarır. Hedefi değiştirmez. Sayacı açmayı unuttuğunda ya da fazla saydığında kullan.','−5 / +5: adds or removes 5 minutes of focus in today’s log. It doesn’t change the target. Use it when you forgot the timer or it counted too much.'],qDone:[(n,d,m)=>n+': '+d+' dk · bugün '+m+' dk',(n,d,m)=>n+': '+d+' min · today '+m+' min'],secLayout:['Düzen','Layout'],layTip:['Sekmeleri ve bölümleri gizle, göster ya da ↑↓ ile yerlerini değiştir. Gizlediğin şey silinmez, istediğin zaman geri açarsın.','Hide, show or reorder tabs and sections with ↑↓. Hidden things aren’t deleted; turn them back on anytime.'],layReset:['Varsayılana dön','Reset to default'],layTabs:['Sekmeler','Tabs'],layPlanD:['Plan · Bugün','Plan · Today'],layPlanW:['Plan · Hafta','Plan · Week'],layPlanList:['Görev listesi','Task list'],layWGrid:['Günlük plan ve grafik','Day plan and chart'],layKpi:['Özet sayılar','Summary numbers'],layGrid:['Görevlere göre ve son 14 gün','By task and last 14 days'],layIns:['İçgörüler','Insights'],layRep:['Rapor','Report'],layUp:['Yukarı taşı','Move up'],layDown:['Aşağı taşı','Move down'],rOpts:['Raporda neler olsun?','What goes in the report?'],rWhat:['Bölümler','Sections'],rWhich:['Görevler','Tasks'],rFmt:['Biçim','Format'],rTxt:['Metin','Text'],rMd:['Markdown','Markdown'],rCsv:['CSV (tablo)','CSV (table)'],rSum:['Özet','Summary'],rTasks:['Görevlere göre','By task'],rPlan:['Plana göre','Against plan'],rPlanNote:['Plan, o günlerin hafta düzeninden hesaplanır.','Plan comes from the week layout for those days.'],rDaily:['Günlere göre','By day'],rIns:['İçgörüler','Insights'],rList:['Oturum listesi','Session list'],rDid:['Ne yaptım notları','What I did notes'],rNext:['Bir dahakine notları','Next-time notes'],rRate:['Puanlar','Ratings'],rInts:['Bölünmeler','Interruptions'],rAdj:['Elle eklenen ve çıkarılan süre','Manually added or removed time'],rActive:['Çalışılan gün','Active days'],rPerDay:['Çalışılan gün başına','Per active day'],rAvgBlk:['Ortalama blok','Average block'],rLongBlk:['En uzun blok','Longest block'],rBestHr:['En çok odaklandığın saat','Your most focused hour'],rAvgRate:['Ortalama puan','Average rating'],rIntShort:['bölünme','interruptions'],advOn:['Gelişmiş ayarlar','Advanced settings'],advTip:['Açınca daha fazla ayar görünür: Düzen, Telefon ve Mac, Kısayollar, Araştırmalar, kendi temam, uzun blok hatırlatması, yedekten yükleme ve ders ayrıntıları. Kapatınca bunlar gizlenir ama silinmez, ayarların aynen çalışmaya devam eder.','Shows more settings: Layout, Phone and Mac, Shortcuts, Research, custom theme, long-block reminder, importing backups and course details. Turning it off hides them; nothing is deleted and your settings keep working.'],showGuide:['Rehberi göster','Show the guide'],feedback:['Geri bildirim gönder','Send feedback'],source:['Kaynak kod','Source code'],
+obGuide:['Nasıl kullanılır','How to use it'],obG1:['Şimdi’de bir görev seç ve Başlat’a bas. Sayaç ileri sayar, akıştaysan devam et.','On Now, pick a task and press Start. It counts up; keep going while you’re in flow.'],obG2:['Durunca ne kadar çalıştıysan ona göre bir mola önerir.','When you stop, it suggests a break sized to your work.'],obG3:['Plan’da hedeflerini ayarla, Kayıtlar’da ne yaptığını gör.','Set targets in Plan, see what you did in Log.'],obG4:['Her şey Ayarlar’dan değişir. Bu rehber Ayarlar → Hakkında’da.','Everything is in Settings. This guide lives in Settings → About.'],qMinus:[n=>n+': kayıttan 5 dakika çıkar',n=>n+': remove 5 minutes from the log'],qPlus:[n=>n+': kayda 5 dakika ekle',n=>n+': add 5 minutes to the log'],qTip:['−5 / +5: Bugünün kaydına 5 dakika odak ekler ya da çıkarır. Hedefi değiştirmez. Sayacı açmayı unuttuğunda ya da fazla saydığında kullan.','−5 / +5: adds or removes 5 minutes of focus in today’s log. It doesn’t change the target. Use it when you forgot the timer or it counted too much.'],qDone:[(n,d,m)=>n+': '+d+' dk · bugün '+m+' dk',(n,d,m)=>n+': '+d+' min · today '+m+' min'],secLayout:['Düzen','Layout'],layTip:['Sekmeleri ve bölümleri gizle, göster ya da ↑↓ ile yerlerini değiştir. Gizlediğin şey silinmez, istediğin zaman geri açarsın.','Hide, show or reorder tabs and sections with ↑↓. Hidden things aren’t deleted; turn them back on anytime.'],layReset:['Varsayılana dön','Reset to default'],layTabs:['Sekmeler','Tabs'],layPlanD:['Plan · Bugün','Plan · Today'],layPlanW:['Plan · Hafta','Plan · Week'],layPlanList:['Görev listesi','Task list'],layWGrid:['Günlük plan ve grafik','Day plan and chart'],layKpi:['Özet sayılar','Summary numbers'],layGrid:['Görevlere göre ve son 14 gün','By task and last 14 days'],layIns:['İçgörüler','Insights'],layRep:['Rapor','Report'],layUp:['Yukarı taşı','Move up'],layDown:['Aşağı taşı','Move down'],rOpts:['Raporda neler olsun?','What goes in the report?'],rWhat:['Bölümler','Sections'],rWhich:['Görevler','Tasks'],rFmt:['Biçim','Format'],rTxt:['Metin','Text'],rMd:['Markdown','Markdown'],rCsv:['CSV (tablo)','CSV (table)'],rSum:['Özet','Summary'],rTasks:['Görevlere göre','By task'],rPlan:['Plana göre','Against plan'],rPlanNote:['Plan, o günlerin hafta düzeninden hesaplanır.','Plan comes from the week layout for those days.'],rDaily:['Günlere göre','By day'],rIns:['İçgörüler','Insights'],rList:['Oturum listesi','Session list'],rDid:['Ne yaptım notları','What I did notes'],rNext:['Bir dahakine notları','Next-time notes'],rRate:['Puanlar','Ratings'],rInts:['Bölünmeler','Interruptions'],rAdj:['Elle eklenen ve çıkarılan süre','Manually added or removed time'],rActive:['Çalışılan gün','Active days'],rPerDay:['Çalışılan gün başına','Per active day'],rAvgBlk:['Ortalama blok','Average block'],rLongBlk:['En uzun blok','Longest block'],rBestHr:['En çok odaklandığın saat','Your most focused hour'],rAvgRate:['Ortalama puan','Average rating'],rIntShort:['bölünme','interruptions'],advOn:['Gelişmiş ayarlar','Advanced settings'],advTip:['Açınca daha fazla ayar görünür: Düzen, Telefon ve Mac, Kısayollar, Araştırmalar, kendi temam, uzun blok hatırlatması, yedekten yükleme ve ders ayrıntıları. Kapatınca bunlar gizlenir ama silinmez, ayarların aynen çalışmaya devam eder.','Shows more settings: Layout, Phone and Mac, Shortcuts, Research, custom theme, long-block reminder, importing backups and course details. Turning it off hides them; nothing is deleted and your settings keep working.'],sbOff:['Eşitleme kapalı: kayıtlar sadece bu cihazda','Sync off: data stays on this device'],sbOn:['Eşitleme açık','Sync on'],sbTip:['Giriş yaparsan kayıtların cihazların arasında eşitlenir (yaklaşık 15 saniyede bir). Sunucuda yalnızca sen kendi kayıtlarını görebilirsin. Aşağıdan uçtan uca şifrelemeyi de açarsan sunucuda sadece şifreli hali durur.','Sign in to sync your data across devices (about every 15 seconds). On the server only you can see your rows. Turn on end-to-end encryption below and the server only holds the encrypted form.'],sbMail:['E-posta','Email'],sbPw:['Parola (en az 8)','Password (8+)'],sbIn:['Giriş yap','Sign in'],sbUp:['Hesap aç','Create account'],sbOut:['Çıkış yap','Sign out'],sbNeed:['E-posta ve en az 8 karakterlik parola gerekli','Email and an 8+ character password needed'],sbCheck:['E-postana bir onay bağlantısı gönderildi. Tıkla, sonra buradan giriş yap.','We emailed you a confirmation link. Click it, then sign in here.'],sbErr:['Olmadı','Didn’t work'],sbBye:['Çıkış yapıldı. Bu cihazdaki kopya duruyor.','Signed out. The copy on this device stays.'],showGuide:['Rehberi göster','Show the guide'],feedback:['Geri bildirim gönder','Send feedback'],source:['Kaynak kod','Source code'],
 madeBy:['Flowy · Alihan Ölçer · GPL-3.0','Flowy · Alihan Ölçer · GPL-3.0'],secAbout:['Hakkında','About'],maker:['Yapımcı','Made by'],fossP:['Flowy’yi herkes kullanabilsin diye açık kaynak olarak paylaşıyorum. Kendin için dilediğin gibi kullanabilir ve değiştirebilirsin. Başkalarıyla paylaşırsan tek ricam, Flowy’nin açık kaynak kalması ve emeği geçenlerin adlarının durması. GPL-3.0 lisansı da bunu istiyor. Bir şeyi geliştirirsen ya da bir fikrin olursa paylaşırsan çok sevinirim.','I share Flowy as open source so anyone can use it. For yourself, use and change it however you like. If you share it with others, my only request is that Flowy stays open source and the names of everyone who worked on it stay in. The GPL-3.0 license asks for the same. If you improve something or have an idea, I’d be glad if you shared it.'],licRead:['Lisansı oku','Read the license'],storeDbS:['Hesabına bağlı · canlı eşitleniyor','Tied to your account · syncing live'],storeLocalS:['<b>Sadece bu tarayıcıda</b>','<b>Only in this browser</b>'],storeDb:['Kayıtların Claude hesabına bağlı ve canlı: Mac’te başlattığın blok telefonda da sürer, birinde durdurursan öbüründe de durur. Başkasıyla paylaşırsan o kendi ayrı kayıtlarını tutar.','Your data is tied to your Claude account and live: a block started on the Mac keeps running on the phone, and stopping it on one stops it on the other. Anyone you share with keeps separate data.'],
 storeLocal:['Kayıtlar şu an <b>sadece bu tarayıcıda</b> tutuluyor. Tarayıcı verisini silersen gider; ara sıra yedek indir.','Data is kept <b>only in this browser</b> right now. Clearing browser data deletes it; download a backup now and then.'],
 gNow:[(n,d,f,g)=>`${n}, ${d}: şu an ${f} odak${g!=null?' / hedef '+g+' dk':''}`,(n,d,f,g)=>`${n}, ${d}: ${f} focus${g!=null?' / target '+g+' min':''}`],gNothing:['Çıkarılacak süre yok','Nothing to remove'],adjNote:[(s,m)=>s+m+' dk düzeltme',(s,m)=>s+m+' min adjustment'],
@@ -765,7 +766,7 @@ function renderSet(){
  $('#sigrows').innerHTML=EV.map(([k,l])=>`<tr><td>${t(l)}</td>${['sound','visual','notify','vibrate'].map(f=>`<td><input type="checkbox" data-sig="${k}.${f}"${st.sig[k][f]?' checked':''} aria-label="${esc(t(l))}: ${esc(t(f==='visual'?'onScreen':f==='notify'?'notif':f))}" style="width:22px;height:22px;min-height:0"></td>`).join('')}<td><button class="x" data-test="${k}">${t('test')}</button></td></tr>`).join('');
  $('#taskrows').innerHTML=S.tasks.map(x=>`<tr><td data-l="${esc(t('color'))}"><input type="color" value="${esc(x.color)}" data-tc="${esc(x.id)}" aria-label="${esc(t('color'))}" style="width:52px;padding:2px"></td><td data-l="${esc(t('name'))}"><input value="${esc(x.name)}" data-tn="${esc(x.id)}" aria-label="${esc(t('name'))}"></td><td data-l="${esc(t('visible'))}"><input type="checkbox" data-to="${esc(x.id)}"${x.off?'':' checked'} style="width:22px;height:22px;min-height:0" aria-label="${esc(t('visible'))}"></td><td><button class="x" data-tdel="${esc(x.id)}">${t('del')}</button></td></tr>`).join('');
  $('#store').innerHTML=(DB?esc(t('storeDbS')):t('storeLocalS'))+` <button type="button" class="qi" data-tip="${esc((DB?t('storeDb'):t('storeLocal')).replace(/<[^>]+>/g,''))}" aria-label="i">i</button>`;
- renderE2E();renderLayout();deskRender();
+ renderSync();renderE2E();renderLayout();deskRender();
 }
 function gNow(){const id=$('#a-task').value,d=$('#a-date').value||today();if(!id)return;$('#g-now').textContent=t('gNow',tname(id),d,fmtHM(Math.max(0,focusOn(id,d))),d===today()?targetOn(id,d):null)}
 function adjust(sign){const id=$('#a-task').value,d=$('#a-date').value||today(),m=Math.round(+$('#a-min').value||0);if(!id||!m)return;
@@ -924,7 +925,7 @@ function obAct(a,el){if(a==='ob-skip'){closeOnb();return}if(a==='ob-next'){OB.st
  else if(a==='ob-s'){OB.skin=el.dataset.v;S.settings.skin=OB.skin;applySkin()}
  else if(a==='ob-done'){if(!OB.only)applyOnb();closeOnb();return}
  renderOnb()}
-function closeOnb(){$('#onb').hidden=true;OB=null}
+function closeOnb(){$('#onb').hidden=true;OB=null;FIRST=false}
 function applyOnb(){const names=obNames().split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);if(!names.length)names.push(t('obN_proje'));
  const per=Math.max(5,Math.round(OB.hours*60/names.length/5)*5);
  S.tasks=names.map((n,i)=>({id:'t'+Date.now().toString(36)+i,name:n,target:per,color:COLORS[i%COLORS.length],off:false}));
@@ -932,6 +933,48 @@ function applyOnb(){const names=obNames().split(',').map(x=>x.trim()).filter(Boo
  S.week={start:540,end:1020,lunch:60,admin:30,days};S.plans={};
  Object.assign(S.settings,{workdays:wd,rule:OB.rule,skin:OB.skin,planV2:true});
  applySkin();save(true);renderAll()}
+
+/* ---------- independent sync (Supabase) ----------
+   Used only when Flowy runs outside Claude (e.g. GitHub Pages).
+   If you fork Flowy, put your own Supabase project URL and publishable key here. */
+const SB_URL='https://ouneyllhvhiqfxngncem.supabase.co',SB_KEY='sb_publishable_mEf5ENtFlpA63uttC2yXRg_R4ljEdHO';
+const HASCLAUDE=()=>!!(window.claude&&typeof claude.use==='function');
+let SBS=null,PREFER_REMOTE=false;try{SBS=JSON.parse(localStorage.getItem('flowy.sb')||'null')}catch(e){}
+function sbKeep(s){SBS=s;try{s?localStorage.setItem('flowy.sb',JSON.stringify(s)):localStorage.removeItem('flowy.sb')}catch(e){}}
+async function sbAuth(path,body){const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||('HTTP '+r.status));return j}
+function sbSess(j){return{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000,user:{id:j.user.id,email:j.user.email}}}
+async function sbToken(){if(!SBS)return null;if(Date.now()>SBS.expires_at-60000){try{sbKeep(sbSess(await sbAuth('token?grant_type=refresh_token',{refresh_token:SBS.refresh_token})))}catch(e){if(/invalid|not found|revoked/i.test(e.message))sbKeep(null);return null}}return SBS&&SBS.access_token}
+async function sbReq(method,q,body,prefer){const tk=await sbToken();if(!tk)throw new Error('signed out');const h={apikey:SB_KEY,Authorization:'Bearer '+tk,'Content-Type':'application/json'};if(prefer)h.Prefer=prefer;
+ const r=await fetch(SB_URL+'/rest/v1/flowy_docs'+q,{method,headers:h,body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error('HTTP '+r.status);return method==='GET'?r.json():null}
+const enc=encodeURIComponent;
+function sbDb(){const cache=new Map(),dl=new Map(),cl=new Map();let started=false;
+ const snap=(p,v)=>({exists:v!==undefined,data:()=>v,metadata:{fromCache:false}});
+ const qsnap=pre=>({docs:[...cache.entries()].filter(([k])=>k.startsWith(pre+'/')&&!k.slice(pre.length+1).includes('/')).map(([,v])=>({data:()=>v})),metadata:{fromCache:false}});
+ async function poll(){let rows;try{rows=await sbReq('GET','?select=path,data')}catch(e){return}const seen=new Set(),ch=new Set();
+  for(const r of rows){seen.add(r.path);const old=cache.get(r.path);if(JSON.stringify(old)!==JSON.stringify(r.data)){cache.set(r.path,r.data);ch.add(r.path)}}
+  for(const k of [...cache.keys()])if(!seen.has(k)){cache.delete(k);ch.add(k)}
+  for(const p of ch){for(const f of dl.get(p)||[])try{f(snap(p,cache.get(p)))}catch(e){}}
+  for(const [pre,fs] of cl)if([...ch].some(p=>p.startsWith(pre+'/')))for(const f of fs)try{f(qsnap(pre))}catch(e){}}
+ function start(){if(started)return;started=true;setInterval(poll,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});addEventListener('focus',poll)}
+ const db={poll,
+  doc:p=>({get:async()=>{const r=await sbReq('GET','?select=data&path=eq.'+enc(p));const v=r[0]?r[0].data:undefined;if(v!==undefined)cache.set(p,v);return snap(p,v)},
+   set:async v=>{await sbReq('POST','?on_conflict=user_id,path',{path:p,data:v,updated_at:new Date().toISOString()},'resolution=merge-duplicates,return=minimal');cache.set(p,JSON.parse(JSON.stringify(v)))},
+   delete:async()=>{await sbReq('DELETE','?path=eq.'+enc(p));cache.delete(p)},
+   onSnapshot:(f)=>{if(!dl.has(p))dl.set(p,[]);dl.get(p).push(f);start();return()=>{}}}),
+  collection:p=>({get:async()=>{const r=await sbReq('GET','?select=path,data&path=like.'+enc(p+'/*'));for(const x of r)cache.set(x.path,x.data);return{docs:r.filter(x=>!x.path.slice(p.length+1).includes('/')).map(x=>({data:()=>x.data})),metadata:{fromCache:false}}},
+   onSnapshot:(f)=>{if(!cl.has(p))cl.set(p,[]);cl.get(p).push(f);start();return()=>{}}})};
+ return db}
+async function sbFromLink(){const h=location.hash;if(!/access_token=|error_description=/.test(h))return;const q=new URLSearchParams(h.slice(1));history.replaceState(null,'',location.pathname+location.search+'#simdi');
+ const at=q.get('access_token');if(!at){toast(t('sbErr')+': '+(q.get('error_description')||''));return}
+ try{const r=await fetch(SB_URL+'/auth/v1/user',{headers:{apikey:SB_KEY,Authorization:'Bearer '+at}});const u=await r.json();if(!r.ok||!u.id)throw 0;sbKeep({access_token:at,refresh_token:q.get('refresh_token'),expires_at:Date.now()+(+q.get('expires_in')||3600)*1000,user:{id:u.id,email:u.email}});PREFER_REMOTE=true;toast(t('sbOn'));initDb()}catch(e){toast(t('sbErr'))}}
+function renderSync(){const b=$('#sbbox');if(!b)return;if(HASCLAUDE()){b.hidden=true;return}b.hidden=false;
+ const tip=`<button type="button" class="qi" data-tip="${esc(t('sbTip'))}" aria-label="i">i</button>`;
+ if(SBS){b.innerHTML=`<p style="margin:0 0 8px"><b>${esc(t('sbOn'))}</b> ${tip}<br><span class="small mut">${esc(SBS.user.email)}</span></p><button data-act="sb-out">${esc(t('sbOut'))}</button>`;return}
+ b.innerHTML=`<p style="margin:0 0 8px"><b>${esc(t('sbOff'))}</b> ${tip}</p><div class="row" style="justify-content:flex-start"><input type="email" id="sbmail" autocomplete="email" placeholder="${esc(t('sbMail'))}" aria-label="${esc(t('sbMail'))}"><input type="password" id="sbpw" autocomplete="current-password" placeholder="${esc(t('sbPw'))}" aria-label="${esc(t('sbPw'))}"></div><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="pri" data-act="sb-in">${esc(t('sbIn'))}</button><button data-act="sb-up">${esc(t('sbUp'))}</button></div><p id="sbmsg" class="small mut"></p>`}
+async function sbDo(kind){const m=$('#sbmsg'),mail=$('#sbmail').value.trim(),pw=$('#sbpw').value;if(!mail||pw.length<8){m.textContent=t('sbNeed');return}m.textContent=t('busy');
+ try{if(kind==='up'){const j=await sbAuth('signup',{email:mail,password:pw});if(j.access_token){sbKeep(sbSess(j));}else{m.textContent=t('sbCheck');return}}
+  else sbKeep(sbSess(await sbAuth('token?grant_type=password',{email:mail,password:pw})));
+  PREFER_REMOTE=true;renderSync();initDb()}catch(e){m.textContent=t('sbErr')+': '+e.message}}
 
 /* ---------- e2e ---------- */
 let KEY=null,CRYPT=null,PEND=null;const TE=new TextEncoder(),TD=new TextDecoder();
@@ -970,11 +1013,10 @@ function listen(db){
  try{db.collection(base+'/sessions').onSnapshot(async q=>{if(!q||!q.docs)return;const have=new Set(S.sessions.map(s=>s.id));let n=0;for(const d of q.docs){const r0=d.data();if(!r0||!r0.id||have.has(r0.id))continue;let r;try{r=await decO(r0)}catch(e){continue}if(r&&r.id&&!have.has(r.id)&&!S.gone.includes(r.id)){S.sessions.push(JSON.parse(JSON.stringify(r)));n++}}if(n){save();renderAll()}},()=>{})}catch(e){}
 }
 async function initDb(){
- if(!window.claude||typeof claude.use!=='function')return;
- claude.use('downloads').then(d=>DL=d).catch(()=>{});
  const wait=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
- try{
-  const db=await claude.use('db');if(!db)return;const us=await claude.use('user');if(!us)return;const id=await us.id();if(!id)return;
+ try{let db,id;
+  if(HASCLAUDE()){claude.use('downloads').then(d=>DL=d).catch(()=>{});db=await claude.use('db');if(!db)return;const us=await claude.use('user');if(!us)return;id=await us.id();if(!id)return}
+  else{if(!SBS||!await sbToken())return;db=sbDb();id=SBS.user.id}
   base='data/users/'+id+'/lists';
   const cs=await Promise.race([db.doc(base+'/meta/crypt').get(),wait(10000)]);if(!cs)return;
   if(cs.exists){CRYPT=cs.data();if(!KEY)KEY=await storedKey();if(!KEY){showLock(true);return}}
@@ -984,7 +1026,7 @@ async function initDb(){
   const cached=!!((ms.metadata&&ms.metadata.fromCache)||(qs.metadata&&qs.metadata.fromCache));
   DB=db;
   const md=ms.exists?await decO(ms.data()):null,rU=md?(md.updated||0):0;
-  if(md&&rU>(S.updated||0))adoptMeta(md);
+  if(md&&(PREFER_REMOTE||rU>(S.updated||0)))adoptMeta(md);PREFER_REMOTE=false;
   if(KEY&&ms.exists&&!ms.data().enc&&!cached)pushMeta();
   const have=new Set(S.sessions.map(s=>s.id)),gone=new Set(S.gone),remote=new Set();
   for(const d of qs.docs){const r0=d.data();if(!r0||!r0.id)continue;let r;try{r=await decO(r0)}catch(e){continue}if(!r||!r.id)continue;if(KEY&&!r0.enc){pushSession(r);}remote.add(r.id);if(gone.has(r.id)){db.doc(base+'/sessions/'+r.id).delete().catch(()=>{});continue}if(!have.has(r.id))S.sessions.push(JSON.parse(JSON.stringify(r)))}
@@ -1072,7 +1114,7 @@ document.addEventListener('click',e=>{
  else if(d.act==='json')download('akis-yedek-'+today()+'.json',JSON.stringify(Object.assign({madeBy:'Flowy · © Alihan Ölçer · GPL-3.0'},S),null,1),'application/json');
  else if(d.act==='copycsv')copy(csv());
  else if(d.act==='copyjson')copy(JSON.stringify(Object.assign({madeBy:'Flowy · © Alihan Ölçer · GPL-3.0'},S)));
- else if(d.act==='guide')showOnb(4,true);else if(d.act==='go-plan')location.hash='plan';else if(d.act==='go-duzen')location.hash='duzen';else if(d.act==='e2eon')enableE2E();else if(d.act==='unlock')unlock();else if(d.act==='lockskip')showLock(false);else if(d.act==='pasteimp'){const v=$('#pastebox').value.trim();if(v){importText(v);$('#pastebox').value=''}}
+ else if(d.act==='guide')showOnb(4,true);else if(d.act==='go-plan')location.hash='plan';else if(d.act==='go-duzen')location.hash='duzen';else if(d.act==='sb-in')sbDo('in');else if(d.act==='sb-up')sbDo('up');else if(d.act==='sb-out'){sbKeep(null);DB=null;renderSync();renderE2E();toast(t('sbBye'))}else if(d.act==='e2eon')enableE2E();else if(d.act==='unlock')unlock();else if(d.act==='lockskip')showLock(false);else if(d.act==='pasteimp'){const v=$('#pastebox').value.trim();if(v){importText(v);$('#pastebox').value=''}}
  else if(d.act==='desk')deskAction();
  else if(d.act==='rep'){const r=report();const e=$('#rep');e.textContent=r;e.hidden=!r}
  else if(d.act==='repcopy'){const r=report();if(r)copy(r)}
@@ -1139,6 +1181,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{wake();if(!document.hidden)tick()});
 setInterval(tick,500);
 if(!window.claude||typeof claude.use!=='function')document.documentElement.classList.add('noclaude');
+if(!HASCLAUDE())sbFromLink();
 tagLayout();applyIcons();renderAll();watchSecs();
 if(!window.claude||typeof claude.use!=='function'){if(migrate()){save(true);renderAll()}if(FIRST)showOnb(0)}
 initDb();

@@ -26,7 +26,15 @@ Sayaç ileri sayar. Sen durdurunca, ne kadar çalıştıysan ona göre bir mola 
 
 Kayıtların **sadece kendi tarayıcında** durur. Kimseye gönderilmez. Yedek almak için: Ayarlar → Kayıt ve yedek → JSON indir.
 
-> 💡 Bu çevrimdışı sürümde cihazlar arası eşitleme yok. Bir cihazdan diğerine taşımak için yedeği indirip öbür tarafta "Dosyadan yükle"yi kullan.
+Ya da kurulum yapmadan tarayıcıdan aç: **https://alihanolcer.github.io/flowy/**
+
+### Cihazlar arası eşitleme (isteğe bağlı) 🔄
+
+Ayarlar → Kayıt ve yedek → **Hesap aç / Giriş yap**. Telefonla bilgisayar arasında kayıtların eşitlenir.
+
+- Sunucuda her kullanıcı **yalnızca kendi** satırlarını görebilir (Supabase Row Level Security).
+- **Uçtan uca şifrelemeyi** açarsan kayıtlar cihazından çıkmadan senin parolanla şifrelenir; sunucuda sadece şifreli hali durur. Parolayı unutursan sunucudaki kopya açılamaz, cihazındaki kopya kalır.
+- Giriş yapmazsan hiçbir şey hiçbir yere gönderilmez.
 
 ## Kendine göre değiştir (kod bilmeden) 🛠️
 

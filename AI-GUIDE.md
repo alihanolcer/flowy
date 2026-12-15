@@ -36,7 +36,8 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 | `/* look */` | Theme decorations `DECO`, theme list `SKINS`, `applySkin()`, custom-color theme |
 | `/* views */` | `render*()` functions for each screen, `barHTML()` for progress bars |
 | `/* phone */`, `/* mac app */` | iPhone Shortcut helper, desktop app hooks (only active inside Claude) |
-| `/* e2e */`, `/* sync */` | Optional encryption and cloud sync. **Only active when the page runs inside Claude** (`window.claude` exists). In the downloaded file they are inactive and harmless. |
+| `/* independent sync (Supabase) */` | Used outside Claude. `SB_URL` / `SB_KEY` point to the author's Supabase project. **If you fork Flowy, replace them with your own project** (table `flowy_docs`, SQL in `SUPABASE.md`). `sbDb()` mimics the small database interface the sync code expects. |
+| `/* e2e */`, `/* sync */` | Optional end-to-end encryption (AES-GCM, key from a passphrase via PBKDF2) and the sync logic. Works with Claude's database or with Supabase. |
 | `/* export / import */` | JSON/CSV backup and import |
 | `report()`, `repOpt()` | Customizable report (sections, task filter, txt / Markdown / CSV), options in `S.settings.rep` |
 | `/* layout */` | `LAY` registry: show/hide/reorder tabs and blocks (`S.settings.layout`). `ADV` list: items hidden unless "Advanced settings" is on (`S.settings.adv`) |
