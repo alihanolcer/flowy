@@ -17,7 +17,7 @@ Flowy ileri sayan bir çalışma sayacı. Durdurduğunda, ne kadar çalıştığ
 - Haftanı gün gün planla. Ders saatlerini ve ECTS'den tahmini çalışma süresini ekle.
 - Her bloğun sonunda ne yaptığını bir cümleyle yaz. İstediğin tarih aralığı için metin, Markdown ya da CSV rapor al.
 - Arkadaşlarınla aynı odada çalış. İstersen başlat ve durdur herkeste aynı anda olur.
-- Temaları, yazıları ve sayıları kendine göre değiştir. Türkçe ve İngilizce kullan.
+- Temaları, yazıları ve sayıları Ekstra sekmesinden kendine göre değiştir. Türkçe ve İngilizce kullan.
 
 ### Nasıl açılır
 
@@ -50,7 +50,7 @@ Flowy is a study timer that counts up. When you stop, it suggests a break based 
 - Plan your week day by day. Add class hours and estimated study time from ECTS.
 - Write one sentence about what you did after each block. Export a text, Markdown or CSV report for any date range.
 - Study with friends in the same room. If you like, start and stop happen for everyone at once.
-- Change themes, texts and numbers to suit you. Use it in Turkish or English.
+- Change themes, texts and numbers to suit you in the Extras tab. Use it in Turkish or English.
 
 ### How to open it
 

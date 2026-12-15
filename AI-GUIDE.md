@@ -25,12 +25,13 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 | Top `<!-- ... -->` | License header (keep) |
 | `manifest.webmanifest`, `sw.js`, icons | Install-to-home-screen and offline cache for the hosted copy (GitHub Pages). Bump the cache name in `sw.js` when you change file names. |
 | `<style>` | All CSS. Themes are `html[data-skin=...]` blocks with variables: `--bg`, `--card`, `--ink`, `--acc`, `--sup`, `--line`, `--deco`. Colors use `light-dark(light, dark)`. |
-| `<header>` / `<nav>` | Logo and the 4 tabs: Şimdi (Now), Plan, Kayıtlar (Log), Ayarlar (Settings) |
+| `<header>` / `<nav>` | Logo and the 5 tabs: Sayaç (Timer, `#simdi`), Plan, İlerleme (Progress, `#kayit`), Ekstra (Extras, `#ekstra`), Ayarlar (Settings, `#ayar`). Hash names are kept from older versions. |
 | `#v-simdi` | Timer screen: big ring, start/stop, task picker, "park" field, today panel |
 | `#v-plan` | Today's plan (per-task minute targets for today) |
 | `#v-duzen` | Week layout (same Plan tab, "Hafta" toggle): weekday template, donut chart, courses with ECTS |
 | `#v-kayit` | Log: KPIs, per-task bars, last 14 days, insights, session table, manual add/remove, report export |
-| `#v-ayar` | Settings, split into sections with an icon sub-nav (`data-sec`, `data-ico`) |
+| `#v-ekstra` | Extras: difficulty, layout, very detailed settings, shortcuts, research |
+| `#v-ayar` | Settings: look, breaks, notifications, devices, tasks, my data, about. Both use an icon sub-nav (`data-sec`, `data-ico`) |
 | `/* texts */` | `const L = { key: ['Türkçe', 'English'] }` and `t(key)` |
 | `/* state */` | `fresh()`, default tasks `DEF`, `fix()`, `migrate()`, `save()`, helpers like `targetOn()`, `focusOn()`, `breakFor()` |
 | `/* sound & signals */` | `chime()` (WebAudio tones) and `signal()` (sound, banner, notification, vibration per event; settings in `S.settings.sig`) |
