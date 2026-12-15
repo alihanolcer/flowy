@@ -1,68 +1,75 @@
 # Flowy
 
-Flowy is a study timer that counts up. When you stop, it suggests a break based on how long you worked. It tracks minutes of focus per task, not pages or checkboxes.
+[Türkçe](#türkçe) · [English](#english)
 
-English below.
+https://alihanolcer.github.io/flowy/
 
-Open it in a browser: https://alihanolcer.github.io/flowy/
+---
 
-## Ne yapar?
+## Türkçe
 
-- Sayaç ileri sayar. 25. dakikada seni durdurmaz.
-- Durduğunda, ne kadar çalıştıysan ona göre bir mola önerir.
-- Her görev için günlük ve haftalık dakika hedefi koyarsın. Hedefi aşan süre ayrı renkte görünür.
-- Hafta düzeninde gün gün plan, ders saatleri ve ECTS'den tahmini çalışma süresi var.
-- Her bloğun sonunda ne yaptığını bir cümleyle yazabilirsin. İstediğin tarih aralığı için rapor alırsın (metin, Markdown ya da CSV).
-- Çalışırken aklına gelen bir şeyi "park et" kutusuna yazıp işine dönersin.
-- İsteğe bağlı zorluk seviyesi: fazla çalıştığın süre haftanın kalanına ya da ertesi güne geçebilir.
-- Birkaç tema, kendi renklerin, Türkçe ve İngilizce.
+Flowy ileri sayan bir çalışma sayacı. Durdurduğunda, ne kadar çalıştığına göre bir mola önerir. Başarıyı bitirdiğin sayfayla değil, gerçekten odaklandığın dakikalarla ölçer.
 
-## Nasıl kullanılır
+### Neler yapabilirsin
 
-Üç yol var, üçü de ücretsiz:
+- Sayacı başlat, akışın bozulmadıkça devam et. 25. dakikada zorla durmaz.
+- Her görev için günlük ve haftalık dakika hedefi koy. Hedefi aşan süre ayrı renkte görünür.
+- Haftanı gün gün planla. Ders saatlerini ve ECTS'den tahmini çalışma süresini ekle.
+- Her bloğun sonunda ne yaptığını bir cümleyle yaz. İstediğin tarih aralığı için metin, Markdown ya da CSV rapor al.
+- Arkadaşlarınla aynı odada çalış. İstersen başlat ve durdur herkeste aynı anda olur.
+- Temaları, yazıları ve sayıları kendine göre değiştir. Türkçe ve İngilizce kullan.
 
-1. **Tarayıcıda:** https://alihanolcer.github.io/flowy/ adresini aç.
-2. **Telefona uygulama gibi:** Aynı adresi aç. iPhone'da Safari'de Paylaş → Ana Ekrana Ekle, Android'de Chrome'da ⋮ → Ana ekrana ekle. Bir kez açtıktan sonra internetsiz de çalışır.
-3. **Tek dosya, tamamen çevrimdışı:** Uygulamada Ayarlar → Hakkında → Çevrimdışı sürümü indir, ya da buradan `index.html` dosyasını indir. Çift tıklayınca açılır.
+### Nasıl açılır
 
-## Kurulum yok
+1. Tarayıcıda yukarıdaki adresi aç.
+2. Telefona ya da bilgisayara uygulama olarak kur. Adımlar uygulamada Ayarlar → Cihazlar bölümünde, cihazına göre yazıyor.
+3. Tamamen çevrimdışı kullanmak için Ayarlar → Hakkında → Çevrimdışı sürümü indir. Dosyaya çift tıklaman yeterli.
 
-`index.html` dosyasını indirip çift tıkla. İnternet, hesap ya da kurulum gerekmez. Kayıtların kendi tarayıcında durur ve hiçbir yere gönderilmez. Yedek için: Ayarlar → Kayıt ve yedek → JSON indir.
+### Kayıtların
 
-## Cihazlar arası eşitleme (isteğe bağlı)
+Kayıtların varsayılan olarak yalnızca kendi cihazında durur. Hesap açarsan cihazların arasında eşitlenir. Sunucuda herkes yalnızca kendi kayıtlarını görebilir. Uçtan uca şifrelemeyi açarsan sunucuda sadece şifreli hali durur. Parolayı unutursan sunucudaki kopya açılamaz, cihazındaki kopya kalır.
 
-Ayarlar → Gelişmiş ayarlar → Kayıt ve yedek → Hesap aç. Giriş yaparsan telefonla bilgisayar arasında kayıtların eşitlenir.
+### Kendine göre değiştir
 
-Sunucuda herkes yalnızca kendi satırlarını görebilir (Supabase Row Level Security). Uçtan uca şifrelemeyi açarsan kayıtlar cihazından çıkmadan senin parolanla şifrelenir ve sunucuda sadece şifreli hali durur. Parolayı unutursan sunucudaki kopya açılamaz, cihazındaki kopya kalır. Giriş yapmazsan hiçbir şey gönderilmez.
+Flowy tek bir dosya. `index.html` ve `AI-GUIDE.md` dosyalarını bir yapay zekâ asistanına ver ve ne istediğini yaz, örneğin "mor bir tema ekle" ya da "mola bitince kuş sesi çalsın". Sana yeni bir `index.html` verir. Kendi Supabase sunucunu kurmak istersen adımlar `SUPABASE.md` dosyasında.
 
-## Kendine göre değiştirmek
+### Lisans ve katkı
 
-Flowy tek bir dosya, bu yüzden bir yapay zekâ asistanıyla değiştirmesi kolay. `index.html` ile `AI-GUIDE.md` dosyalarını sohbete yükle ve ne istediğini düz bir dille yaz. Örnek istekler:
-
-- "Varsayılan görevleri Anatomi, Fizyoloji ve İngilizce yap."
-- "Mor tonlarında sakin bir tema ekle."
-- "Mola bitince kısa bir kuş sesi çalsın."
-
-Sana yeni bir `index.html` verir. Beğenmezsen eskisi duruyor. `AI-GUIDE.md` dosyası yapay zekâya kodun haritasını verir, böylece neyi nerede değiştireceğini bilir.
-
-## Paylaşmak ve katkı
-
-Flowy özgür ve açık kaynak ([GPL-3.0](LICENSE)). Kendin için istediğin gibi kullan ve değiştir. Başkalarına dağıtırsan açık kaynak kalmasını ve emeği geçenlerin adlarının durmasını rica ediyorum, lisans da bunu istiyor.
-
-Bir hata, fikir ya da düzeltme için Issues sekmesine yazabilir veya Pull Request gönderebilirsin. Katkın kabul edilirse adın [CONTRIBUTORS.md](CONTRIBUTORS.md) dosyasına eklenir.
-
-Molalar ve hedefler hangi araştırmalara dayanıyor, uygulamada Ayarlar → Araştırmalar bölümünde listeli.
+Flowy özgür ve açık kaynak, lisansı [GPL-3.0](LICENSE). Kendin için istediğin gibi kullan ve değiştir. Başkalarına dağıtırsan açık kaynak kalmasını ve emeği geçenlerin adlarının durmasını rica ediyorum. Lisans da bunu istiyor. Hata, fikir ya da düzeltme için Issues sekmesine yaz ya da Pull Request gönder. Katkın kabul edilirse adın [CONTRIBUTORS.md](CONTRIBUTORS.md) dosyasına eklenir.
 
 ---
 
 ## English
 
-Flowy counts up while you work. When you stop, it suggests a break sized to how long you focused. It measures minutes of focus per task, and keeps a log you can export as text, Markdown or CSV.
+Flowy is a study timer that counts up. When you stop, it suggests a break based on how long you worked. It measures success by the minutes you really focused, not by the pages you finished.
 
-Download `index.html` and open it. No install, no account, works offline, and your data stays in your browser. Optional sync between devices uses Supabase with row-level security and optional end-to-end encryption.
+### What you can do
 
-To change it, give `index.html` and `AI-GUIDE.md` to any AI assistant and describe what you want.
+- Start the timer and keep going while you're in flow. It won't stop you at minute 25.
+- Set daily and weekly minute targets for each task. Time past the target shows in a separate color.
+- Plan your week day by day. Add class hours and estimated study time from ECTS.
+- Write one sentence about what you did after each block. Export a text, Markdown or CSV report for any date range.
+- Study with friends in the same room. If you like, start and stop happen for everyone at once.
+- Change themes, texts and numbers to suit you. Use it in Turkish or English.
 
-License: GPL-3.0. Use and modify it however you like. If you distribute it, keep it open source and keep the credits. Issues and pull requests are welcome.
+### How to open it
 
-Made by Alihan Ölçer. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+1. Open the address above in a browser.
+2. Install it as an app on your phone or computer. The steps for your device are in the app under Settings → Devices.
+3. To use it fully offline, go to Settings → About → Download offline version. Double-click the file.
+
+### Your data
+
+By default your data stays only on your own device. Create an account and it syncs across your devices. On the server, everyone can see only their own data. Turn on end-to-end encryption and the server only holds the encrypted form. If you forget the passphrase, the server copy can't be opened, and the copy on your device stays.
+
+### Make it your own
+
+Flowy is one file. Give `index.html` and `AI-GUIDE.md` to an AI assistant and say what you want, for example "add a purple theme" or "play a bird sound when the break ends". It gives you a new `index.html`. If you want your own Supabase server, the steps are in `SUPABASE.md`.
+
+### License and contributing
+
+Flowy is free and open source under [GPL-3.0](LICENSE). Use and change it however you like for yourself. If you share it with others, please keep it open source and keep the names of everyone who worked on it. The license asks for this too. For bugs, ideas or fixes, write in the Issues tab or send a pull request. If your contribution is merged, your name goes into [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+---
+
+Alihan Ölçer · [CONTRIBUTORS.md](CONTRIBUTORS.md)
