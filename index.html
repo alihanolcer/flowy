@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<!--
+Flowy · made by Alihan Ölçer · free and open source software
+Copyright (C) 2026 Alihan Ölçer
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<html lang="tr" data-skin="gokkusagi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flowy</title>
+<meta name="author" content="Alihan Ölçer">
+<meta name="copyright" content="© 2026 Alihan Ölçer · GPL-3.0-or-later">
+<meta name="claude:search" content="A Flowtime study timer that counts up while you focus on one task and suggests a break sized to how long you worked. You set daily minute targets per task, log interruptions and stray thoughts, rate your focus, and see daily and weekly totals per task, in Turkish or English. Calm themes include wind and clouds, rainbow, night, forest or your own colors. Also called flowmodoro, focus tracker or study log.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications", "menu-bar"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-skin=ruzgar]{--bg:light-dark(#e6f2fa,#0d1b29);--card:light-dark(#fff,#14273a);--ink:light-dark(#0f2738,#e5f0f7);--mut:light-dark(#4d687c,#94afc3);--acc:#ef9a35;--sup:light-dark(#5ea7d6,#5a9cc7);--line:light-dark(#cde1ee,#24405a);--deco:light-dark(#ffffff,#1c3550)}
+html[data-skin=gokkusagi]{--bg:light-dark(#fff7fb,#16111b);--card:light-dark(#fff,#211a28);--ink:light-dark(#2a1630,#f6eaf7);--mut:light-dark(#6e5476,#b9a3c0);--acc:#e5297a;--sup:light-dark(#7b5cd6,#a58bf0);--line:light-dark(#f0dbe8,#3a2d44);--deco:light-dark(#ffe3f0,#2b2133)}
+html[data-skin=gece]{--bg:light-dark(#eceefb,#090c20);--card:light-dark(#fff,#121735);--ink:light-dark(#151a3d,#e8eafc);--mut:light-dark(#555c8a,#9aa1d0);--acc:#ff5f72;--sup:light-dark(#2d9fd8,#59cfff);--line:light-dark(#d6daf3,#252c57);--deco:light-dark(#d9ddf7,#1a2150)}
+html[data-skin=orman]{--bg:light-dark(#edf4e8,#0e1810);--card:light-dark(#fff,#16241a);--ink:light-dark(#18301d,#e4f0e4);--mut:light-dark(#4f6b54,#9dbba2);--acc:#e39a32;--sup:light-dark(#4c9a5c,#6cbf7c);--line:light-dark(#d4e5cd,#26402c);--deco:light-dark(#d8ead0,#1c3322)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px}
+#todaybars .qadj{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}button.mini{min-height:28px;padding:0 9px;border-radius:999px;font-size:13px;line-height:1}
+a.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px;color:inherit;text-decoration:none;box-sizing:border-box}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1a1205;font-weight:500}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.mut{color:var(--mut)}.small{font-size:13px}
+[hidden]{display:none!important}
+.qi{position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font:italic 600 13px Georgia,serif;color:var(--mut);background:transparent;cursor:help;flex:none}
+.qi::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:min(300px,80vw);background:var(--ink);color:var(--bg);font:300 13px/1.45 Lexend,system-ui,sans-serif;padding:8px 10px;border-radius:10px;text-align:start;opacity:0;pointer-events:none;transition:opacity .15s;z-index:8;white-space:normal}
+.qi:hover::after,.qi:focus::after{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:18px 0 6px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:32px;display:flex;align-items:center;gap:10px}
+header h1 svg{width:34px;height:34px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+#banner{position:sticky;top:0;z-index:5;background:var(--acc);color:#1a1205;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#banner button{background:#fff8;border-color:#0002;min-height:36px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 10px 8px 16px;border-radius:12px;z-index:9;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast button{min-height:36px;background:transparent;color:var(--bg);border-color:var(--bg)}
+</style>
+<div id="banner" hidden role="status"><b></b><span></span><button data-act="banner-x" data-l10n="ok">Tamam</button></div>
+<header><div class="wrap">
+<h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--line)" stroke-width="5"/><path d="M20 5 A15 15 0 1 1 6.5 26.5" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/><path d="M12 22 C16 19 21 25 28 20" fill="none" stroke="var(--sup)" stroke-width="2.5" stroke-linecap="round"/></svg><span data-l10n="app">Flowy</span></h1>
+<nav>
+<a href="#simdi" data-v="simdi" data-l10n="navNow">Şimdi</a>
+<a href="#plan" data-v="plan" data-l10n="navPlanTab">Plan</a>
+<a href="#kayit" data-v="kayit" data-l10n="navLog">Kayıtlar</a>
+<a href="#ayar" data-v="ayar" data-l10n="navSet">Ayarlar</a>
+</nav>
+</div></header>
+
+<style>
+.view{padding-top:12px;padding-bottom:48px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.deco{position:absolute;inset:-10px -18px auto -18px;height:520px;z-index:0;pointer-events:none;overflow:hidden}
+.deco svg{width:100%;height:100%}
+.timer{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0}
+.ringbox{position:relative;width:min(380px,82vw);aspect-ratio:1}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16%}
+#clock{font-size:clamp(46px,12vw,76px);font-weight:400;font-variant-numeric:tabular-nums;line-height:1}
+#state{font-size:15px;color:var(--mut);margin-top:6px}
+#sub{font-size:14px;color:var(--mut);margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+#task{min-width:220px}
+.big{font-size:18px;padding:10px 26px;min-width:140px}
+#onb .opt{margin:3px}#onb .opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#onb .dots{display:flex;gap:6px;justify-content:center;margin:14px 0 0}#onb .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#onb .dots i.on{background:var(--acc)}#onb h2{margin:0 0 6px}#onb .tip{text-align:left;display:flex;gap:12px;align-items:flex-start;margin:12px 0}#onb .tip b{font-size:22px;line-height:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chips button{border-radius:999px;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--sup);border-color:var(--sup);color:#fff}
+.park{display:flex;gap:8px;width:min(460px,100%)}
+.park input{flex:1}
+.tip{max-width:460px;text-align:center;font-size:14px;color:var(--mut)}
+.panel{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:20px;margin-bottom:10px}
+.bars{display:grid;gap:12px}
+.bar .t{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar .tr{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px;position:relative}
+.bar .f{height:100%;border-radius:99px}
+.bar.done .t b::after{content:" ✓";color:var(--sup)}
+.bar .tr{display:block}
+.bar .tr .f{position:absolute;left:0;top:0;bottom:0}
+.bar .xf{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--sup));box-shadow:0 0 10px var(--acc)}
+.bar .mk{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.xtra{color:var(--acc);font-weight:500}
+#endp{max-width:520px;width:100%}
+.rate{display:flex;gap:6px}
+.rate button{flex:1;min-width:0;padding:8px 0}
+.rate button[aria-pressed=true]{background:var(--sup);color:#fff;border-color:var(--sup)}
+.step{display:flex;gap:8px;align-items:center}
+.step b{font-size:22px;font-weight:500;min-width:72px;text-align:center}
+.stepbox{display:grid;gap:4px;width:min(460px,100%)}
+.hint{max-width:420px;text-align:center;font-size:14px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:0}
+#sclink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--sup);color:#fff;text-decoration:none;font-weight:500}
+#runstep{font-size:14px;color:var(--mut);text-align:center;max-width:420px;margin:0}
+</style>
+<main>
+<section class="view wrap" id="v-simdi">
+<div class="stage">
+<div class="deco" id="deco" aria-hidden="true"></div>
+<div class="timer">
+<div class="row"><label class="mut small" for="task" data-l10n="task">Görev</label><select id="task"></select></div>
+<div class="ringbox">
+<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="var(--card)" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="100" cy="100" r="88" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/></svg>
+<div class="c"><div id="clock">00:00</div><div id="state">Hazır</div><div id="sub"></div></div>
+</div>
+<p id="hint" class="hint" hidden></p>
+<div class="stepbox" id="stepbox"><label for="firststep" class="mut small" data-l10n="firstStep">İlk somut adımım (isteğe bağlı)</label><input id="firststep" data-l10n-ph="firstStepPh"><p class="mut small" id="lastnext" hidden></p></div>
+<div class="row" id="ctl"></div>
+<p id="runstep" hidden></p>
+<div class="chips" id="types" hidden>
+<span class="mut small" style="width:100%;text-align:center" data-l10n="whatInt">Ne böldü?</span>
+<button data-it="konuşma" data-l10n="int_konuşma">Biri konuştu</button><button data-it="düşünce" data-l10n="int_düşünce">Kendi düşüncem</button><button data-it="telefon" data-l10n="int_telefon">Telefon / bildirim</button><button data-it="diğer" data-l10n="int_diğer">Diğer</button>
+</div>
+<div class="panel" id="endp" hidden></div>
+<div class="park"><input id="parkin" data-l10n-ph="parkPh" data-l10n-aria="parkAria"><button data-act="park" data-l10n="park">Park et</button></div>
+<p class="tip" id="tip"></p>
+<a id="sclink" hidden></a>
+</div>
+<div class="panel">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0"><span id="tdh">Bugün</span><button type="button" class="qi" data-l10n-tip="todayNote" aria-label="i">i</button></h2><div class="seg" id="tmode"><button data-tm="d" aria-pressed="true" data-l10n="pToday">Bugün</button><button data-tm="w" data-l10n="pWeek">Bu hafta</button></div></div>
+<p class="mut small" id="todaysum"></p>
+<div class="bars" id="todaybars"></div>
+
+</div>
+</div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:500;font-size:14px;color:var(--mut)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:middle}
+.num{width:96px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plist li{display:flex;gap:10px;align-items:center}
+.plist li span{flex:1}
+.plist li.ok span{text-decoration:line-through;color:var(--mut)}
+.plist input[type=checkbox]{width:22px;height:22px;min-height:0}
+.x{min-height:36px;padding:4px 10px}
+.big-total{font-size:40px;font-weight:400;line-height:1}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<section class="view wrap" id="v-plan" hidden>
+<div class="row" style="justify-content:space-between;margin:8px 0 14px"><h2 style="font-size:36px;margin:0"><span data-l10n="navPlanTab">Plan</span><button type="button" class="qi" data-l10n-tip="planIntro" aria-label="i">i</button></h2><div class="seg"><button data-act="go-plan" aria-pressed="true" data-l10n="pToday">Bugün</button><button data-act="go-duzen" aria-pressed="false" data-l10n="pWeekT">Hafta</button></div></div>
+<div class="grid2">
+<div class="panel">
+<table class="stack"><thead><tr><th data-l10n="task">Görev</th><th data-l10n="todayMin">Bugün (dk)</th><th data-l10n="done">Yapılan</th></tr></thead><tbody id="planrows"></tbody></table>
+<div class="row" style="justify-content:space-between;margin-top:14px"><div><div class="big-total" id="plantotal">0</div><div class="mut small" data-l10n="plannedFocus">bugün planlanan odak</div></div>
+<button data-act="plan-default" data-l10n="planDefault">Bugünküleri varsayılan yap</button></div>
+</div>
+<div class="panel">
+<h2><span data-l10n="parked">Park edilen düşünceler</span><button type="button" class="qi" data-l10n-tip="parkedNote" aria-label="i">i</button></h2>
+<ul class="plist" id="parklist"></ul>
+</div>
+</div>
+</section>
+
+<style>
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font-size:30px;font-weight:400;line-height:1.1}
+.days{display:grid;gap:6px}
+.day{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.day .tr{height:14px;border-radius:99px;background:var(--line);display:flex;overflow:hidden}
+.day .tr i{display:block;height:100%}
+.day .tgt{position:relative}
+form.add{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+form.add label{display:grid;font-size:13px;color:var(--mut)}
+.ins p{margin:6px 0}
+</style>
+<section class="view wrap" id="v-kayit" hidden>
+<div class="row" style="justify-content:space-between;margin:8px 0">
+<h2 style="font-size:36px" data-l10n="navLog">Kayıtlar</h2>
+<div class="seg" id="period"><button data-p="1" aria-pressed="true" data-l10n="pToday">Bugün</button><button data-p="7" data-l10n="pWeek">Bu hafta</button><button data-p="30" data-l10n="p30">Son 30 gün</button></div>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+<div class="panel"><h2 data-l10n="byTask">Görevlere göre</h2><div class="bars" id="taskbars"></div></div>
+<div class="panel"><h2><span data-l10n="last14">Son 14 gün</span><button type="button" class="qi" data-l10n-tip="last14Note" aria-label="i">i</button></h2><div class="days" id="days"></div></div>
+</div>
+<div class="panel ins" style="margin-top:24px" id="ins"></div>
+<div class="panel" style="margin-top:24px">
+<h2 data-l10n="sessions">Oturumlar</h2>
+<form class="add" id="addf"><label><span data-l10n="task">Görev</span><select id="a-task"></select></label><label><span data-l10n="date">Tarih</span><input type="date" id="a-date" required></label><label><span data-l10n="startOpt">Başlangıç (isteğe bağlı)</span><input type="time" id="a-time"></label><label><span data-l10n="minutes">Dakika</span><input type="number" id="a-min" min="1" max="600" value="20" required class="num"></label><button class="pri" type="submit" data-l10n="gAdd">+ Ekle</button><button type="button" data-act="gsub" data-l10n="gSub">− Çıkar</button><button type="button" class="qi" data-l10n-tip="godNote" aria-label="i">i</button></form>
+<input id="a-did" style="width:100%;margin-top:8px" data-l10n-ph="whatDid" data-l10n-aria="whatDid">
+<p class="small mut" id="g-now"></p>
+<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th data-l10n="date">Tarih</th><th data-l10n="task">Görev</th><th data-l10n="focus">Odak</th><th data-l10n="ints">Bölünme</th><th data-l10n="rating">Puan</th><th data-l10n="note">Not</th><th></th></tr></thead><tbody id="sessrows"></tbody></table></div>
+</div>
+<div class="panel" style="margin-top:24px">
+<h2><span data-l10n="report">Rapor</span><button type="button" class="qi" data-l10n-tip="reportTip" aria-label="i">i</button></h2>
+<div class="row" style="justify-content:flex-start">
+<label class="small mut" style="display:grid"><span data-l10n="from">Başlangıç</span><input type="date" id="r-from"></label>
+<label class="small mut" style="display:grid"><span data-l10n="to">Bitiş</span><input type="date" id="r-to"></label>
+<button class="pri" data-act="rep" data-l10n="makeReport">Rapor oluştur</button>
+<button data-act="repcopy" data-l10n="copy">Kopyala</button>
+<button data-act="repdl" data-l10n="download">İndir</button>
+</div>
+<pre id="rep" style="white-space:pre-wrap;font:14px/1.55 Lexend,system-ui,sans-serif;margin:14px 0 0" hidden></pre>
+</div>
+</section>
+
+<style>
+.subnav{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin-bottom:8px}
+.subnav button{position:relative;flex:none;border-radius:12px;min-height:44px;width:48px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.subnav svg,.sec>h2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sec>h2{display:flex;align-items:center;gap:10px}
+.subnav button::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:6}
+.subnav button:hover::after,.subnav button:focus-visible::after{opacity:1}
+h2 .qi,h3 .qi{margin-inline-start:6px;vertical-align:middle}
+.subnav button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{scroll-margin-top:70px;margin-top:24px}
+.sec>h2{font-size:24px;margin-bottom:12px}
+.skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.skin{text-align:start;padding:0;overflow:hidden;border-radius:16px;min-height:0}
+.skin i{display:block;height:56px}
+.skin span{display:block;padding:10px 12px}
+.skin[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.set{display:grid;gap:12px}
+.set label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.set input[type=checkbox],.set input[type=radio]{width:22px;height:22px;min-height:0}
+.set h3{font-size:17px;margin-top:6px}
+.ev{font-size:15px}.ev li{margin:6px 0}
+kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 7px;background:var(--card)}
+.colors{display:flex;gap:14px;flex-wrap:wrap}
+.colors label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.colors input[type=color]{width:64px;height:40px;padding:2px}
+</style>
+<style>
+.wbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 14px}
+.wbar label{display:flex;gap:6px;align-items:center;font-size:14px}
+.wbar input{width:96px}.wbar input[type=time]{width:130px}
+.dchips{display:flex;gap:6px;flex-wrap:wrap}
+.dchips button{min-height:40px;padding:6px 12px;border-radius:999px;position:relative}
+.dchips button.on{border-color:var(--ink)}
+.dchips button.off{opacity:.45;border-style:dashed}
+.dchips button[aria-current]{background:var(--ink);color:var(--bg)}
+.wgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:820px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.donut{width:min(260px,70vw);aspect-ratio:1;display:block;margin:0 auto}
+.leg{display:grid;gap:4px;font-size:14px;margin-top:10px}
+.leg div{display:flex;justify-content:space-between;gap:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
+.wtab input{width:76px;min-height:38px}
+.wtab td,.wtab th{padding:5px 6px}
+.ok{color:var(--sup)}.bad{color:var(--acc);font-weight:500}
+.cgrid input{width:64px;min-height:36px;padding:4px 6px}
+</style>
+<section class="view wrap" id="v-duzen" hidden>
+<div class="row" style="justify-content:space-between;margin:8px 0 14px"><h2 style="font-size:36px;margin:0"><span data-l10n="navPlanTab">Plan</span><button type="button" class="qi" data-l10n-tip="weekIntro" aria-label="i">i</button></h2><div class="seg"><button data-act="go-plan" aria-pressed="false" data-l10n="pToday">Bugün</button><button data-act="go-duzen" aria-pressed="true" data-l10n="pWeekT">Hafta</button></div></div>
+<div class="dchips" id="wdchips"></div>
+<div class="wbar">
+<label><span data-l10n="wStart">Başlangıç</span><input type="time" id="w-start"></label>
+<label><span data-l10n="wEnd">Bitiş</span><input type="time" id="w-end"></label>
+<label><span data-l10n="wLunch">Öğle (dk)</span><input type="number" id="w-lunch" min="0" max="180"></label>
+<label><span data-l10n="wAdmin">İdari işler (dk)</span><input type="number" id="w-admin" min="0" max="180"></label>
+</div>
+<div class="wgrid">
+<div class="panel"><svg class="donut" id="donut" viewBox="0 0 200 200" role="img"></svg><div class="leg" id="wleg"></div><p class="small" id="wwarn"></p></div>
+<div class="panel"><div class="scroll"><table class="wtab"><thead><tr><th data-l10n="task">Görev</th><th id="wcolDay">9–17</th><th data-l10n="evening">Akşam</th></tr></thead><tbody id="wrows"></tbody></table></div></div>
+</div>
+<div class="panel" style="margin-top:24px"><h2><span data-l10n="weekTotals">Haftalık toplam</span><button type="button" class="qi" data-l10n-tip="estTip" aria-label="i">i</button></h2>
+<div class="scroll"><table class="wtab"><thead><tr><th data-l10n="task">Görev</th><th data-l10n="planned">Plan</th><th data-l10n="estimate">Beklenen</th><th></th></tr></thead><tbody id="wtot"></tbody></table></div></div>
+<details class="panel" style="margin-top:24px" id="cdet"><summary><b data-l10n="courses">Dersler</b> <span class="mut small" data-l10n="coursesHint">ECTS, ders saatleri, beklenen süre</span></summary>
+<div class="scroll" style="margin-top:12px"><table class="wtab cgrid"><thead id="chead"></thead><tbody id="crows"></tbody></table></div>
+<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="newcourse" data-l10n-ph="newCoursePh"><button data-act="addcourse" data-l10n="addCourse">Ders ekle</button></div>
+</details>
+</section>
+
+<section class="view wrap" id="v-ayar" hidden>
+<h2 style="font-size:36px;margin:8px 0 4px" data-l10n="navSet">Ayarlar</h2>
+<div class="subnav" id="subnav">
+<button data-sec="s-look" data-ico="look" data-l10n-tip="secLook" data-l10n-aria="secLook"></button>
+<button data-sec="s-brk" data-ico="brk" data-l10n-tip="secBreaks" data-l10n-aria="secBreaks"></button>
+<button data-sec="s-alert" data-ico="bell" data-l10n-tip="secAlerts" data-l10n-aria="secAlerts"></button>
+<button data-sec="s-dev" data-ico="dev" data-l10n-tip="secDevices" data-l10n-aria="secDevices"></button>
+<button data-sec="s-tasks" data-ico="tasks" data-l10n-tip="secTasks" data-l10n-aria="secTasks"></button>
+<button data-sec="s-data" data-ico="data" data-l10n-tip="secData" data-l10n-aria="secData"></button>
+<button data-sec="s-keys" data-ico="keys" data-l10n-tip="secKeys" data-l10n-aria="secKeys"></button>
+<button data-sec="s-res" data-ico="res" data-l10n-tip="secResearch" data-l10n-aria="secResearch"></button>
+<button data-sec="s-about" data-ico="about" data-l10n-tip="secAbout" data-l10n-aria="secAbout"></button>
+</div>
+
+<div class="sec" id="s-look"><h2><i data-ico="look"></i><span data-l10n="secLook">Görünüm</span></h2>
+<div class="panel set">
+<label><span data-l10n="language">Dil</span><select id="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+<label><span data-l10n="mode">Açık / koyu</span><select id="mode"><option value="system" data-l10n="modeSystem">Sistem</option><option value="light" data-l10n="modeLight">Açık</option><option value="dark" data-l10n="modeDark">Koyu</option></select><button type="button" class="qi" data-l10n-tip="modeTip" aria-label="i">i</button></label>
+<h3 data-l10n="theme">Tema</h3>
+<div class="skins" id="skins"></div>
+<div id="custombox" class="set">
+<h3><span data-l10n="customTheme">Kendi temam</span><button type="button" class="qi" data-l10n-tip="customNote" aria-label="i">i</button></h3>
+<div class="colors">
+<label><span data-l10n="cBg">Zemin</span><input type="color" id="c-bg"></label>
+<label><span data-l10n="cAcc">Vurgu</span><input type="color" id="c-acc"></label>
+<label><span data-l10n="cSup">İkinci renk</span><input type="color" id="c-sup"></label>
+<label><span data-l10n="cMotif">Motif</span><select id="c-motif"><option value="ruzgar" data-l10n="mClouds">Bulutlar</option><option value="gokkusagi" data-l10n="mRainbow">Gökkuşağı</option><option value="gece" data-l10n="mStars">Yıldızlar</option><option value="orman" data-l10n="mLeaves">Yapraklar</option><option value="yok" data-l10n="mNone">Yok</option></select></label>
+</div>
+</div>
+</div></div>
+
+<div class="sec" id="s-brk"><h2><i data-ico="brk"></i><span data-l10n="secBreaks">Molalar</span></h2>
+<div class="panel set">
+<h3 data-l10n="brkLen">Mola süresi</h3>
+<label><input type="radio" name="rule" value="table"> <span data-l10n="ruleTable">Kademeli tablo</span><button type="button" class="qi" data-l10n-tip="ruleTableTip" aria-label="i">i</button></label>
+<label><input type="radio" name="rule" value="ratio"> <span data-l10n="ruleRatio">Orana göre: odak süresi ÷</span> <input type="number" id="ratio" min="2" max="10" class="num"></label>
+<label><input type="radio" name="rule" value="manual"> <span data-l10n="ruleManual">Hep aynı:</span> <input type="number" id="manual" min="1" max="60" class="num"> <span data-l10n="min">dk</span></label>
+<h3 data-l10n="longTitle">Uzun blok hatırlatması</h3>
+<label><span data-l10n="longAfter">Aralıksız</span> <input type="number" id="longmin" min="30" max="300" step="10" class="num"> <span data-l10n="longAfter2">dk çalışınca</span>
+<select id="longmode"><option value="off" data-l10n="longOff">hiçbir şey yapma</option><option value="quiet" data-l10n="longQuiet">sayacın altına sessizce not düş</option><option value="alert" data-l10n="longAlert">uyarı ver</option></select><button type="button" class="qi" data-l10n-tip="longTip" aria-label="i">i</button></label>
+<h3 data-l10n="startTitle">Başlarken</h3>
+<label><input type="checkbox" id="askstep"> <span data-l10n="askStep">"İlk somut adımım" alanını göster</span><button type="button" class="qi" data-l10n-tip="askStepTip" aria-label="i">i</button></label>
+</div></div>
+
+<div class="sec" id="s-alert"><h2><i data-ico="bell"></i><span data-l10n="secAlerts">Uyarılar</span></h2>
+<div class="panel">
+<div class="scroll"><table><thead><tr><th data-l10n="event">Olay</th><th data-l10n="sound">Ses</th><th data-l10n="onScreen">Ekranda</th><th data-l10n="notif">Bildirim</th><th></th></tr></thead><tbody id="sigrows"></tbody></table></div>
+<p class="small mut" style="margin:8px 0 0"><button type="button" class="qi" data-l10n-tip="notifNote" aria-label="i">i</button></p>
+</div></div>
+
+<div class="sec" id="s-dev"><h2><i data-ico="dev"></i><span data-l10n="secDevices">Telefon ve Mac</span></h2>
+<div class="grid2">
+<div class="panel set">
+<h3 data-l10n="phone">Telefon</h3>
+<label><input type="checkbox" id="wakeon"> <span data-l10n="wake">Sayaç ya da mola sürerken ekranı açık tutmayı dene</span><button type="button" class="qi" data-l10n-tip="wakeTip" aria-label="i">i</button></label>
+<p class="mut small" id="wakest"></p>
+<label><input type="checkbox" id="scon"> <span data-l10n="scOn">Molada "iPhone saatinde zamanlayıcı kur" düğmesini göster</span><button type="button" class="qi" data-l10n-tip="scTip" aria-label="i">i</button></label>
+<label><span data-l10n="scName">Kestirmenin adı</span> <input id="scname" style="width:12em"></label>
+<details class="small"><summary data-l10n="scHow">Kestirmeyi bir kez kurmak için</summary><ol id="scsteps"></ol></details>
+</div>
+<div class="panel set" id="deskbox">
+<h3 data-l10n="macApp">Mac uygulaması</h3>
+<p class="mut small" id="deskst"></p>
+<button id="deskbtn" class="pri" data-act="desk" hidden></button>
+</div>
+</div></div>
+
+<div class="sec" id="s-tasks"><h2><i data-ico="tasks"></i><span data-l10n="secTasks">Görevler</span></h2>
+<div class="panel">
+<div class="scroll"><table class="stack"><thead><tr><th data-l10n="color">Renk</th><th data-l10n="name">Ad</th><th data-l10n="visible">Görünür</th><th></th></tr></thead><tbody id="taskrows"></tbody></table></div>
+<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="newtask" data-l10n-ph="newTaskPh"><button data-act="addtask" data-l10n="addTask">Görev ekle</button></div>
+</div></div>
+
+
+<div class="sec" id="s-data"><h2><i data-ico="data"></i><span data-l10n="secData">Kayıt ve yedek</span></h2>
+<div class="panel set">
+<p id="store"></p>
+<div id="e2e" class="panel" style="margin:6px 0 12px"></div>
+<div class="row" style="justify-content:flex-start">
+<button data-act="csv" data-l10n="dlCsv">CSV indir</button><button data-act="json" data-l10n="dlJson">Yedek indir (JSON)</button><button data-act="copycsv" data-l10n="cpCsv">CSV'yi kopyala</button><button data-act="copyjson" data-l10n="cpJson">Yedeği kopyala</button>
+</div>
+<label class="mut small"><span data-l10n="loadFile">Yedekten yükle</span><input type="file" id="imp" accept=".json,.csv,application/json,text/csv"></label>
+<details><summary><span data-l10n="pasteTitle">Yedeği yapıştırarak yükle</span><button type="button" class="qi" data-l10n-tip="pasteNote" aria-label="i">i</button></summary>
+<textarea id="pastebox" rows="5" style="width:100%;font-size:14px" data-l10n-aria="pasteTitle"></textarea>
+<button class="pri" data-act="pasteimp" style="margin-top:8px" data-l10n="load">Yükle</button></details>
+</div></div>
+
+<div class="sec" id="s-keys"><h2><i data-ico="keys"></i><span data-l10n="secKeys">Kısayollar</span></h2>
+<div class="panel"><table><tbody id="keyrows"></tbody></table><p class="small mut" style="margin:8px 0 0"><button type="button" class="qi" data-l10n-tip="keysNote" aria-label="i">i</button></p></div></div>
+
+<div class="sec" id="s-res"><h2><i data-ico="res"></i><span data-l10n="secResearch">Araştırmalar</span></h2>
+<div class="panel ev"><ul id="reslist"></ul></div></div>
+<div class="sec" id="s-about"><h2><i data-ico="about"></i><span data-l10n="secAbout">Hakkında</span></h2>
+<div class="panel"><p style="margin:0 0 6px"><span class="mut" data-l10n="maker">Yapımcı</span><br><b style="font-size:20px">Alihan Ölçer</b></p><p style="margin:12px 0 0" data-l10n="fossP">Flowy’yi herkes kullanabilsin diye açık kaynak olarak paylaşıyorum. Kendin için dilediğin gibi kullanabilir ve değiştirebilirsin. Başkalarıyla paylaşırsan tek ricam, Flowy’nin açık kaynak kalması ve emeği geçenlerin adlarının durması. GPL-3.0 lisansı da bunu istiyor. Bir şeyi geliştirirsen ya da bir fikrin olursa paylaşırsan çok sevinirim.</p><p class="row" style="margin:12px 0 0;justify-content:flex-start;gap:8px;flex-wrap:wrap"><button data-act="guide" data-l10n="showGuide">Rehberi göster</button><a class="btn" href="https://github.com/alihanolcer/flowy/issues/new" target="_blank" rel="noopener" data-l10n="feedback">Geri bildirim gönder</a><a class="btn" href="https://github.com/alihanolcer/flowy" target="_blank" rel="noopener" data-l10n="source">Kaynak kod</a></p><p class="small mut" style="margin:10px 0 0">GPL-3.0 · © 2026 Alihan Ölçer · <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener" data-l10n="licRead">Lisansı oku</a></p></div></div>
+</section>
+</main>
+<div id="onb" hidden role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:49;background:color-mix(in srgb,var(--bg) 92%,transparent);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto"><div class="panel" id="onbbox" style="max-width:440px;width:100%"></div></div>
+<div id="lock" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px"><div class="panel" style="max-width:360px;width:100%"><h2 data-l10n="lockT">Kayıtların şifreli</h2><p class="mut small" data-l10n="lockP">Bu cihazda bir kez parolanı gir.</p><input type="password" id="lockpw" autocomplete="current-password" data-l10n-aria="pw" style="width:100%"><p id="lockmsg" class="small" style="color:var(--warn,#c33)"></p><div class="row"><button class="pri" data-act="unlock" data-l10n="unlock">Aç</button><button data-act="lockskip" data-l10n="lockSkip">Şimdilik çevrimdışı kullan</button></div></div></div>
+<div id="toast" hidden><span></span><button hidden></button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const mins=ms=>Math.floor(ms/60000);
+
+/* ---------- texts ---------- */
+const L={
+app:['Flowy','Flowy'],ok:['Tamam','OK'],navNow:['Şimdi','Now'],navPlan:['Bugünün planı','Today’s plan'],navPlanTab:['Plan','Plan'],pWeekT:['Hafta','Week'],navLog:['Kayıtlar','Log'],whatDid:['Ne yaptım? (isteğe bağlı)','What did I do? (optional)'],didWent:['Ne yaptım, nasıl geçti? (isteğe bağlı)','What did I do, how did it go? (optional)'],report:['Rapor','Report'],reportTip:['Seçtiğin tarihler arasındaki her şey: görev toplamları ve gün gün ne yaptığın. Kopyalayıp başka yere yapıştırabilir ya da dosya olarak indirebilirsin.','Everything between the dates you pick: task totals and what you did day by day. Copy it elsewhere or download it as a file.'],from:['Başlangıç','From'],to:['Bitiş','To'],makeReport:['Rapor oluştur','Create report'],copy:['Kopyala','Copy'],download:['İndir','Download'],repTitle:['Flowy raporu','Flowy report'],repTotal:['Toplam odak','Total focus'],repTasks:['Görevler','Tasks'],repDays:['Günler','Days'],repBlocks:['blok','blocks'],repNone:['Bu aralıkta kayıt yok.','No records in this range.'],navSet:['Ayarlar','Settings'],navWeek:['Hafta düzeni','Week layout'],weekIntro:['Her çalışma gününün kalıbı: hangi göreve gün içinde ve akşam kaç dakika. Bugünün planı bu kalıptan gelir; tek bir günü Bugünün planı’ndan değiştirebilirsin.','The template for each workday: minutes per task during the day and in the evening. Today’s plan comes from it; change a single day in Today’s plan.'],
+wStart:['Başlangıç','Start'],wEnd:['Bitiş','End'],wLunch:['Öğle (dk)','Lunch (min)'],wAdmin:['İdari işler (dk)','Admin (min)'],evening:['Akşam','Evening'],weekTotals:['Haftalık toplam','Weekly total'],planned:['Plan','Planned'],estimate:['Beklenen','Expected'],
+estTip:['Beklenen süre ders saatleri dışında: ECTS × 27,5 saat ÷ 16 hafta, eksi haftalık ders saati. Bu resmi bir üst tahmin; kendi değerini Dersler bölümünden yazabilirsin.','Expected time outside class: ECTS × 27.5 h ÷ 16 weeks, minus weekly class hours. It is a formal upper estimate; enter your own value under Courses.'],
+courses:['Dersler','Courses'],coursesHint:['ECTS, ders saatleri, beklenen süre','ECTS, class hours, expected time'],newCoursePh:['Yeni ders adı','New course name'],addCourse:['Ders ekle','Add course'],ects:['ECTS','ECTS'],classMin:['Ders (dk)','Class (min)'],expOwn:['Kendi beklentim (sa/hafta)','My own estimate (h/week)'],
+lClass:['Ders','Class'],lLunch:['Öğle','Lunch'],lAdmin:['İdari işler','Admin'],lBreaks:['Molalar','Breaks'],lFree:['Serbest / sohbet','Free / chat'],lFocus:['Odak','Focus'],
+wOver:[m=>'Gün '+m+' taşıyor. Bir şeyi azalt ya da akşama al.',m=>'The day overflows by '+m+'. Reduce something or move it to the evening.'],wNear:[m=>'Neredeyse tam dolu ('+m+' taşıyor, sorun değil).',m=>'Almost exactly full ('+m+' over, fine).'],wEve:['Akşam 2 saati geçiyor; dinlenmeye az yer kalır.','The evening is over 2 h; little room left to rest.'],
+dayOff:['Bu gün çalışma günü değil. Açmak için güne iki kez dokun.','This is not a workday. Double-tap the day to turn it on.'],dayToggleTip:['Bir güne dokunmak onu düzenler; çift dokunmak çalışma günü olarak açar ya da kapatır.','Tap a day to edit it; double-tap to switch it on or off as a workday.'],
+task:['Görev','Task'],firstStep:['İlk somut adımım (isteğe bağlı)','My first concrete step (optional)'],firstStepPh:['ör. HW4 PDF’ini açıp 2. soruyu okumak','e.g. open the HW4 PDF and read question 2'],
+whatInt:['Ne böldü?','What interrupted you?'],'int_konuşma':['Biri konuştu','Someone talked'],'int_düşünce':['Kendi düşüncem','My own thought'],int_telefon:['Telefon / bildirim','Phone / notification'],'int_diğer':['Diğer','Other'],'int_?':['işaretlenmemiş','not marked'],
+parkPh:['Aklına gelen bir şeyi buraya bırak, sonra bakarsın','Drop a stray thought here and look at it later'],parkAria:['Park edilecek düşünce','Thought to park'],park:['Park et','Park'],
+today:['Bugün','Today'],weekSum:[(f,g,l)=>'Bu hafta: '+f+' / '+g+' · '+l+' gün kaldı',(f,g,l)=>'This week: '+f+' / '+g+' · '+l+' days left'],weekNote:['Haftalık hedef, haftanın yedi gününün planlanan dakikalarının toplamı. İleriki günler için varsayılan dakikalar sayılır.','The weekly target is the sum of planned minutes for all seven days. Future days count their default minutes.'],todayNote:['Hedefe ulaşmak, o dakikaları bu göreve odaklı geçirmek demek. Ne kadar ilerlediğin bu ölçüye dahil değil.','Reaching the target means spending those minutes focused on this task. How far you got is not part of this measure.'],
+planIntro:['Her göreve bugün kaç dakika odak ayıracağını yaz. Varsayılanlar Ayarlar’da; buradaki değerler sadece bugün için geçerli.','Set how many focused minutes each task gets today. Defaults live in Settings; these values apply to today only.'],
+todayMin:['Bugün (dk)','Today (min)'],done:['Yapılan','Done'],plannedFocus:['bugün planlanan odak','focus planned for today'],planDefault:['Bugünküleri bu günün düzenine yaz','Save today’s values to this weekday’s layout'],
+parked:['Park edilen düşünceler','Parked thoughts'],parkedNote:['Odaklanırken aklına gelip bıraktıkların.','Things that came to mind while you were focused.'],
+pToday:['Bugün','Today'],pWeek:['Bu hafta','This week'],p30:['Son 30 gün','Last 30 days'],byTask:['Görevlere göre','By task'],last14:['Son 14 gün','Last 14 days'],last14Note:['Çizgi: o günün planlanan toplamı.','Line: that day’s planned total.'],
+sessions:['Oturumlar','Sessions'],date:['Tarih','Date'],start:['Başlangıç','Start'],startOpt:['Başlangıç (isteğe bağlı)','Start (optional)'],focusMin:['Odak (dk)','Focus (min)'],addManual:['Elle ekle','Add manually'],focus:['Odak','Focus'],ints:['Bölünme','Interruptions'],rating:['Puan','Rating'],note:['Not','Note'],
+secLook:['Görünüm','Look'],secBreaks:['Molalar','Breaks'],secAlerts:['Uyarılar','Alerts'],secDevices:['Telefon ve Mac','Phone and Mac'],secTasks:['Görevler','Tasks'],secGod:['Tanrısal ayarlar','God mode'],secData:['Kayıt ve yedek','Data and backup'],secKeys:['Kısayollar','Shortcuts'],secResearch:['Araştırmalar','Research'],
+language:['Dil','Language'],mode:['Açık / koyu','Light / dark'],modeSystem:['Sistem','System'],modeLight:['Açık','Light'],modeDark:['Koyu','Dark'],modeTip:['"Sistem", Mac’in ya da telefonun açık/koyu ayarını izler. Kendi temanda renkler sabittir.','"System" follows your Mac’s or phone’s light/dark setting. Your own theme keeps its colors fixed.'],
+theme:['Tema','Theme'],customTheme:['Kendi temam','My own theme'],cBg:['Zemin','Background'],cAcc:['Vurgu','Accent'],cSup:['İkinci renk','Second color'],cMotif:['Motif','Motif'],mClouds:['Bulutlar','Clouds'],mRainbow:['Gökkuşağı','Rainbow'],mStars:['Yıldızlar','Stars'],mLeaves:['Yapraklar','Leaves'],mNone:['Yok','None'],
+customNote:['Renkleri değiştirince tema otomatik olarak "Kendi temam"a geçer. Yazı rengi zemine göre ayarlanır.','Changing a color switches to "My own theme". Text color adapts to the background.'],
+sk_ruzgar:['Rüzgâr ve bulutlar','Wind and clouds'],sk_gokkusagi:['Gökkuşağı','Rainbow'],sk_gece:['Gece','Night'],sk_orman:['Orman','Forest'],sk_ozel:['Kendi temam','My own theme'],
+brkLen:['Mola süresi','Break length'],ruleTable:['Kademeli tablo','Step table'],ruleTableTip:['25 dk’ya kadar 5, 25–50 → 8, 50–90 → 10, 90 dk üstü → 15 dk mola. Smits ve ark. (2025) çalışmasında kullanılan kural.','Up to 25 min → 5, 25–50 → 8, 50–90 → 10, over 90 → 15 min break. The rule used in Smits et al. (2025).'],
+ruleRatio:['Orana göre: odak süresi ÷','By ratio: focus time ÷'],ruleManual:['Hep aynı:','Always the same:'],min:['dk','min'],minutes:['Dakika','Minutes'],
+longTitle:['Uzun blok hatırlatması','Long block reminder'],longAfter:['Aralıksız','After'],longAfter2:['dk çalışınca','min without a break'],longOff:['hiçbir şey yapma','do nothing'],longQuiet:['sayacın altına sessizce not düş','leave a quiet note under the timer'],longAlert:['uyarı ver','alert me'],
+longTip:['Sessiz not ses çıkarmaz, ekranı ya da sekme başlığını değiştirmez; sadece sayaca baktığında görürsün. İşin ortasında gelen uyarı, bir alt iş bitince gelenden daha çok bölüyor (Iqbal ve Bailey).','The quiet note makes no sound and changes nothing on screen; you see it only when you look at the timer. Alerts in the middle of a task disrupt more than at a natural break (Iqbal and Bailey).'],
+startTitle:['Başlarken','When starting'],askStep:['"İlk somut adımım" alanını göster','Show the "first concrete step" field'],askStepTip:['Başlamadan önce ilk adımı yazmak "eğer–o zaman" planlarına dayanıyor. Etkisi orta düzeyde; isteğe bağlı bıraktım ki başlamayı zorlaştırmasın.','Writing the first step builds on if–then plans. The effect is moderate, so it stays optional and never blocks starting.'],
+event:['Olay','Event'],sound:['Ses','Sound'],onScreen:['Ekranda','On screen'],notif:['Bildirim','Notification'],test:['Dene','Test'],
+notifNote:['Tarayıcı bildirimi her yerde çalışmayabilir. Mac uygulamasında bildirimler her zaman Mac bildirimi olarak gelir.','Browser notifications may not work everywhere. In the Mac app, alerts always arrive as Mac notifications.'],
+evTarget:['Günlük hedefe ulaşınca','Daily target reached'],evBrk:['Mola bitince','Break over'],evLong:['Uzun blokta','Long block'],
+phone:['Telefon','Phone'],wake:['Sayaç ya da mola sürerken ekranı açık tutmayı dene','Try to keep the screen on during a block or break'],wakeTip:['Ekran açık kalırsa sayfa uyumaz ve mola sesi çalar. Claude uygulamasının içinde ve Mac uygulamasında buna izin verilmeyebilir.','If the screen stays on, the page doesn’t sleep and the break sound plays. Inside the Claude app and the Mac app this may not be allowed.'],
+scOn:['Molada "iPhone saatinde zamanlayıcı kur" düğmesini göster','During a break, show the "set an iPhone timer" button'],scTip:['Kilitli iPhone’da web sayfası ses çalamaz. Düğme iPhone’un kendi zamanlayıcısını başlatır; o kilit ekranında da çalar.','A web page can’t play sound on a locked iPhone. The button starts the iPhone’s own timer, which rings on the lock screen too.'],
+scName:['Kestirmenin adı','Shortcut name'],scHow:['Kestirmeyi bir kez kurmak için','To set up the shortcut once'],
+scSteps:[['Kestirmeler uygulamasında + ile yeni bir kestirme aç.','"Zamanlayıcıyı Başlat" eylemini ekle.','Süreye dokunup "Kestirme Girdisi"ni seç, birimi dakika yap.','Kestirmenin adını yukarıdaki adla aynı yap (varsayılan: Flowy mola).','Düğme Claude uygulamasında çalışmazsa sayfayı telefonda Safari’den aç ya da Siri’ye "8 dakikalık zamanlayıcı kur" de.'],['In the Shortcuts app, tap + to create a shortcut.','Add the "Start Timer" action.','Tap the duration, choose "Shortcut Input" and set the unit to minutes.','Name the shortcut exactly as above (default: Flowy mola).','If the button does nothing in the Claude app, open the page in Safari on your phone, or ask Siri to "set an 8-minute timer".']],
+macApp:['Mac uygulaması','Mac app'],
+color:['Renk','Color'],workdays:['Çalışma günleri','Workdays'],workdaysTip:['Seçilmeyen günlerin varsayılan hedefi 0. O gün için Bugünün planı’ndan yine de dakika girebilirsin.','Unselected days have a default target of 0. You can still set minutes for that day in Today’s plan.'],name:['Ad','Name'],defMin:['Varsayılan dk/gün','Default min/day'],visible:['Görünür','Visible'],newTaskPh:['Yeni görev adı','New task name'],addTask:['Görev ekle','Add task'],del:['Sil','Delete'],
+godNote:['Sayacı kullanmadan çalıştığın süreyi ekle ya da yanlış kaydedileni çıkar. Saat yazarsan blok olarak kaydedilir; yazmazsan ve çıkarmalar düzeltme olarak toplamlara girer ama blok sayısına ve analizlere girmez.','Add time you worked without the timer or remove time logged by mistake. With a start time it is saved as a block; without one, and for removals, it counts in totals only, not in block counts or the analysis.'],gAdd:['+ Ekle','+ Add'],gSub:['− Çıkar','− Remove'],
+dlCsv:['CSV indir','Download CSV'],dlJson:['Yedek indir (JSON)','Download backup (JSON)'],cpCsv:['CSV’yi kopyala','Copy CSV'],cpJson:['Yedeği kopyala','Copy backup'],loadFile:['Yedekten yükle','Load a backup file'],pasteTitle:['Yedeği yapıştırarak yükle','Load a backup by pasting'],
+pasteNote:['Başka bir pencerede "Yedeği kopyala" ya da "CSV’yi kopyala" ile kopyaladığını buraya yapıştır.','Paste what you copied with "Copy backup" or "Copy CSV" in another window.'],load:['Yükle','Load'],
+keysNote:['Bir yazı alanındayken kısayollar çalışmaz.','Shortcuts don’t work while you are typing in a field.'],
+kSpace:['Başla / bitir (molada: molayı bitir)','Start / stop (during a break: end it)'],kB:['Bölündüm / devam','Interrupted / resume'],kP:['Park et alanına git','Jump to the park field'],k15:['Blok sonunda odak puanı','Focus rating after a block'],kEsc:['Uyarıyı kapat','Dismiss the alert'],
+ready:['Hazır','Ready'],paused:['Duraklatıldı','Paused'],inFocus:['Odakta','Focusing'],brk:['Mola','Break'],brkOf:[m=>m+' dakikalık mola',m=>m+'-minute break'],todayOf:[(d,g)=>g?`Bugün ${d} / ${g} dk`:`Bugün ${d} dk`,(d,g)=>g?`Today ${d} / ${g} min`:`Today ${d} min`],
+bStart:['Başla','Start'],bPause:['Bölündüm','Interrupted'],bResume:['Devam','Resume'],bStop:['Bitir','Stop'],bBrkEnd:['Molayı bitir','End break'],bPlus2:['+2 dk','+2 min'],
+lastNext:['Geçen sefer not ettiğin: ','Last time you noted: '],firstOf:['İlk adım: ','First step: '],
+longHint:[m=>m+' dakikayı geçtin. Akıştaysan devam et; bir alt iş bittiğinde mola düşünebilirsin.',m=>'Past '+m+' minutes. If you’re in flow, keep going; consider a break when a sub-task ends.'],
+tipBreak:[['Molada telefona bakmamaya çalış. Pencereden dışarı, mümkünse ağaçlara bir dakika bak.','Kalk, biraz yürü, su iç. Telefon masada kalsın.','Gözlerini kapatıp birkaç yavaş nefes al.','Odadan çık, koridorda kısa bir tur at.'],['Try not to check your phone. Look out of the window, at trees if you can, for a minute.','Get up, walk a little, drink water. Leave the phone on the desk.','Close your eyes and take a few slow breaths.','Leave the room and walk a short loop in the hallway.']],
+tipPaused:['Zaman durdu. Ne böldüyse işaretle, hazır olunca devam et.','Time is paused. Mark what interrupted you and resume when ready.'],tipRun:['Odak süresi ileri sayıyor. Ara vermek istediğinde Bitir’e bas, mola süresi buna göre önerilecek.','Focus time counts up. Press Stop when you want a break; its length is suggested from this.'],tipIdle:['Bir görev seç ve başla. Molayı ne zaman vereceğine sen karar verirsin.','Pick a task and start. You decide when to take a break.'],
+scBtn:[m=>'iPhone saatinde '+m+' dk zamanlayıcı kur',m=>'Set a '+m+'-min iPhone timer'],
+noPlan:['Bugün için plan yok. Bugünün planı sekmesinden dakika ekleyebilirsin.','No plan for today. Add minutes in Today’s plan.'],
+focusSum:[(f,g)=>'Odak: '+f+(g?' / plan '+g:''),(f,g)=>'Focus: '+f+(g?' / plan '+g:'')],
+tgtTitle:['Bugünkü hedefe ulaştın','Today’s target reached'],tgtBody:[(n,g)=>`${n} için ${g} dk tamam. İstersen devam edebilirsin.`,(n,g)=>`${g} min done for ${n}. Keep going if you like.`],
+longTitleA:['Uzun bir blok','A long block'],longBody:[m=>m+' dakikadır aralıksız çalışıyorsun. Ara vermek ister misin?',m=>'You’ve worked '+m+' minutes without a break. Want a pause?'],
+brkTitle:['Mola bitti','Break over'],brkBody:['Hazırsan yeni bir blok başlat.','Start a new block when you’re ready.'],
+addTaskFirst:['Önce bir görev ekle','Add a task first'],tooShort:['1 dakikadan kısa blok kaydedilmedi','Blocks under a minute aren’t saved'],
+endTitle:[(n,f)=>n+': '+f+' odak',(n,f)=>n+': '+f+' focus'],intsCount:[n=>n?n+' kez bölündün.':'Hiç bölünmedin.',n=>n?'Interrupted '+n+' times.':'No interruptions.'],
+howFocused:['Bu blokta ne kadar odaklıydın?','How focused were you in this block?'],rateScale:['1 dağınık, 5 tamamen içindeydim','1 scattered, 5 fully in it'],howWent:['Nasıl geçti? (isteğe bağlı)','How did it go? (optional)'],nextTry:['Bir dahakine ne denerdim? (isteğe bağlı)','What would I try next time? (optional)'],
+endMin:['Kaydedilen odak (dk)','Saved focus (min)'],endMinTip:['Sayacı kapatmayı unuttuysan burada gerçek süreyi yaz.','If you forgot to stop the timer, enter the real time here.'],
+sugBreak:['Önerilen mola','Suggested break'],noBreak:['Molasız kapat','Close without a break'],startBreak:['Molaya başla','Start break'],
+parkedToast:['Park edildi, Bugünün planı sekmesinde duruyor','Parked; it’s in Today’s plan'],none:['Henüz yok.','Nothing yet.'],doneAria:['Tamamlandı','Done'],
+k_focus:['odak süresi','focus time'],k_plan:['planın gerçekleşen kısmı','of the plan done'],k_extra:['plandan fazla','beyond the plan'],k_blocks:['blok','blocks'],k_avg:['ortalama blok','average block'],k_iph:['saatte bölünme','interruptions per hour'],
+noRecords:['Bu aralıkta kayıt yok.','No records in this range.'],noSessions:['Henüz oturum yok.','No sessions yet.'],firstLbl:['İlk adım: ','First step: '],nextLbl:['Bir dahaki: ','Next time: '],deletedTask:['(silinmiş görev)','(deleted task)'],
+insTitle:['Sana göre ayar','Tuned to you'],insWait:[n=>`5 blok kaydettikten sonra burada kendi verinden çıkan örüntüler görünecek: hangi blok uzunluğunda kendine daha yüksek odak puanı verdiğin, saatte kaç kez bölündüğün, günün hangi saatinde daha iyi odaklandığın. Şimdilik ${n} blok var.`,n=>`After 5 blocks, patterns from your own data appear here: which block length gets your highest focus ratings, how often you’re interrupted, and what time of day you focus best. So far: ${n} blocks.`],
+insMed:[m=>`Tipik (medyan) odak bloğun <b>${m} dk</b>.`,m=>`Your typical (median) block is <b>${m} min</b>.`],insBest:[(l,a,n)=>` Kendine en yüksek odak puanını <b>${l}</b> bloklarında veriyorsun (ortalama ${a}, ${n} blok).`,(l,a,n)=>` You give yourself the highest ratings in <b>${l}</b> blocks (average ${a}, ${n} blocks).`],
+insNeed:[' Blok uzunluğuyla odak puanını karşılaştırmak için her uzunlukta en az 3 puanlı blok gerekiyor.',' Comparing block length with ratings needs at least 3 rated blocks per length.'],insTop:[(t,n)=>`En sık bölünme nedeni: <b>${t}</b> (${n} kez).`,(t,n)=>`Most common interruption: <b>${t}</b> (${n} times).`],
+bLen:['Blok uzunluğu','Block length'],bCnt:['Blok','Blocks'],avgR:['Ort. puan','Avg. rating'],perH:['Saatte bölünme','Per hour'],todTitle:['Günün hangi saatinde','Time of day'],hour:['Saat','Hours'],totFocus:['Toplam odak','Total focus'],
+b25:['25 dk’ya kadar','Up to 25 min'],b50:['25–50 dk','25–50 min'],b90:['50–90 dk','50–90 min'],b90p:['90 dk üstü','Over 90 min'],todM:['Sabah (06–12)','Morning (06–12)'],todA:['Öğleden sonra (12–17)','Afternoon (12–17)'],todE:['Akşam (17–22)','Evening (17–22)'],todN:['Gece (22–06)','Night (22–06)'],
+insNote:['Bunlar kendi notlarından çıkan gözlemler, deney sonucu değil. Az blokla örüntüler kolayca şans eseri çıkabilir.','These are observations from your own notes, not experiments. With few blocks, patterns can easily be chance.'],
+e2eOn:['🔒 Uçtan uca şifreli','🔒 End-to-end encrypted'],e2eOff:['Sunucuda şifresiz','Not encrypted on the server'],e2eTip:['Açınca kayıtların bu cihazda, senin parolanla şifrelenir; sunucuda sadece şifreli hali durur. Her cihazda parolayı bir kez girersin, cihaz hatırlar. Parolayı unutursan sunucudaki kayıtlar açılamaz; cihazlardaki kopyalar ve indirdiğin yedekler kalır.','When on, your data is encrypted on this device with your passphrase; the server only holds the encrypted form. Enter the passphrase once per device; the device remembers it. If you forget it, the server copy cannot be opened; copies on your devices and downloaded backups remain.'],pw:['Parola','Passphrase'],pw2:['Parola (tekrar)','Passphrase (again)'],e2eBtn:['Şifrelemeyi aç','Turn on encryption'],pwShort:['En az 8 karakter','At least 8 characters'],pwMis:['Parolalar aynı değil','Passphrases don’t match'],pwBad:['Parola yanlış','Wrong passphrase'],e2eDone:['Şifreleme açık','Encryption on'],lockT:['Kayıtların şifreli','Your data is encrypted'],lockP:['Bu cihazda bir kez parolanı gir.','Enter your passphrase once on this device.'],unlock:['Aç','Unlock'],lockSkip:['Şimdilik çevrimdışı kullan','Use offline for now'],busy:['Bekle…','Wait…'],obHi:['Flowy’ye hoş geldin','Welcome to Flowy'],obHiP:['Flowy ne kadar süre gerçekten odaklandığını ölçer. Sana uyması için 4 kısa soru.','Flowy measures how long you really focus. 4 short questions to fit it to you.'],obStart:['Başla','Start'],obSkip:['Geç','Skip'],obNext:['İleri','Next'],obBack:['Geri','Back'],obDone:['Bitir','Done'],
+obWhat:['Ne için kullanacaksın?','What will you use it for?'],obWhatP:['Birkaç tane seçebilirsin. Adları sonra da değiştirirsin.','Pick any. You can rename them later.'],obK_ders:['Dersler','Classes'],obK_proje:['Proje / kodlama','Project / coding'],obK_okuma:['Okuma / araştırma','Reading / research'],obK_is:['İş','Work'],obK_kisisel:['Kişisel','Personal'],obNames:['Görevler (virgülle ayır)','Tasks (comma separated)'],
+obN_ders:['Ders 1, Ders 2, Ders 3','Class 1, Class 2, Class 3'],obN_proje:['Proje','Project'],obN_okuma:['Okuma','Reading'],obN_is:['İş','Work'],obN_kisisel:['Kişisel','Personal'],
+obHours:['Günde ne kadar odaklanmak istersin?','How much focus a day?'],obHoursP:['Gerçekçi bir sayı seç. Hedefler görevlere eşit dağılır.','Pick a realistic number. It’s split across your tasks.'],obH:[h=>h+' sa',h=>h+' h'],obDays:['Hangi günler?','Which days?'],obWk:['Hafta içi','Weekdays'],obAll:['Her gün','Every day'],
+obBrk:['Molalar ve görünüm','Breaks and look'],obR_table:['Odak süresine göre (önerilen)','By focus length (recommended)'],obR_ratio:['Odak ÷ 5','Focus ÷ 5'],obR_manual:['Hep 10 dakika','Always 10 minutes'],obTheme:['Tema','Theme'],
+obGuide:['Nasıl kullanılır','How to use it'],obG1:['Şimdi’de bir görev seç ve Başlat’a bas. Sayaç ileri sayar, akıştaysan devam et.','On Now, pick a task and press Start. It counts up; keep going while you’re in flow.'],obG2:['Durunca ne kadar çalıştıysan ona göre bir mola önerir.','When you stop, it suggests a break sized to your work.'],obG3:['Plan’da hedeflerini ayarla, Kayıtlar’da ne yaptığını gör.','Set targets in Plan, see what you did in Log.'],obG4:['Her şey Ayarlar’dan değişir. Bu rehber Ayarlar → Hakkında’da.','Everything is in Settings. This guide lives in Settings → About.'],qMinus:[n=>n+': kayıttan 5 dakika çıkar',n=>n+': remove 5 minutes from the log'],qPlus:[n=>n+': kayda 5 dakika ekle',n=>n+': add 5 minutes to the log'],qTip:['−5 / +5: Bugünün kaydına 5 dakika odak ekler ya da çıkarır. Hedefi değiştirmez. Sayacı açmayı unuttuğunda ya da fazla saydığında kullan.','−5 / +5: adds or removes 5 minutes of focus in today’s log. It doesn’t change the target. Use it when you forgot the timer or it counted too much.'],qDone:[(n,d,m)=>n+': '+d+' dk · bugün '+m+' dk',(n,d,m)=>n+': '+d+' min · today '+m+' min'],showGuide:['Rehberi göster','Show the guide'],feedback:['Geri bildirim gönder','Send feedback'],source:['Kaynak kod','Source code'],
+madeBy:['Flowy · Alihan Ölçer · GPL-3.0','Flowy · Alihan Ölçer · GPL-3.0'],secAbout:['Hakkında','About'],maker:['Yapımcı','Made by'],fossP:['Flowy’yi herkes kullanabilsin diye açık kaynak olarak paylaşıyorum. Kendin için dilediğin gibi kullanabilir ve değiştirebilirsin. Başkalarıyla paylaşırsan tek ricam, Flowy’nin açık kaynak kalması ve emeği geçenlerin adlarının durması. GPL-3.0 lisansı da bunu istiyor. Bir şeyi geliştirirsen ya da bir fikrin olursa paylaşırsan çok sevinirim.','I share Flowy as open source so anyone can use it. For yourself, use and change it however you like. If you share it with others, my only request is that Flowy stays open source and the names of everyone who worked on it stay in. The GPL-3.0 license asks for the same. If you improve something or have an idea, I’d be glad if you shared it.'],licRead:['Lisansı oku','Read the license'],storeDbS:['Hesabına bağlı · canlı eşitleniyor','Tied to your account · syncing live'],storeLocalS:['<b>Sadece bu tarayıcıda</b>','<b>Only in this browser</b>'],storeDb:['Kayıtların Claude hesabına bağlı ve canlı: Mac’te başlattığın blok telefonda da sürer, birinde durdurursan öbüründe de durur. Başkasıyla paylaşırsan o kendi ayrı kayıtlarını tutar.','Your data is tied to your Claude account and live: a block started on the Mac keeps running on the phone, and stopping it on one stops it on the other. Anyone you share with keeps separate data.'],
+storeLocal:['Kayıtlar şu an <b>sadece bu tarayıcıda</b> tutuluyor. Tarayıcı verisini silersen gider; ara sıra yedek indir.','Data is kept <b>only in this browser</b> right now. Clearing browser data deletes it; download a backup now and then.'],
+gNow:[(n,d,f,g)=>`${n}, ${d}: şu an ${f} odak${g!=null?' / hedef '+g+' dk':''}`,(n,d,f,g)=>`${n}, ${d}: ${f} focus${g!=null?' / target '+g+' min':''}`],gNothing:['Çıkarılacak süre yok','Nothing to remove'],adjNote:[(s,m)=>s+m+' dk düzeltme',(s,m)=>s+m+' min adjustment'],
+copied:['Panoya kopyalandı','Copied'],copyFail:['Kopyalanamadı','Couldn’t copy'],saved:['Kaydedildi: ','Saved: '],dlStarted:['İndirme başlatıldı','Download started'],
+badFile:['Dosya okunamadı','Couldn’t read the file'],notBackup:['Bu bir Flowy yedeği değil','This isn’t a Flowy backup'],csvEmpty:['CSV boş görünüyor','The CSV looks empty'],notCsv:['Bu bir Flowy CSV dosyası değil','This isn’t a Flowy CSV'],
+csvDone:[n=>n+' oturum eklendi. Tema ve planı elle ayarlaman gerekebilir.',n=>n+' sessions added. You may need to set the theme and plan by hand.'],jsonDone:[(n,r)=>n+' oturum eklendi, ayarlar ve görevler alındı'+(r?', süren blok devam ediyor':''),(n,r)=>n+' sessions added, settings and tasks loaded'+(r?', running block continues':'')],
+defUpdated:['Varsayılanlar güncellendi','Defaults updated'],hiddenTask:['Kayıtları olduğu için gizlendi','Hidden because it has records'],added:['Eklendi','Added'],deleted:['Silindi','Deleted'],undo:['Geri al','Undo'],
+testTitle:['Deneme','Test'],testBody:['Bu uyarı böyle görünecek.','This is how the alert looks.'],
+wakeOn:['Ekran açık tutma: çalışıyor','Keep screen on: working'],wakeNo:['Ekran açık tutma: bu tarayıcı desteklemiyor','Keep screen on: not supported here'],wakeDenied:['Ekran açık tutma: bu görünümde izin verilmedi','Keep screen on: not allowed in this view'],wakeWait:['Ekran açık tutma bir blok ya da mola başlayınca denenecek.','Keeping the screen on is tried when a block or break starts.'],
+deskInstall:['Mac uygulaması olarak kur','Install as Mac app'],deskOpen:['Uygulamayı aç','Open the app'],deskPerm:['Bildirim ve menü çubuğu izni ver','Allow notifications and menu bar'],
+deskAvail:['Kendi penceresi ve ikonu olan bir uygulama olarak kurulur. Mola bitince Mac bildirimi gelir, menü çubuğunda süre görünür.','Installs as an app with its own window and icon. You get Mac notifications and the time in the menu bar.'],
+deskInst:['Bu Mac’te kurulu.','Installed on this Mac.'],deskNo:['Kurulum bu görünümde yapılamıyor. Claude masaüstü uygulamasında bu sayfanın başlığının yanındaki ••• menüsünden “Install as app” seçeneğini kullan.','Installing isn’t possible in this view. In the Claude desktop app, use “Install as app” in the ••• menu next to this page’s title.'],
+deskOk:['Bildirimler ve menü çubuğu açık. Pencereyi kapatsan da sayaç menü çubuğunda sürer.','Notifications and menu bar are on. The timer keeps running in the menu bar when you close the window.'],deskNeed:['İzin vermek için düğmeye bas.','Press the button to allow.'],deskFail:['Kurulamadı','Couldn’t install'],
+trayOpen:['Pencereyi aç','Open window'],trayStart:['Başla: ','Start: '],trayTip:['Flowy','Flowy'],
+res:[['Flowtime, Pomodoro ve serbest mola arasında görev tamamlama ve akış açısından fark bulunmadı (Smits ve ark., 2025; Göksu ve ark., 2026).','Bölünme, ne zaman olduğuna göre değişiyor: bir alt işin bittiği anda gelen uyarı, işin ortasında gelenden daha az rahatsız ediyor (Iqbal ve Bailey). Uzun blok notu bu yüzden varsayılan olarak sessiz.','Kısa molalar canlılığı artırıp yorgunluğu azaltıyor. Etki küçük (Albulescu ve ark., 2022, meta-analiz).','"Eğer–o zaman" planları ve ilerlemeyi kaydetmek hedefe ulaşmayı orta düzeyde artırıyor (Gollwitzer ve Sheeran, 2006; Harkin ve ark., 2016).','Molada telefona bakmak, kâğıt ya da bilgisayarla verilen moladan daha az toparladı (Kang ve Kurtzberg, 2019).'],['Flowtime, Pomodoro and self-chosen breaks did not differ in task completion or flow (Smits et al., 2025; Göksu et al., 2026).','Timing matters: an alert at the end of a sub-task disrupts less than one mid-task (Iqbal and Bailey). That’s why the long-block note is quiet by default.','Short breaks raise vigor and reduce fatigue; the effect is small (Albulescu et al., 2022, meta-analysis).','If–then plans and recording progress moderately improve goal attainment (Gollwitzer and Sheeran, 2006; Harkin et al., 2016).','Breaks on a phone restored less than breaks on paper or a computer (Kang and Kurtzberg, 2019).']]
+};
+let lang='tr';
+const t=(k,...a)=>{const e=L[k];if(!e)return k;const v=e[lang==='en'?1:0];return typeof v==='function'?v(...a):v};
+const fmtHM=ms=>{const m=mins(ms);return lang==='en'?(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'):(m>=60?Math.floor(m/60)+' sa '+(m%60)+' dk':m+' dk')};
+const fmtClock=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600);return (h?h+':':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
+const loc=()=>lang==='en'?'en-GB':'tr-TR';
+
+/* ---------- state ---------- */
+const COLORS=['#ef9a35','#5aa9d6','#e0607e','#7bb661','#a47ce0','#e5c14a','#4fc1b0','#d9774a','#8aa0b8','#c46bb0'];
+const DEF=[['Ders 1',25],['Ders 2',30],['Ders 3',25],['Ders 4',15],['Kodlama projesi',90],['Kişisel sağlık araştırması',10],['Makale okuma',20],['Plan',10],['Ders 5',0],['Seminer',0],['Asistanlık işleri',0]];
+const PLAN2=Object.fromEntries(DEF);
+const sig=(s,v,n)=>({sound:s,visual:v,notify:n});
+const fresh=()=>({v:1,updated:0,tasks:DEF.map(([n,g],i)=>({id:'t'+i,name:n,target:g,color:COLORS[i%COLORS.length],off:false})),settings:{rule:'table',ratio:5,manual:10,longMode:'quiet',longMin:90,askStep:true,wake:true,shortcutOn:true,shortcut:'Flowy mola',skin:'gokkusagi',lang:'tr',mode:'system',workdays:[1,2,3,4,5],planV2:true,custom:{bg:'#16111b',acc:'#e5297a',sup:'#a58bf0',motif:'gokkusagi'},sig:{target:sig(true,true,false),brk:sig(true,true,false),long:sig(false,true,false)}},plans:{},week:null,sessions:[],parked:[],gone:[],run:null,brk:null,last:null});
+let FIRST=false;try{FIRST=!localStorage.getItem('akis.v1')}catch(e){}
+let S=null;
+try{S=JSON.parse(localStorage.getItem('akis.v1'))}catch(e){}
+if(!S||!Array.isArray(S.tasks))S=fresh();
+function fix(){if(S.settings&&S.settings.shortcut==='Akış mola')S.settings.shortcut='Flowy mola';const F=fresh();if(S.settings&&S.settings.planV2===undefined)S.settings.planV2=false;if(S.settings&&S.settings.longMode===undefined&&S.settings.longOn!==undefined){S.settings.longMode=S.settings.longOn?'quiet':'off';delete S.settings.longOn}for(const k in F)if(S[k]===undefined)S[k]=F[k];for(const k in F.settings)if(S.settings[k]===undefined)S.settings[k]=JSON.parse(JSON.stringify(F.settings[k]));for(const k in F.settings.sig)if(!S.settings.sig[k])S.settings.sig[k]=F.settings.sig[k];for(const k in F.settings.custom)if(S.settings.custom[k]===undefined)S.settings.custom[k]=F.settings.custom[k];lang=S.settings.lang==='en'?'en':'tr'}
+fix();
+function migrate(){let ch=false;if(!S.settings.planV2){for(const x of S.tasks)if(PLAN2[x.name]!=null)x.target=PLAN2[x.name];delete S.plans[today()];S.settings.planV2=true;ch=true}
+ if(!S.week){const id=n=>S.tasks.find(x=>x.name===n)?.id;
+  const CO={'Ders 1':[6,{}],'Ders 2':[6,{}],'Ders 3':[6,{}],'Ders 4':[6,{}],'Ders 5':[0,{}],'Seminer':[0,{}]};
+  for(const x of S.tasks){const c=CO[x.name];if(c){x.course=true;x.ects=c[0];x.cls=c[1];if(c[2]!=null)x.expH=c[2]}}
+  const PL={1:{p:{'Ders 3':60,'Ders 4':60,'Kodlama projesi':90},e:{'Ders 2':60}},2:{p:{'Ders 2':60,'Ders 1':60,'Kodlama projesi':30},e:{'Ders 3':60}},3:{p:{'Ders 2':30,'Ders 3':60,'Ders 4':60},e:{'Ders 1':60}},4:{p:{'Ders 2':60,'Ders 1':90,'Ders 4':30,'Kodlama projesi':90},e:{'Ders 3':60}},5:{p:{'Ders 2':90,'Ders 1':60,'Ders 3':30,'Ders 4':30,'Kodlama projesi':30},e:{}}};
+  const days={};for(const k in PL){const o={p:{},e:{}};for(const s of ['p','e'])for(const n in PL[k][s]){const i=id(n);if(i)o[s][i]=PL[k][s][n]}for(const n of ['Kişisel sağlık araştırması','Plan']){const i=id(n);if(i&&+k<=4||i&&n==='Plan')o.e[i]=n==='Plan'?10:30}{const i=id('Kişisel sağlık araştırması');if(i)o.e[i]=30}days[k]=o}
+  S.week={start:540,end:1020,lunch:60,admin:30,days};delete S.plans[today()];ch=true}
+ return ch}
+let DB=null,base='',DL=null,metaT,bT,tT,lastSess=null,brkMin=5,period=1,tmode='d';
+let lastLive=JSON.stringify([S.run,S.brk]),applying=false;
+function save(meta){if(meta)S.updated=Date.now();{const Lv=JSON.stringify([S.run,S.brk]);if(Lv!==lastLive){lastLive=Lv;if(!applying){S.liveAt=Date.now();pushLive()}}wake()}try{localStorage.setItem('akis.v1',JSON.stringify(S))}catch(e){}if(meta){clearTimeout(metaT);metaT=setTimeout(pushMeta,1200)}}
+function toast(text,undo){const e=$('#toast'),b=e.querySelector('button');e.querySelector('span').textContent=text;b.hidden=!undo;b.textContent=t('undo');b.onclick=undo?()=>{undo();e.hidden=true}:null;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,undo?6000:2600)}
+
+const today=()=>dkey(Date.now());
+const task=id=>S.tasks.find(x=>x.id===id);
+const tname=id=>task(id)?.name||t('deletedTask');
+const tcol=id=>task(id)?.color||'#999';
+const targetOn=(id,d)=>{d=d||today();const p=S.plans[d];if(p&&p[id]!=null)return p[id];const wd=new Date(d+'T12:00').getDay();if(!(S.settings.workdays||[1,2,3,4,5]).includes(wd))return 0;const w=S.week&&S.week.days[wd];if(w)return (w.p[id]||0)+(w.e[id]||0);return S.week?0:(task(id)?.target||0)};
+function runFocus(){const r=S.run;if(!r)return 0;const n=Date.now();return n-r.start-r.paused-(r.ps?n-r.ps:0)}
+function focusOn(id,d){d=d||today();let s=0;for(const x of S.sessions)if(x.task===id&&dkey(x.start)===d)s+=x.focus;if(S.run&&S.run.task===id&&d===today())s+=runFocus();return s}
+function breakFor(m){const st=S.settings;if(st.rule==='ratio')return Math.max(1,Math.round(m/(st.ratio||5)));if(st.rule==='manual')return st.manual||10;return m<=25?5:m<=50?8:m<=90?10:15}
+
+/* ---------- sound & signals ---------- */
+let AC=null;
+function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function chime(kind){if(!AC)return;const notes=kind==='brk'?[523.25,659.25,783.99]:kind==='target'?[659.25,987.77]:[392,392];const t0=AC.currentTime+0.02;notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),tt=t0+i*0.24;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,tt);g.gain.exponentialRampToValueAtTime(0.2,tt+0.03);g.gain.exponentialRampToValueAtTime(0.0001,tt+1.4);o.connect(g);g.connect(AC.destination);o.start(tt);o.stop(tt+1.5)})}
+function signal(kind,title,body){const s=S.settings.sig[kind];if(s.sound)chime(kind);if(s.visual){const b=$('#banner');b.querySelector('b').textContent=title;b.querySelector('span').textContent=body;b.hidden=false;clearTimeout(bT);bT=setTimeout(()=>b.hidden=true,20000)}if(s.notify){try{if(Notification.permission==='granted')new Notification(title,{body})}catch(e){}}if(DK&&DK.notification)DK.notification.show({body:title+' · '+body}).catch(()=>{});updateTray(true)}
+
+/* ---------- look ---------- */
+const DECO={
+ruzgar:`<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMin slice"><g fill="var(--deco)" opacity=".9"><ellipse cx="120" cy="110" rx="90" ry="32"/><ellipse cx="180" cy="92" rx="60" ry="34"/><ellipse cx="640" cy="70" rx="110" ry="34"/><ellipse cx="700" cy="52" rx="62" ry="36"/><ellipse cx="690" cy="380" rx="90" ry="28"/><ellipse cx="90" cy="420" rx="70" ry="22"/></g><g fill="none" stroke="var(--sup)" stroke-width="3" stroke-linecap="round" opacity=".45"><path d="M40 250 C160 230 230 270 330 250 S470 205 520 240 c30 22 4 58 -26 44 s-12 -40 18 -34"/><path d="M470 330 C560 310 620 350 720 320 c34 -10 52 26 26 42 s-46 -6 -30 -28"/><path d="M60 300 C130 292 190 310 250 300"/></g><circle cx="560" cy="150" r="26" fill="var(--acc)" opacity=".35"/></svg>`,
+gokkusagi:`<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMin slice"><g fill="none" stroke-width="16" opacity=".55">${['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787'].map((c,i)=>`<path d="M${60+i*16} 520 A${340-i*16} ${340-i*16} 0 0 1 ${740-i*16} 520" stroke="${c}"/>`).join('')}</g><g fill="var(--deco)"><circle cx="120" cy="90" r="40"/><circle cx="680" cy="110" r="30"/></g></svg>`,
+gece:`<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMin slice"><g fill="var(--sup)" opacity=".7">${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*113)%460+10}" r="${i%5?1.4:2.6}"/>`).join('')}</g><path d="M650 70 a52 52 0 1 0 40 86 a42 42 0 1 1 -40 -86z" fill="var(--acc)" opacity=".55"/><g stroke="var(--line)" stroke-width="1" opacity=".8"><path d="M0 470 H800 M0 500 H800"/></g></svg>`,
+orman:`<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMin slice"><g fill="var(--sup)" opacity=".35">${[[90,120,20],[160,70,-30],[680,90,40],[730,180,10],[60,380,-20],[720,400,60],[600,40,-10]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 C20 -30 60 -30 80 0 C60 30 20 30 0 0z"/>`).join('')}</g><g fill="var(--deco)"><circle cx="400" cy="560" r="300"/></g></svg>`,yok:''};
+const SKINS=[['ruzgar','linear-gradient(135deg,#e6f2fa 55%,#ef9a35)'],['gokkusagi','linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#004dff,#750787)'],['gece','linear-gradient(135deg,#090c20 60%,#ff5f72)'],['orman','linear-gradient(135deg,#edf4e8 50%,#4c9a5c)']];
+function hex2rgb(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');const n=m?parseInt(m[1],16):0;return[n>>16&255,n>>8&255,n&255]}
+const rgb2hex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,w)=>rgb2hex(hex2rgb(a).map((v,i)=>v*(1-w)+hex2rgb(b)[i]*w));
+const lum=h=>{const[r,g,b]=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+function applySkin(){
+ const st=S.settings,root=document.documentElement,c=st.custom;
+ root.style.colorScheme=st.mode==='system'?'':st.mode;
+ const vars=['--bg','--card','--ink','--mut','--acc','--sup','--line','--deco'];vars.forEach(v=>root.style.removeProperty(v));
+ if(st.skin==='ozel'){
+  const dark=lum(c.bg)<.25,ink=dark?mix(c.bg,'#ffffff',.92):mix(c.bg,'#000000',.85);
+  const set={'--bg':c.bg,'--card':dark?mix(c.bg,'#ffffff',.06):mix(c.bg,'#ffffff',.7),'--ink':ink,'--mut':mix(ink,c.bg,.38),'--acc':c.acc,'--sup':c.sup,'--line':dark?mix(c.bg,'#ffffff',.16):mix(c.bg,'#000000',.1),'--deco':dark?mix(c.bg,'#ffffff',.1):mix(c.bg,'#ffffff',.5)};
+  for(const k in set)root.style.setProperty(k,set[k]);root.style.colorScheme=dark?'dark':'light';root.dataset.skin='ozel';$('#deco').innerHTML=DECO[c.motif]||''}
+ else{root.dataset.skin=st.skin;$('#deco').innerHTML=DECO[st.skin]||''}
+}
+const ICO={about:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',look:'<path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-2 .9H6v-3.5a3 3 0 0 1 .9-2z"/><path d="M13 5l6 6"/><path d="M4 21c1.5 0 2.5-1 2.5-2.5"/>',brk:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',dev:'<rect x="3" y="5" width="13" height="9" rx="1.5"/><path d="M1.5 17h16"/><rect x="18" y="8" width="4.5" height="10" rx="1"/>',tasks:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/>',data:'<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><path d="M12 11v5M9.8 13.8 12 16l2.2-2.2"/>',keys:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/>',res:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'};
+function applyIcons(){document.querySelectorAll('[data-ico]').forEach(e=>{if(!e.querySelector('svg'))e.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[e.dataset.ico]||''}</svg>`)})}
+function applyLang(){
+ document.documentElement.lang=lang;document.title='Flowy';
+ document.querySelectorAll('[data-l10n]').forEach(e=>e.textContent=t(e.dataset.l10n));
+ document.querySelectorAll('[data-l10n-ph]').forEach(e=>e.placeholder=t(e.dataset.l10nPh));
+ document.querySelectorAll('[data-l10n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.l10nAria)));
+ document.querySelectorAll('[data-l10n-tip]').forEach(e=>{e.dataset.tip=t(e.dataset.l10nTip);e.setAttribute('aria-label',e.dataset.tip)});
+ $('#scsteps').innerHTML=t('scSteps').map(s=>`<li>${esc(s)}</li>`).join('');
+ $('#reslist').innerHTML=t('res').map(s=>`<li>${esc(s)}</li>`).join('');
+ $('#keyrows').innerHTML=[['Space','kSpace'],['B','kB'],['P','kP'],['1–5','k15'],['Esc','kEsc']].map(([k,l])=>`<tr><td><kbd>${k}</kbd></td><td>${esc(t(l))}</td></tr>`).join('');
+}
+
+/* ---------- views ---------- */
+const VIEWS=['simdi','plan','kayit','duzen','ayar'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'simdi';for(const x of VIEWS)$('#v-'+x).hidden=x!==v;const nv=v==='duzen'?'plan':v;document.querySelectorAll('nav a').forEach(a=>a.dataset.v===nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render(v)}
+function render(v){if(v==='simdi')renderNow();if(v==='plan')renderPlan();if(v==='kayit')renderLog();if(v==='ayar')renderSet();if(v==='duzen')renderWeek()}
+function renderAll(){applyLang();applySkin();route()}
+const visTasks=()=>S.tasks.filter(x=>!x.off);
+function taskOptions(sel){return visTasks().map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(x.name)}</option>`).join('')}
+
+/* --- Şimdi --- */
+function renderNow(){
+ const cur=S.run?S.run.task:(S.last&&task(S.last)&&!task(S.last).off?S.last:visTasks()[0]?.id);
+ const sel=$('#task');sel.innerHTML=taskOptions(cur);sel.disabled=!!S.run;
+ let h='';
+ if(S.run){h=S.run.ps?`<button class="pri big" data-act="resume">${t('bResume')}</button>`:`<button class="big" data-act="pause">${t('bPause')}</button>`;h+=`<button class="big" data-act="stop">${t('bStop')}</button>`}
+ else if(S.brk){h=`<button data-act="brk+">${t('bPlus2')}</button><button class="pri big" data-act="brkend">${t('bBrkEnd')}</button>`}
+ else h=`<button class="pri big" data-act="start">${t('bStart')}</button>`;
+ $('#ctl').innerHTML=h;
+ $('#types').hidden=!(S.run&&S.run.ps);
+ if(S.run&&S.run.ps){const last=S.run.ints[S.run.ints.length-1];document.querySelectorAll('#types [data-it]').forEach(b=>b.setAttribute('aria-pressed',String(!!last&&last.type===b.dataset.it)))}
+ const idle=!S.run&&!S.brk;$('#stepbox').hidden=!(idle&&S.settings.askStep);if(idle){const ln=lastNext(cur);const e=$('#lastnext');e.hidden=!ln;e.textContent=ln?t('lastNext')+ln:''}
+ const rs=$('#runstep');rs.hidden=!(S.run&&S.run.step);rs.textContent=S.run&&S.run.step?t('firstOf')+S.run.step:'';
+ $('#hint').hidden=!(S.run&&S.run.lq);if(S.run&&S.run.lq)$('#hint').textContent=t('longHint',S.settings.longMin);
+ {const a=$('#sclink');const on=!!(S.brk&&IOS&&S.settings.shortcutOn);a.hidden=!on;if(on){const left=Math.max(1,Math.round((S.brk.end-Date.now())/60000));a.href=shortcutLink(left);a.textContent=t('scBtn',left)}}
+ $('#tip').textContent=S.brk?t('tipBreak')[(S.brk.tip||0)%4]:S.run?(S.run.ps?t('tipPaused'):t('tipRun')):t('tipIdle');
+ if(lastSess&&!$('#endp').hidden)showEnd();
+ renderToday();tick();updateTray(true);
+}
+function lastNext(id){const s=S.sessions.filter(x=>x.task===id&&x.next).sort((a,b)=>b.start-a.start)[0];return s?s.next:''}
+function lumOf(c){let m=/^#?([0-9a-f]{6})$/i.exec(c||'');let r,g,b;if(m){const n=parseInt(m[1],16);r=n>>16;g=n>>8&255;b=n&255}else{m=/rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(c||'');if(!m)return null;[r,g,b]=[+m[1],+m[2],+m[3]]}const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)}
+function barCol(color){try{const p=document.querySelector('.panel');const bl=lumOf(p?getComputedStyle(p).backgroundColor:'');const cl=lumOf(color);if(bl==null||cl==null)return color;const cr=(Math.max(bl,cl)+.05)/(Math.min(bl,cl)+.05);return cr<1.4?`color-mix(in srgb, ${color} 45%, var(--ink))`:color}catch(e){return color}}
+function barHTML(name,color,f,g,lbl,ctl){const G=g*60000,M=Math.max(f,G,1),base=G?Math.min(f,G):f,extra=G&&f>G?f-G:0;
+ return`<div class="bar${G&&f>=G?' done':''}"><div class="t"><b>${esc(name)}</b><span class="mut">${lbl}${extra?` <span class="xtra">+${fmtHM(extra)}</span>`:''}${ctl?`<span class="qadj"><button class="mini" data-qa="-" data-qt="${esc(ctl)}" aria-label="${esc(t('qMinus',name))}">−5</button><button class="mini" data-qa="+" data-qt="${esc(ctl)}" aria-label="${esc(t('qPlus',name))}">+5</button></span>`:''}</span></div><div class="tr"><div class="f" style="width:${100*base/M}%;background:${esc(barCol(color))}"></div>${extra?`<div class="xf" style="left:${100*G/M}%;width:${100*extra/M}%"></div><i class="mk" style="left:${100*G/M}%"></i>`:''}</div></div>`}
+function weekDays(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));const out=[];for(let i=0;i<7;i++){out.push(dkey(d));d.setDate(d.getDate()+1)}return out}
+function renderToday(){
+ document.querySelectorAll('#tmode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tm===tmode)));
+ $('#tdh').textContent=tmode==='w'?t('pWeek'):t('today');
+ if(tmode==='w'){const wd=weekDays(),td=today(),left=wd.filter(k=>k>=td&&(S.settings.workdays||[1,2,3,4,5]).includes(new Date(k+'T12:00').getDay())).length;let tot=0,tgt=0;
+  const rows=visTasks().map(x=>{let f=0,g=0;for(const k of wd){g+=targetOn(x.id,k);if(k<=td)f+=focusOn(x.id,k)}f=Math.max(0,f);tot+=f;tgt+=g;return{x,f,g}}).filter(r=>r.g>0||r.f>0);
+  $('#todaybars').innerHTML=rows.map(({x,f,g})=>barHTML(x.name,x.color,f,g,fmtHM(f)+(g?' / '+fmtHM(g*60000):''))).join('');
+  $('#todaysum').innerHTML=esc(t('weekSum',fmtHM(tot),fmtHM(tgt*60000),left))+` <button type="button" class="qi" data-tip="${esc(t('weekNote'))}" aria-label="${esc(t('weekNote'))}">i</button>`;return}
+ const d=today();let tot=0,tgt=0;
+ const rows=visTasks().map(x=>{const f=Math.max(0,focusOn(x.id,d)),g=targetOn(x.id,d);tot+=f;tgt+=g;return{x,f,g}}).filter(r=>r.g>0||r.f>0);
+ $('#todaybars').innerHTML=rows.length?rows.map(({x,f,g})=>barHTML(x.name,x.color,f,g,mins(f)+(g?' / '+g:'')+' '+t('min'),x.id)).join(''):`<p class="mut">${t('noPlan')}</p>`;
+ $('#todaysum').innerHTML=esc(t('focusSum',fmtHM(tot),tgt?fmtHM(tgt*60000):''))+` <button type="button" class="qi" data-tip="${esc(t('qTip'))}" aria-label="${esc(t('qTip'))}">±</button>`;
+}
+function quickAdj(id,sign){const d=today(),cur=Math.max(0,focusOn(id,d));let ms=sign*5*60000;if(sign<0){if(cur<=0)return toast(t('gNothing'));if(cur+ms<0)ms=-cur}
+ let s=S.sessions.find(x=>x.quick&&x.task===id&&dkey(x.start)===d);
+ if(s){s.focus+=ms;if(Math.abs(s.focus)<1000){S.sessions=S.sessions.filter(x=>x!==s);delSession(s.id);s=null}}
+ else{const n=Date.now();s={id:uid(),task:id,start:n,end:n,focus:ms,ints:[],rating:null,did:'',note:'',step:'',next:'',adj:true,quick:true};S.sessions.push(s)}
+ if(s){const m=Math.round(s.focus/60000);s.note=t('adjNote',m>0?'+':'−',Math.abs(m));pushSession(s)}
+ save();route();toast(t('qDone',tname(id),sign>0?'+5':'−'+Math.round(Math.abs(ms)/60000),mins(Math.max(0,focusOn(id,d)))))}
+function tick(){
+ updateTray(false);
+ const n=Date.now(),ring=$('#ring'),C=553;
+ if(S.run){
+  const f=runFocus(),id=S.run.task,g=targetOn(id),done=focusOn(id);
+  $('#clock').textContent=fmtClock(f);
+  $('#state').textContent=S.run.ps?t('paused'):t('inFocus')+' · '+tname(id);
+  $('#sub').textContent=t('todayOf',mins(done),g);
+  ring.setAttribute('stroke','var(--acc)');
+  ring.setAttribute('stroke-dashoffset',C*(1-(g?Math.min(1,done/(g*60000)):(f%3600000)/3600000)));
+  if(g&&!S.run.tn&&done>=g*60000){S.run.tn=1;save();signal('target',t('tgtTitle'),t('tgtBody',tname(id),g))}
+  const lm=S.settings.longMode;if(lm!=='off'&&!S.run.ln&&f>=S.settings.longMin*60000){S.run.ln=1;if(lm==='quiet'){S.run.lq=1;save();renderNow();return}save();signal('long',t('longTitleA'),t('longBody',S.settings.longMin))}
+  document.title=(S.run.ps?'⏸ ':'')+fmtClock(f)+' · '+tname(id);
+ }else if(S.brk){
+  const left=S.brk.end-n;
+  if(left<=0){S.brk=null;save();signal('brk',t('brkTitle'),t('brkBody'));renderNow();return}
+  $('#clock').textContent=fmtClock(left+999);$('#state').textContent=t('brk');$('#sub').textContent=t('brkOf',S.brk.len);
+  ring.setAttribute('stroke','var(--sup)');ring.setAttribute('stroke-dashoffset',C*(1-left/(S.brk.len*60000)));
+  document.title=t('brk')+' '+fmtClock(left+999);
+ }else{
+  $('#clock').textContent='00:00';$('#state').textContent=t('ready');
+  const id=$('#task').value;const g=id?targetOn(id):0,done=id?Math.max(0,focusOn(id)):0;
+  $('#sub').textContent=id?t('todayOf',mins(done),g):'';
+  ring.setAttribute('stroke','var(--acc)');ring.setAttribute('stroke-dashoffset',g?C*(1-Math.min(1,done/(g*60000))):C);
+  document.title='Flowy';
+ }
+}
+
+function startRun(){audio();const id=$('#task').value||S.last||visTasks()[0]?.id;if(!id)return toast(t('addTaskFirst'));S.brk=null;S.last=id;lastSess=null;$('#endp').hidden=true;const st=S.settings.askStep?$('#firststep').value.trim():'';$('#firststep').value='';S.run={task:id,start:Date.now(),paused:0,ps:null,ints:[],tn:0,ln:0,lq:0,step:st};const g=targetOn(id);if(g&&focusOn(id)>=g*60000)S.run.tn=1;save();renderNow()}
+function stopRun(){
+ const r=S.run;if(!r)return;const n=Date.now();if(r.ps){r.paused+=n-r.ps;r.ps=null}
+ const f=n-r.start-r.paused;S.run=null;
+ if(f<60000){save();renderNow();return toast(t('tooShort'))}
+ const s={id:uid(),task:r.task,start:r.start,end:n,focus:f,ints:r.ints.map(i=>i.type||'?'),rating:null,note:'',step:r.step||'',next:''};
+ S.sessions.push(s);save();pushSession(s);lastSess=s;brkMin=breakFor(mins(f));renderNow();showEnd();
+}
+function pauseRun(){if(!S.run)return;if(S.run.ps){S.run.paused+=Date.now()-S.run.ps;S.run.ps=null}else{S.run.ps=Date.now();S.run.ints.push({t:Date.now(),type:null})}save();renderNow()}
+function showEnd(){
+ const s=lastSess,p=$('#endp');if(!s){p.hidden=true;return}
+ const keep={dd:$('#enddid')?.value,n:$('#endnote')?.value,x:$('#endnext')?.value,m:$('#endmin')?.value};
+ p.innerHTML=`<h2>${esc(t('endTitle',tname(s.task),fmtHM(s.focus)))}</h2>
+ <p class="mut small">${esc(t('intsCount',s.ints.length))}</p>
+ <p style="margin:12px 0 6px">${esc(t('howFocused'))}</p>
+ <div class="rate">${[1,2,3,4,5].map(i=>`<button data-rate="${i}" aria-pressed="${s.rating===i}">${i}</button>`).join('')}</div>
+ <p class="mut small" style="margin:4px 0 12px">${esc(t('rateScale'))}</p>
+ <input id="enddid" placeholder="${esc(t('didWent'))}" style="width:100%" aria-label="${esc(t('didWent'))}">
+ <input id="endnext" placeholder="${esc(t('nextTry'))}" style="width:100%;margin-top:8px" aria-label="${esc(t('nextTry'))}">
+ <div class="row" style="justify-content:flex-start;margin-top:10px"><label class="small mut" for="endmin">${esc(t('endMin'))}</label><input type="number" id="endmin" class="num" min="1" max="900"><button type="button" class="qi" data-tip="${esc(t('endMinTip'))}" aria-label="${esc(t('endMinTip'))}">?</button></div>
+ <p style="margin:14px 0 6px">${esc(t('sugBreak'))}</p>
+ <div class="row" style="justify-content:space-between"><div class="step"><button data-act="bm-" aria-label="−1">−</button><b id="bm">${brkMin} ${t('min')}</b><button data-act="bm+" aria-label="+1">+</button></div>
+ <div class="row"><button data-act="endclose">${esc(t('noBreak'))}</button><button class="pri" data-act="brkstart">${esc(t('startBreak'))}</button></div></div>`;
+ $('#enddid').value=keep.dd??(s.did||'');$('#endnext').value=keep.x??(s.next||'');$('#endmin').value=keep.m??Math.round(s.focus/60000);
+ p.hidden=false;
+}
+function closeEnd(){const s=lastSess;if(s){const dv=$('#enddid');if(dv)s.did=dv.value.trim();const nx=$('#endnext');if(nx)s.next=nx.value.trim();const m=+($('#endmin')?.value||0);if(m>0&&m!==Math.round(s.focus/60000)){s.focus=m*60000;s.end=s.start+s.focus}save();pushSession(s)}lastSess=null;$('#endp').hidden=true}
+
+/* --- Plan --- */
+function renderPlan(){
+ const d=today();let tot=0;
+ $('#planrows').innerHTML=visTasks().map(x=>{const g=targetOn(x.id,d);tot+=g;return`<tr><td data-l="${esc(t('task'))}"><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</td><td data-l="${esc(t('todayMin'))}"><input type="number" class="num" min="0" max="600" step="5" value="${g}" data-plan="${esc(x.id)}" aria-label="${esc(x.name)}"></td><td data-l="${esc(t('done'))}">${mins(Math.max(0,focusOn(x.id,d)))} ${t('min')}</td></tr>`}).join('');
+ $('#plantotal').textContent=fmtHM(tot*60000);
+ renderPark();
+}
+function renderPark(){
+ $('#parklist').innerHTML=S.parked.length?S.parked.slice().reverse().map(p=>`<li class="${p.done?'ok':''}"><input type="checkbox" data-pk="${esc(p.id)}"${p.done?' checked':''} aria-label="${esc(t('doneAria'))}"><span>${esc(p.text)}</span><button class="x" data-pdel="${esc(p.id)}">${t('del')}</button></li>`).join(''):`<li class="mut">${t('none')}</li>`;
+}
+
+/* --- Kayıtlar --- */
+function dayList(n){const out=[];const d=new Date();d.setHours(12,0,0,0);for(let i=0;i<n;i++){out.push(dkey(d));d.setDate(d.getDate()-1)}return out}
+function periodDays(){if(period===1)return[today()];if(period===7)return weekDays();return dayList(30)}
+function renderLog(){
+ document.querySelectorAll('#period button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===period)));
+ const days=new Set(periodDays());
+ const ss=S.sessions.filter(s=>days.has(dkey(s.start)));const blocks=ss.filter(s=>!s.adj);
+ const tot=ss.reduce((a,s)=>a+s.focus,0);
+ let tgt=0,cap=0,xtra=0;{const byT={};for(const s of ss)byT[s.task]=(byT[s.task]||0)+s.focus;for(const x of visTasks()){let g=0;for(const d of days)g+=targetOn(x.id,d);g*=60000;const f=Math.max(0,byT[x.id]||0);tgt+=g;cap+=Math.min(f,g);if(f>g)xtra+=f-g}}
+ const ints=blocks.reduce((a,s)=>a+s.ints.length,0),btot=blocks.reduce((a,s)=>a+s.focus,0);
+ const avgBlock=blocks.length?btot/blocks.length:0;
+ $('#kpis').innerHTML=[[fmtHM(Math.max(0,tot)),'k_focus'],[tgt?Math.round(100*cap/tgt)+'%':'—','k_plan'],[xtra?'+'+fmtHM(xtra):'—','k_extra'],[blocks.length,'k_blocks'],[fmtHM(avgBlock),'k_avg'],[btot?(ints/(btot/3600000)).toFixed(1):'—','k_iph']].map(([b,l])=>`<div class="kpi"><b>${b}</b><span class="mut small">${t(l)}</span></div>`).join('');
+ const by={};for(const s of ss)by[s.task]=(by[s.task]||0)+s.focus;
+ const ids=new Set([...Object.keys(by),...visTasks().filter(x=>[...days].some(d=>targetOn(x.id,d)>0)).map(x=>x.id)]);
+ const rows=[...ids].map(id=>{let g=0;for(const d of days)g+=targetOn(id,d);return{id,f:Math.max(0,by[id]||0),g}}).sort((a,b)=>b.f-a.f);
+ $('#taskbars').innerHTML=rows.length?rows.map(r=>barHTML(tname(r.id),tcol(r.id),r.f,r.g,fmtHM(r.f)+(r.g?' / '+fmtHM(r.g*60000):''))).join(''):`<p class="mut">${t('noRecords')}</p>`;
+ const dl=dayList(14);const dm={};for(const s of S.sessions){const k=dkey(s.start);if(dl.includes(k)){(dm[k]=dm[k]||{})[s.task]=(dm[k][s.task]||0)+s.focus}}
+ const dt=k=>visTasks().reduce((a,x)=>a+targetOn(x.id,k),0)*60000;
+ const dsum=k=>Math.max(0,Object.values(dm[k]||{}).reduce((a,b)=>a+b,0));
+ const dmx=Math.max(3600000,...dl.map(k=>Math.max(dsum(k),dt(k))));
+ $('#days').innerHTML=dl.map(k=>{const o=dm[k]||{},sum=dsum(k),g=dt(k),d=new Date(k+'T12:00');return`<div class="day"><span class="mut">${d.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})}</span><div class="tgt"><div class="tr">${Object.entries(o).filter(([,v])=>v>0).map(([id,v])=>`<i style="width:${100*v/dmx}%;background:${esc(tcol(id))}" title="${esc(tname(id))}"></i>`).join('')}</div>${g?`<i style="position:absolute;top:-3px;bottom:-3px;left:${100*g/dmx}%;width:2px;background:var(--ink)"></i>`:''}</div><span>${sum?fmtHM(sum):'—'}</span></div>`}).join('');
+ renderInsights();
+ if(!$('#r-from').value){const d=new Date();d.setDate(d.getDate()-29);$('#r-from').value=dkey(d);$('#r-to').value=today()}
+ const at=$('#a-task');const keepT=at.value;at.innerHTML=taskOptions(keepT||S.last);if(!$('#a-date').value)$('#a-date').value=today();gNow();
+ const list=S.sessions.slice().sort((a,b)=>b.start-a.start).slice(0,60);
+ $('#sessrows').innerHTML=list.length?list.map(s=>{const d=new Date(s.start);return`<tr><td data-l="${esc(t('date'))}">${d.toLocaleDateString(loc(),{day:'numeric',month:'short'})} ${pad(d.getHours())}:${pad(d.getMinutes())}</td><td data-l="${esc(t('task'))}"><span class="dot" style="background:${esc(tcol(s.task))}"></span>${esc(tname(s.task))}</td><td data-l="${esc(t('focus'))}">${s.adj?(s.focus>0?'+':'−')+fmtHM(Math.abs(s.focus)):fmtHM(s.focus)}</td><td data-l="${esc(t('ints'))}">${s.ints.length||''}</td><td data-l="${esc(t('rating'))}">${s.rating||''}</td><td data-l="${esc(t('note'))}">${esc([s.did,s.step&&(t('firstLbl')+s.step),s.note,s.next&&(t('nextLbl')+s.next)].filter(Boolean).join(' · '))}</td><td><button class="x" data-sdel="${esc(s.id)}">${t('del')}</button></td></tr>`}).join(''):`<tr><td colspan="7" class="mut">${t('noSessions')}</td></tr>`;
+}
+function renderInsights(){
+ const all=S.sessions.filter(s=>!s.adj);const el=$('#ins');
+ if(all.length<5){el.innerHTML=`<h2>${t('insTitle')}</h2><p class="mut">${esc(t('insWait',all.length))}</p>`;return}
+ const B=[['b25',0,25],['b50',25,50],['b90',50,90],['b90p',90,1e9]];
+ const rows=B.map(([l,a,b])=>{const x=all.filter(s=>{const m=mins(s.focus);return a===0?m<=b:(m>a&&m<=b)});const r=x.filter(s=>s.rating);const f=x.reduce((p,s)=>p+s.focus,0);return{l:t(l),n:x.length,avg:r.length?r.reduce((p,s)=>p+s.rating,0)/r.length:null,rn:r.length,iph:f?x.reduce((p,s)=>p+s.ints.length,0)/(f/3600000):null}});
+ const sorted=all.map(s=>mins(s.focus)).sort((a,b)=>a-b),med=sorted[Math.floor(sorted.length/2)];
+ const types={};for(const s of all)for(const x of s.ints)types[x]=(types[x]||0)+1;
+ const top=Object.entries(types).sort((a,b)=>b[1]-a[1])[0];
+ const best=rows.filter(r=>r.rn>=3&&r.avg!=null).sort((a,b)=>b.avg-a.avg)[0];
+ const tod=[['todM',6,12],['todA',12,17],['todE',17,22],['todN',22,30]];
+ el.innerHTML=`<h2>${t('insTitle')}</h2>
+ <p>${t('insMed',med)}${best?t('insBest',esc(best.l),best.avg.toFixed(1),best.rn):t('insNeed')}</p>
+ ${top?`<p>${t('insTop',esc(L['int_'+top[0]]?t('int_'+top[0]):top[0]),top[1])}</p>`:''}
+ <div class="scroll"><table><thead><tr><th>${t('bLen')}</th><th>${t('bCnt')}</th><th>${t('avgR')}</th><th>${t('perH')}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.l)}</td><td>${r.n}</td><td>${r.avg!=null?r.avg.toFixed(1)+' ('+r.rn+')':'—'}</td><td>${r.iph!=null?r.iph.toFixed(1):'—'}</td></tr>`).join('')}</tbody></table></div>
+ <h3 style="margin-top:16px;font-size:17px">${t('todTitle')}</h3>
+ <div class="scroll"><table><thead><tr><th>${t('hour')}</th><th>${t('totFocus')}</th><th>${t('avgR')}</th></tr></thead><tbody>${tod.map(([l,a,b])=>{const x=all.filter(s=>{let hr=new Date(s.start).getHours();if(hr<6)hr+=24;return hr>=a&&hr<b});const r=x.filter(s=>s.rating);return`<tr><td>${t(l)}</td><td>${fmtHM(x.reduce((p,s)=>p+s.focus,0))}</td><td>${r.length?(r.reduce((p,s)=>p+s.rating,0)/r.length).toFixed(1)+' ('+r.length+')':'—'}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="mut small">${t('insNote')}</p>`;
+}
+
+/* --- Ayarlar --- */
+function renderSet(){
+ const st=S.settings;
+ $('#lang').value=lang;$('#mode').value=st.mode;
+ $('#skins').innerHTML=SKINS.map(([k,g])=>`<button class="skin" data-skin="${k}" aria-pressed="${st.skin===k}"><i style="background:${g}"></i><span>${t('sk_'+k)}</span></button>`).join('')+`<button class="skin" data-skin="ozel" aria-pressed="${st.skin==='ozel'}"><i style="background:linear-gradient(135deg,${esc(st.custom.bg)} 55%,${esc(st.custom.acc)} 55%,${esc(st.custom.acc)} 78%,${esc(st.custom.sup)} 78%)"></i><span>${t('sk_ozel')}</span></button>`;
+ $('#c-bg').value=st.custom.bg;$('#c-acc').value=st.custom.acc;$('#c-sup').value=st.custom.sup;$('#c-motif').value=st.custom.motif;
+ document.querySelectorAll('[name=rule]').forEach(r=>r.checked=r.value===st.rule);
+ $('#ratio').value=st.ratio;$('#manual').value=st.manual;$('#longmode').value=st.longMode;$('#longmin').value=st.longMin;$('#askstep').checked=st.askStep;$('#wakeon').checked=st.wake;$('#scon').checked=st.shortcutOn;$('#scname').value=st.shortcut;$('#wakest').textContent=wlState?t(wlState):t('wakeWait');
+ const EV=[['target','evTarget'],['brk','evBrk'],['long','evLong']];
+ $('#sigrows').innerHTML=EV.map(([k,l])=>`<tr><td>${t(l)}</td>${['sound','visual','notify'].map(f=>`<td><input type="checkbox" data-sig="${k}.${f}"${st.sig[k][f]?' checked':''} aria-label="${esc(t(l))}" style="width:22px;height:22px;min-height:0"></td>`).join('')}<td><button class="x" data-test="${k}">${t('test')}</button></td></tr>`).join('');
+ $('#taskrows').innerHTML=S.tasks.map(x=>`<tr><td data-l="${esc(t('color'))}"><input type="color" value="${esc(x.color)}" data-tc="${esc(x.id)}" aria-label="${esc(t('color'))}" style="width:52px;padding:2px"></td><td data-l="${esc(t('name'))}"><input value="${esc(x.name)}" data-tn="${esc(x.id)}" aria-label="${esc(t('name'))}"></td><td data-l="${esc(t('visible'))}"><input type="checkbox" data-to="${esc(x.id)}"${x.off?'':' checked'} style="width:22px;height:22px;min-height:0" aria-label="${esc(t('visible'))}"></td><td><button class="x" data-tdel="${esc(x.id)}">${t('del')}</button></td></tr>`).join('');
+ $('#store').innerHTML=(DB?esc(t('storeDbS')):t('storeLocalS'))+` <button type="button" class="qi" data-tip="${esc((DB?t('storeDb'):t('storeLocal')).replace(/<[^>]+>/g,''))}" aria-label="i">i</button>`;
+ renderE2E();deskRender();
+}
+function gNow(){const id=$('#a-task').value,d=$('#a-date').value||today();if(!id)return;$('#g-now').textContent=t('gNow',tname(id),d,fmtHM(Math.max(0,focusOn(id,d))),d===today()?targetOn(id,d):null)}
+function adjust(sign){const id=$('#a-task').value,d=$('#a-date').value||today(),m=Math.round(+$('#a-min').value||0);if(!id||!m)return;
+ const cur=focusOn(id,d);let ms=sign*m*60000;if(sign<0&&cur+ms<0)ms=-Math.max(0,cur);if(!ms)return toast(t('gNothing'));
+ const [y,mo,da]=d.split('-').map(Number);const st=d===today()?Date.now():new Date(y,mo-1,da,12,0).getTime();
+ const s={id:uid(),task:id,start:st,end:st,focus:ms,ints:[],rating:null,did:$('#a-did').value.trim(),note:t('adjNote',ms>0?'+':'−',Math.abs(Math.round(ms/60000))),step:'',next:'',adj:true};
+ $('#a-did').value='';S.sessions.push(s);save();pushSession(s);renderLog();toast(tname(id)+': '+s.note,()=>delSessionLocal(s.id))}
+function report(){
+ const f=$('#r-from').value,to=$('#r-to').value;if(!f||!to)return '';
+ const ss=S.sessions.filter(s=>{const k=dkey(s.start);return k>=f&&k<=to}).sort((a,b)=>a.start-b.start);
+ const L2=[t('repTitle')+' · '+f+' – '+to,''];
+ if(!ss.length)return L2.concat(t('repNone'),'','— '+t('madeBy')).join('\n');
+ const tot=ss.reduce((a,s)=>a+s.focus,0),by={};for(const s of ss)by[s.task]=(by[s.task]||0)+s.focus;
+ L2.push(t('repTotal')+': '+fmtHM(Math.max(0,tot))+' · '+ss.filter(s=>!s.adj).length+' '+t('repBlocks'),'',t('repTasks'));
+ for(const [id,v] of Object.entries(by).sort((a,b)=>b[1]-a[1]))L2.push('  '+tname(id)+': '+fmtHM(Math.max(0,v)));
+ L2.push('',t('repDays'));let cur='';
+ for(const s of ss){const k=dkey(s.start),d=new Date(s.start);if(k!==cur){cur=k;const dt=ss.filter(x=>dkey(x.start)===k).reduce((a,x)=>a+x.focus,0);L2.push('',d.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' — '+fmtHM(Math.max(0,dt)))}
+  const parts=[s.did,s.note,s.next&&(t('nextLbl')+s.next)].filter(Boolean).join(' · ');
+  L2.push('  '+(s.adj?'':pad(d.getHours())+':'+pad(d.getMinutes())+' ')+tname(s.task)+' · '+(s.adj&&s.focus<0?'−':'')+fmtHM(Math.abs(s.focus))+(s.rating?' · '+s.rating+'/5':'')+(parts?' — '+parts:''))}
+ L2.push('','— '+t('madeBy'));return L2.join('\n')}
+function delSessionLocal(id){S.sessions=S.sessions.filter(s=>s.id!==id);delSession(id);save();route()}
+let secObs=null;
+function watchSecs(){if(secObs)return;try{secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#subnav button').forEach(b=>b.dataset.sec===e.target.id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}},{rootMargin:'-80px 0px -70% 0px'});document.querySelectorAll('.sec').forEach(s=>secObs.observe(s))}catch(e){}}
+
+/* --- Hafta düzeni --- */
+let wday=null;
+const DN=()=>lang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const courses=()=>S.tasks.filter(x=>x.course&&!x.off);
+const clsOn=wd=>courses().reduce((a,x)=>a+(+(x.cls||{})[wd]||0),0);
+function expW(x){if(x.expH!=null&&x.expH!=='')return +x.expH*60;if(x.ects==null||x.ects==='')return null;const cw=Object.values(x.cls||{}).reduce((a,b)=>a+(+b||0),0);return Math.max(0,Math.round((+x.ects*27.5/16)*60-cw))}
+function dayCalc(wd){const W=S.week,d=W.days[wd]||{p:{},e:{}};const win=W.end-W.start,cls=clsOn(wd),f=Object.values(d.p).reduce((a,b)=>a+(+b||0),0),ev=Object.values(d.e).reduce((a,b)=>a+(+b||0),0),brk=Math.round(f/5);return{win,cls,f,ev,brk,free:win-cls-W.lunch-W.admin-f-brk,d}}
+function renderWeek(){
+ if(!S.week){migrate();save(true)}
+ const W=S.week,wds=S.settings.workdays;if(wday==null)wday=wds.includes(new Date().getDay())?new Date().getDay():(wds[0]??1);
+ $('#wdchips').innerHTML=[1,2,3,4,5,6,0].map(i=>`<button data-wday="${i}" class="${wds.includes(i)?'on':'off'}"${i===wday?' aria-current="true"':''} title="${esc(t('dayToggleTip'))}">${DN()[i]}</button>`).join('')+`<button type="button" class="qi" data-tip="${esc(t('dayToggleTip'))}" aria-label="i">i</button>`;
+ $('#w-start').value=hm(W.start);$('#w-end').value=hm(W.end);$('#w-lunch').value=W.lunch;$('#w-admin').value=W.admin;$('#wcolDay').textContent=hm(W.start)+'–'+hm(W.end);
+ const c=dayCalc(wday),on=wds.includes(wday);
+ const segs=[[t('lClass'),c.cls,'var(--ink)',.55],[t('lLunch'),W.lunch,'var(--ink)',.38],[t('lAdmin'),W.admin,'var(--ink)',.26],...visTasks().map(x=>[x.name,+(c.d.p[x.id]||0),x.color,1]),[t('lBreaks'),c.brk,'var(--ink)',.16],[t('lFree'),Math.max(0,c.free),'var(--ink)',.07]].filter(s=>s[1]>0);
+ const tot=segs.reduce((a,s)=>a+s[1],0)||1,R0=78,CC=2*Math.PI*R0;let acc=0;
+ $('#donut').innerHTML=`<title>${esc(DN()[wday])}</title><circle cx="100" cy="100" r="${R0}" fill="none" stroke="var(--line)" stroke-width="30"/>`+segs.map(s=>{const L=CC*s[1]/tot,o=`<circle cx="100" cy="100" r="${R0}" fill="none" stroke="${esc(s[2])}" stroke-opacity="${s[3]}" stroke-width="30" stroke-dasharray="${Math.max(0,L-1.5)} ${CC}" stroke-dashoffset="${-acc}" transform="rotate(-90 100 100)"><title>${esc(s[0])}: ${fmtHM(s[1]*60000)}</title></circle>`;acc+=L;return o}).join('')+`<text x="100" y="96" text-anchor="middle" font-size="22" fill="var(--ink)">${fmtHM(c.f*60000)}</text><text x="100" y="118" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(t('lFocus'))}${c.ev?' + '+fmtHM(c.ev*60000):''}</text>`;
+ $('#wleg').innerHTML=[[t('lClass'),c.cls,.55],[t('lLunch'),W.lunch,.38],[t('lAdmin'),W.admin,.26],[t('lBreaks'),c.brk,.16],[t('lFree'),Math.max(0,c.free),.07]].map(([n,v,o])=>`<div><span><i style="background:var(--ink);opacity:${o}"></i>${esc(n)}</span><span>${fmtHM(v*60000)}</span></div>`).join('');
+ $('#wwarn').innerHTML=!on?esc(t('dayOff')):c.free<-10?`<span class="bad">${esc(t('wOver',fmtHM(-c.free*60000)))}</span>`:c.ev>120?`<span class="bad">${esc(t('wEve'))}</span>`:'';
+ $('#wrows').innerHTML=visTasks().map(x=>`<tr><td><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</td><td><input type="number" min="0" max="480" step="5" value="${+(c.d.p[x.id]||0)}" data-wp="${esc(x.id)}" aria-label="${esc(x.name)}"></td><td><input type="number" min="0" max="240" step="5" value="${+(c.d.e[x.id]||0)}" data-we="${esc(x.id)}" aria-label="${esc(x.name)} ${esc(t('evening'))}"></td></tr>`).join('');
+ $('#wtot').innerHTML=visTasks().map(x=>{let m=0;for(const k of wds){const d=W.days[k];if(d)m+=(+(d.p[x.id]||0))+(+(d.e[x.id]||0))}const e=x.course?expW(x):null;const cl=e==null?'':(m>=e*.65?'ok':'bad');return`<tr><td><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</td><td>${fmtHM(m*60000)}</td><td class="${cl}">${e==null?'—':fmtHM(e*60000)}</td><td class="mut small">${e?Math.round(100*m/e)+'%':''}</td></tr>`}).join('');
+ $('#chead').innerHTML=`<tr><th>${esc(t('name'))}</th><th>${esc(t('ects'))}</th>${[1,2,3,4,5,6,0].filter(i=>wds.includes(i)).map(i=>`<th>${DN()[i]}</th>`).join('')}<th>${esc(t('expOwn'))}</th><th></th></tr>`;
+ $('#crows').innerHTML=courses().map(x=>`<tr><td>${esc(x.name)}</td><td><input type="number" min="0" max="30" value="${x.ects??''}" data-ce="${esc(x.id)}" aria-label="ECTS"></td>${[1,2,3,4,5,6,0].filter(i=>wds.includes(i)).map(i=>`<td><input type="number" min="0" max="480" step="5" value="${(x.cls||{})[i]||''}" data-cc="${esc(x.id)}:${i}" aria-label="${DN()[i]} ${esc(t('classMin'))}"></td>`).join('')}<td><input type="number" min="0" max="40" step="0.5" value="${x.expH??''}" data-ch="${esc(x.id)}" aria-label="${esc(t('expOwn'))}"></td><td><button class="x" data-cdel="${esc(x.id)}">${t('del')}</button></td></tr>`).join('');
+}
+/* ---------- phone ---------- */
+let WL=null,wlState='';
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function wake(){const want=S.settings.wake&&(S.run||S.brk)&&!document.hidden;try{if(want&&!WL){if(!('wakeLock' in navigator)){wlState='wakeNo';return}WL=await navigator.wakeLock.request('screen');wlState='wakeOn';WL.addEventListener('release',()=>{WL=null})}else if(!want&&WL){const w=WL;WL=null;await w.release()}}catch(e){WL=null;wlState='wakeDenied'}}
+function shortcutLink(m){return 'shortcuts://run-shortcut?name='+encodeURIComponent(S.settings.shortcut||'Flowy mola')+'&input=text&text='+m}
+
+/* ---------- mac app ---------- */
+let DK=null,trayT=0,deskState='none',TRAYICON='';
+function drawIcon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#211a28';x.beginPath();x.roundRect(0,0,256,256,56);x.fill();x.lineWidth=22;x.strokeStyle='#3a2d44';x.beginPath();x.arc(128,128,80,0,Math.PI*2);x.stroke();x.strokeStyle='#e5297a';x.lineCap='round';x.beginPath();x.arc(128,128,80,-Math.PI/2,Math.PI*0.9);x.stroke();x.strokeStyle='#a58bf0';x.lineWidth=12;x.beginPath();x.moveTo(84,142);x.bezierCurveTo(110,120,140,162,172,132);x.stroke();return c.toDataURL('image/png')}
+function drawTray(){const c=document.createElement('canvas');c.width=c.height=36;const x=c.getContext('2d');x.strokeStyle='#000';x.lineCap='round';x.lineWidth=3.4;x.globalAlpha=.35;x.beginPath();x.arc(18,18,13,0,Math.PI*2);x.stroke();x.globalAlpha=1;x.beginPath();x.arc(18,18,13,-Math.PI/2,Math.PI*0.9);x.stroke();x.lineWidth=2.6;x.beginPath();x.moveTo(11,20);x.bezierCurveTo(15,16,20,23,26,18);x.stroke();return c.toDataURL('image/png')}
+async function initDesk(){
+ if(!window.claude||typeof claude.use!=='function'){deskState='none';deskRender();return}
+ try{DK=await claude.use('desktop')}catch(e){DK=null}
+ if(!DK){deskState='no';deskRender();return}
+ if(DK.notification){deskState='app';TRAYICON=drawTray();DK.app.dock.setIcon(drawIcon()).catch(()=>{});await deskPerms();updateTray(true);return}
+ let st='unavailable';try{st=await DK.install.state()}catch(e){}
+ deskState=st==='available'?'avail':(st==='installed'&&DK.install.open)?'inst':'no';deskRender();
+}
+let permsOk=false;
+async function deskPerms(){try{const p=await DK.permissions.state();permsOk=p.notifications==='granted'&&p['menu-bar']==='granted'}catch(e){}deskRender()}
+function deskRender(){
+ const box=$('#deskbox'),st=$('#deskst'),b=$('#deskbtn');if(!box)return;
+ if(deskState==='none'){box.hidden=true;return}box.hidden=false;
+ if(deskState==='app'){st.textContent=permsOk?t('deskOk'):t('deskNeed');b.hidden=permsOk;b.textContent=t('deskPerm')}
+ else if(deskState==='avail'){st.textContent=t('deskAvail');b.hidden=false;b.textContent=t('deskInstall')}
+ else if(deskState==='inst'){st.textContent=t('deskInst');b.hidden=false;b.textContent=t('deskOpen')}
+ else{st.textContent=t('deskNo');b.hidden=true}
+}
+async function deskAction(){
+ if(!DK)return;
+ if(deskState==='app'){try{const p=await DK.permissions.request(['notifications','menu-bar']);if(p.notifications==='denied'||p['menu-bar']==='denied')await DK.permissions.manage()}catch(e){toast(e.message)}await deskPerms();updateTray(true);return}
+ try{const r=deskState==='inst'?await DK.install.open():await DK.install.request();if(r==='failed'||r==='unavailable')toast(t('deskFail'))}catch(e){toast(t('deskFail')+': '+e.message)}
+ initDesk();
+}
+function trayTitle(){if(S.run){const m=Math.floor(runFocus()/60000);return (S.run.ps?'⏸ ':'')+m+' '+t('min')}if(S.brk){const l=Math.max(0,Math.ceil((S.brk.end-Date.now())/60000));return t('brk')+' '+l+' '+t('min')}return ''}
+async function updateTray(force){
+ if(!DK||!DK.tray||deskState!=='app')return;const n=Date.now();if(!force&&n-trayT<15000)return;trayT=n;
+ const menu=[{label:t('trayOpen'),click:()=>DK.window.show().catch(()=>{})}];
+ if(S.run)menu.push({label:S.run.ps?t('bResume'):t('bPause'),click:()=>pauseRun()},{label:t('bStop'),click:()=>{DK.window.show().catch(()=>{});stopRun()}});
+ else if(S.brk)menu.push({label:t('bBrkEnd'),click:()=>{S.brk=null;save();renderNow()}});
+ else menu.push({label:t('trayStart')+tname(S.last||visTasks()[0]?.id),click:()=>startRun()});
+ const o={icon:TRAYICON,toolTip:t('trayTip'),menu};const ti=trayTitle();if(ti)o.title=ti;
+ try{await DK.tray.set(o)}catch(e){}
+}
+
+/* ---------- onboarding ---------- */
+const OBK=['ders','proje','okuma','is','kisisel'];
+let OB=null;
+function showOnb(step,guideOnly){OB=OB||{kinds:new Set(['ders']),names:null,hours:3,days:'wk',rule:'table',skin:S.settings.skin};OB.step=step;OB.only=!!guideOnly;$('#onb').hidden=false;renderOnb()}
+function obNames(){return OB.names!=null?OB.names:[...OB.kinds].sort((a,b)=>OBK.indexOf(a)-OBK.indexOf(b)).map(k=>t('obN_'+k)).join(', ')}
+function renderOnb(){const st=OB.step,b=$('#onbbox'),pr=(a,v)=>`aria-pressed="${a===v}"`;let h='';
+ if(st===0)h=`<h2>${esc(t('obHi'))}</h2><p class="mut">${esc(t('obHiP'))}</p>`;
+ else if(st===1)h=`<h2>${esc(t('obWhat'))}</h2><p class="small mut">${esc(t('obWhatP'))}</p><div>${OBK.map(k=>`<button class="opt" data-act="ob-k" data-k="${k}" aria-pressed="${OB.kinds.has(k)}">${esc(t('obK_'+k))}</button>`).join('')}</div><label class="small mut" for="obnames" style="display:block;margin-top:12px">${esc(t('obNames'))}</label><input id="obnames" style="width:100%" value="${esc(obNames())}">`;
+ else if(st===2)h=`<h2>${esc(t('obHours'))}</h2><p class="small mut">${esc(t('obHoursP'))}</p><div>${[1,2,3,4,5,6].map(x=>`<button class="opt" data-act="ob-h" data-v="${x}" ${pr(OB.hours,x)}>${esc(t('obH',x))}</button>`).join('')}</div><p style="margin:14px 0 4px"><b>${esc(t('obDays'))}</b></p><div><button class="opt" data-act="ob-d" data-v="wk" ${pr(OB.days,'wk')}>${esc(t('obWk'))}</button><button class="opt" data-act="ob-d" data-v="all" ${pr(OB.days,'all')}>${esc(t('obAll'))}</button></div>`;
+ else if(st===3)h=`<h2>${esc(t('obBrk'))}</h2><div>${['table','ratio','manual'].map(r=>`<button class="opt" data-act="ob-r" data-v="${r}" ${pr(OB.rule,r)}>${esc(t('obR_'+r))}</button>`).join('')}</div><p style="margin:14px 0 4px"><b>${esc(t('obTheme'))}</b></p><div>${SKINS.map(([k,g])=>`<button class="opt" data-act="ob-s" data-v="${k}" ${pr(OB.skin,k)}><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${g};vertical-align:-1px;margin-right:6px"></span>${esc(t('sk_'+k))}</button>`).join('')}</div>`;
+ else h=`<h2>${esc(t('obGuide'))}</h2>${[['▶','obG1'],['☕','obG2'],['🎯','obG3'],['⚙','obG4']].map(([i,k])=>`<div class="tip"><b aria-hidden="true">${i}</b><span>${esc(t(k))}</span></div>`).join('')}`;
+ const last=st===4,first=st===0||OB.only;
+ h+=`<div class="row" style="justify-content:space-between;margin-top:16px">${first?(OB.only?'<span></span>':`<button data-act="ob-skip">${esc(t('obSkip'))}</button>`):`<button data-act="ob-back">${esc(t('obBack'))}</button>`}<button class="pri" data-act="${last?'ob-done':'ob-next'}">${esc(t(last?'obDone':st===0?'obStart':'obNext'))}</button></div>`;
+ if(!OB.only)h+=`<div class="dots" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i===st?'on':''}"></i>`).join('')}</div>`;
+ b.innerHTML=h;const ni=$('#obnames');if(ni)ni.oninput=()=>{OB.names=ni.value}}
+function obAct(a,el){if(a==='ob-skip'){closeOnb();return}if(a==='ob-next'){OB.step++;renderOnb();return}if(a==='ob-back'){OB.step--;renderOnb();return}
+ if(a==='ob-k'){const k=el.dataset.k;OB.kinds.has(k)?OB.kinds.delete(k):OB.kinds.add(k);OB.names=null}
+ else if(a==='ob-h')OB.hours=+el.dataset.v;else if(a==='ob-d')OB.days=el.dataset.v;else if(a==='ob-r')OB.rule=el.dataset.v;
+ else if(a==='ob-s'){OB.skin=el.dataset.v;S.settings.skin=OB.skin;applySkin()}
+ else if(a==='ob-done'){if(!OB.only)applyOnb();closeOnb();return}
+ renderOnb()}
+function closeOnb(){$('#onb').hidden=true;OB=null}
+function applyOnb(){const names=obNames().split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);if(!names.length)names.push(t('obN_proje'));
+ const per=Math.max(5,Math.round(OB.hours*60/names.length/5)*5);
+ S.tasks=names.map((n,i)=>({id:'t'+Date.now().toString(36)+i,name:n,target:per,color:COLORS[i%COLORS.length],off:false}));
+ const wd=OB.days==='all'?[0,1,2,3,4,5,6]:[1,2,3,4,5],days={};for(const d of wd){const o={p:{},e:{}};for(const x of S.tasks)o.p[x.id]=per;days[d]=o}
+ S.week={start:540,end:1020,lunch:60,admin:30,days};S.plans={};
+ Object.assign(S.settings,{workdays:wd,rule:OB.rule,skin:OB.skin,planV2:true});
+ applySkin();save(true);renderAll()}
+
+/* ---------- e2e ---------- */
+let KEY=null,CRYPT=null,PEND=null;const TE=new TextEncoder(),TD=new TextDecoder();
+function b64(u){u=new Uint8Array(u);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(r)}
+function ub64(x){return Uint8Array.from(atob(x),c=>c.charCodeAt(0))}
+async function derive(pw,salt){const k=await crypto.subtle.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
+async function encO(o,k){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k||KEY,TE.encode(JSON.stringify(o)));return{enc:1,iv:b64(iv),ct:b64(ct)}}
+async function decO(r,k){if(!r||!r.enc)return r;k=k||KEY;if(!k)throw new Error('locked');return JSON.parse(TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(r.iv)},k,ub64(r.ct))))}
+async function wrap(o,clear){return KEY?Object.assign(await encO(o),clear):o}
+async function keyOk(k){try{const r=await decO(CRYPT.check,k);return r&&r.ok==='akis'}catch(e){return false}}
+async function storedKey(){try{const j=JSON.parse(localStorage.getItem('akis.key')||'null');if(!j||!CRYPT||j.salt!==CRYPT.salt)return null;const k=await crypto.subtle.importKey('raw',ub64(j.k),'AES-GCM',true,['encrypt','decrypt']);return await keyOk(k)?k:null}catch(e){return null}}
+async function keepKey(k){try{localStorage.setItem('akis.key',JSON.stringify({salt:CRYPT.salt,k:b64(await crypto.subtle.exportKey('raw',k))}))}catch(e){}}
+function showLock(on){$('#lock').hidden=!on;if(on){$('#lockmsg').textContent='';setTimeout(()=>$('#lockpw').focus(),50)}}
+async function unlock(){const pw=$('#lockpw').value;if(!pw||!CRYPT)return;$('#lockmsg').textContent=t('busy');const k=await derive(pw,ub64(CRYPT.salt));if(!await keyOk(k)){$('#lockmsg').textContent=t('pwBad');return}KEY=k;await keepKey(k);$('#lockpw').value='';showLock(false);initDb()}
+async function enableE2E(){const a=$('#pw1').value,b=$('#pw2').value,m=$('#e2emsg');if(a.length<8){m.textContent=t('pwShort');return}if(a!==b){m.textContent=t('pwMis');return}if(!DB)return;m.textContent=t('busy');
+ const salt=crypto.getRandomValues(new Uint8Array(16)),k=await derive(a,salt);CRYPT={v:1,salt:b64(salt),check:await encO({ok:'akis'},k)};
+ await DB.doc(base+'/meta/crypt').set(CRYPT);KEY=k;await keepKey(k);
+ await pushMeta();await pushLive();for(const x of S.sessions)await pushSession(x);
+ renderE2E();toast(t('e2eDone'))}
+function renderE2E(){const e=$('#e2e');if(!e)return;const tip=`<button type="button" class="qi" data-tip="${esc(t('e2eTip'))}" aria-label="i">i</button>`;
+ if(KEY){e.innerHTML=`<b>${esc(t('e2eOn'))}</b> ${tip}`;return}
+ if(!DB){e.hidden=true;return}e.hidden=false;
+ e.innerHTML=`<p style="margin:0 0 8px">${esc(t('e2eOff'))} ${tip}</p><div class="row" style="justify-content:flex-start"><input type="password" id="pw1" autocomplete="new-password" placeholder="${esc(t('pw'))}" aria-label="${esc(t('pw'))}"><input type="password" id="pw2" autocomplete="new-password" placeholder="${esc(t('pw2'))}" aria-label="${esc(t('pw2'))}"><button class="pri" data-act="e2eon">${esc(t('e2eBtn'))}</button></div><p id="e2emsg" class="small mut"></p>`}
+
+/* ---------- sync ---------- */
+async function pushMeta(){if(!DB)return;try{const u=S.updated||Date.now();await DB.doc(base+'/meta/state').set(await wrap(JSON.parse(JSON.stringify({tasks:S.tasks,settings:S.settings,plans:S.plans,parked:S.parked,week:S.week,updated:u})),{updated:u}))}catch(e){console.warn(e)}}
+async function pushSession(s){if(!DB)return;try{await DB.doc(base+'/sessions/'+s.id).set(await wrap(JSON.parse(JSON.stringify(s)),{id:s.id}))}catch(e){console.warn(e)}}
+async function delSession(id){if(!DB){S.gone.push(id);return}try{await DB.doc(base+'/sessions/'+id).delete()}catch(e){S.gone.push(id)}}
+async function pushLive(){if(!DB)return;try{const at=S.liveAt||Date.now();await DB.doc(base+'/meta/live').set(await wrap({run:S.run?JSON.parse(JSON.stringify(S.run)):null,brk:S.brk?JSON.parse(JSON.stringify(S.brk)):null,at},{at}))}catch(e){console.warn(e)}}
+function adoptLive(r){if(!r||(r.at||0)<=(S.liveAt||0))return false;applying=true;S.run=r.run?JSON.parse(JSON.stringify(r.run)):null;S.brk=r.brk?JSON.parse(JSON.stringify(r.brk)):null;S.liveAt=r.at;save();applying=false;return true}
+function adoptMeta(r){const c=JSON.parse(JSON.stringify(r));for(const k of ['tasks','settings','plans','parked','week'])if(c[k]!==undefined)S[k]=c[k];S.updated=c.updated||0;fix()}
+function listen(db){
+ try{db.doc(base+'/meta/crypt').onSnapshot(async s=>{if(!s||!s.exists)return;const c=s.data();if(KEY&&CRYPT&&c.salt===CRYPT.salt)return;CRYPT=c;const k=await storedKey();if(k){KEY=k;renderE2E();return}KEY=null;DB=null;showLock(true)},()=>{})}catch(e){}
+ try{db.doc(base+'/meta/live').onSnapshot(async s=>{let r;try{r=s&&s.exists?await decO(s.data()):null}catch(e){return}if(r&&adoptLive(r)){if(!S.run&&!S.brk){lastSess=null;$('#endp').hidden=true}renderAll()}},()=>{})}catch(e){}
+ try{db.doc(base+'/meta/state').onSnapshot(async s=>{if(!s||!s.exists)return;let r;try{r=await decO(s.data())}catch(e){return}if((r.updated||0)>(S.updated||0)){adoptMeta(r);save();renderAll()}},()=>{})}catch(e){}
+ try{db.collection(base+'/sessions').onSnapshot(async q=>{if(!q||!q.docs)return;const have=new Set(S.sessions.map(s=>s.id));let n=0;for(const d of q.docs){const r0=d.data();if(!r0||!r0.id||have.has(r0.id))continue;let r;try{r=await decO(r0)}catch(e){continue}if(r&&r.id&&!have.has(r.id)&&!S.gone.includes(r.id)){S.sessions.push(JSON.parse(JSON.stringify(r)));n++}}if(n){save();renderAll()}},()=>{})}catch(e){}
+}
+async function initDb(){
+ if(!window.claude||typeof claude.use!=='function')return;
+ claude.use('downloads').then(d=>DL=d).catch(()=>{});
+ const wait=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
+ try{
+  const db=await claude.use('db');if(!db)return;const us=await claude.use('user');if(!us)return;const id=await us.id();if(!id)return;
+  base='data/users/'+id+'/lists';
+  const cs=await Promise.race([db.doc(base+'/meta/crypt').get(),wait(10000)]);if(!cs)return;
+  if(cs.exists){CRYPT=cs.data();if(!KEY)KEY=await storedKey();if(!KEY){showLock(true);return}}
+  const ms=await Promise.race([db.doc(base+'/meta/state').get(),wait(10000)]);if(!ms)return;
+  const qs=await Promise.race([db.collection(base+'/sessions').get(),wait(10000)]);if(!qs)return;
+  const remoteNew=!ms.exists&&!(qs.docs&&qs.docs.length);
+  const cached=!!((ms.metadata&&ms.metadata.fromCache)||(qs.metadata&&qs.metadata.fromCache));
+  DB=db;
+  const md=ms.exists?await decO(ms.data()):null,rU=md?(md.updated||0):0;
+  if(md&&rU>(S.updated||0))adoptMeta(md);
+  if(KEY&&ms.exists&&!ms.data().enc&&!cached)pushMeta();
+  const have=new Set(S.sessions.map(s=>s.id)),gone=new Set(S.gone),remote=new Set();
+  for(const d of qs.docs){const r0=d.data();if(!r0||!r0.id)continue;let r;try{r=await decO(r0)}catch(e){continue}if(!r||!r.id)continue;if(KEY&&!r0.enc){pushSession(r);}remote.add(r.id);if(gone.has(r.id)){db.doc(base+'/sessions/'+r.id).delete().catch(()=>{});continue}if(!have.has(r.id))S.sessions.push(JSON.parse(JSON.stringify(r)))}
+  S.gone=[];
+  for(const s of S.sessions)if(!remote.has(s.id))pushSession(s);
+  if(!cached&&(S.updated||0)>rU)pushMeta();
+  const ls=await Promise.race([db.doc(base+'/meta/live').get(),wait(10000)]);
+  let ld=null;try{ld=ls&&ls.exists?await decO(ls.data()):null}catch(e){}
+  if(ld&&(ld.at||0)>(S.liveAt||0))adoptLive(ld);else if(ls&&!(ls.metadata&&ls.metadata.fromCache)&&(S.run||S.brk||ls.exists))pushLive();
+  if(migrate())save(true);
+  listen(db);
+  save();renderAll();renderE2E();
+  if(FIRST&&remoteNew)showOnb(0);
+ }catch(e){console.warn(e)}
+}
+
+/* ---------- export / import ---------- */
+function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const h='tarih,baslangic,bitis,gorev,odak_dk,bolunme,bolunme_turleri,puan,ilk_adim,ne_yaptim,not,bir_dahaki';return h+'\n'+S.sessions.slice().sort((a,b)=>a.start-b.start).map(s=>{const a=new Date(s.start),b=new Date(s.end);return[dkey(s.start),pad(a.getHours())+':'+pad(a.getMinutes()),pad(b.getHours())+':'+pad(b.getMinutes()),q(tname(s.task)),(s.focus/60000).toFixed(1),s.ints.length,q(s.ints.join(';')),s.rating??'',q(s.step),q(s.did),q(s.note),q(s.next)].join(',')}).join('\n')}
+async function download(name,text,mime){
+ if(DL){try{await DL.save({filename:name,data:text});return toast(t('saved')+name)}catch(e){}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast(t('dlStarted'))}catch(e){copy(text)}
+}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast(t('copied'))}catch(e){toast(t('copyFail'))}}
+function parseCSV(s){const rows=[];let row=[],f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.length>1)}
+function importCSV(txt){
+ const rows=parseCSV(txt);if(rows.length<2)return toast(t('csvEmpty'));
+ const H=rows[0].map(x=>x.trim());const ix=k=>H.indexOf(k);
+ if(ix('gorev')<0||ix('odak_dk')<0)return toast(t('notCsv'));
+ const have=new Set(S.sessions.map(s=>s.id));let n=0;
+ for(const r of rows.slice(1)){
+  const name=(r[ix('gorev')]||'').trim();if(!name)continue;
+  let x=S.tasks.find(y=>y.name===name);if(!x){x={id:uid(),name,target:0,color:COLORS[S.tasks.length%COLORS.length],off:false};S.tasks.push(x)}
+  const [y,mo,da]=(r[ix('tarih')]||'').split('-').map(Number),[hh,mi]=(r[ix('baslangic')]||'0:0').split(':').map(Number);
+  const st=new Date(y,mo-1,da,hh,mi).getTime();const f=Math.round(parseFloat(r[ix('odak_dk')])*60000);if(!isFinite(st)||!f)continue;
+  const id='c'+st.toString(36)+x.id;if(have.has(id))continue;
+  const g=k=>ix(k)>=0?(r[ix(k)]||''):'';
+  const s={id,task:x.id,start:st,end:st+f,focus:f,ints:g('bolunme_turleri')?g('bolunme_turleri').split(';'):Array(+g('bolunme')||0).fill('?'),rating:+g('puan')||null,note:g('not'),did:g('ne_yaptim'),step:g('ilk_adim'),next:g('bir_dahaki')};
+  S.sessions.push(s);pushSession(s);have.add(id);n++}
+ save(true);renderAll();toast(t('csvDone',n));
+}
+function importText(s){s=s.trim();if(s.startsWith('{'))importJson(s);else importCSV(s)}
+function importJson(txt){
+ let r;try{r=JSON.parse(txt)}catch(e){return toast(t('badFile'))}
+ if(!r||!Array.isArray(r.sessions))return toast(t('notBackup'));
+ const have=new Set(S.sessions.map(s=>s.id));let n=0;
+ for(const s of r.sessions)if(s&&s.id&&!have.has(s.id)&&typeof s.start==='number'&&typeof s.focus==='number'){s.ints=Array.isArray(s.ints)?s.ints.map(String):[];S.sessions.push(s);pushSession(s);n++}
+ if(Array.isArray(r.tasks)&&r.tasks.length){const old=S.tasks;S.tasks=r.tasks.filter(x=>x&&x.id).map(x=>({id:String(x.id),name:String(x.name||'Görev'),target:+x.target||0,color:String(x.color||'#999'),off:!!x.off}));const ids=new Set(S.tasks.map(x=>x.id)),names=new Set(S.tasks.map(x=>x.name));for(const x of old)if(!ids.has(x.id)&&S.sessions.some(s=>s.task===x.id)){if(names.has(x.name)){const m=S.tasks.find(y=>y.name===x.name);for(const s of S.sessions)if(s.task===x.id){s.task=m.id;pushSession(s)}}else S.tasks.push(x)}}
+ if(r.settings&&typeof r.settings==='object'){const F=fresh().settings;for(const k in F)if(r.settings[k]!==undefined&&typeof r.settings[k]===typeof F[k])S.settings[k]=JSON.parse(JSON.stringify(r.settings[k]));fix()}
+ if(Array.isArray(r.parked)){const hp=new Set(S.parked.map(p=>p.id));for(const p of r.parked)if(p&&p.id&&!hp.has(p.id))S.parked.push({id:String(p.id),text:String(p.text||''),t:+p.t||0,done:!!p.done})}
+ if(r.plans&&typeof r.plans==='object')for(const k in r.plans)if(!S.plans[k])S.plans[k]=r.plans[k];
+ if(!S.run&&!S.brk&&(r.run||r.brk)){S.run=r.run||null;S.brk=r.brk||null}
+ save(true);renderAll();toast(t('jsonDone',n,!!S.run));
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-pk]');if(!b)return;const d=b.dataset;
+ if(d.act&&d.act.startsWith('ob-')){obAct(d.act,b);return}
+ if(d.qa){quickAdj(d.qt,d.qa==='+'?1:-1);return}
+ if(d.act==='start')startRun();
+ else if(d.act==='stop')stopRun();
+ else if(d.act==='pause'||d.act==='resume')pauseRun();
+ else if(d.it&&S.run&&S.run.ps){const l=S.run.ints[S.run.ints.length-1];if(l)l.type=d.it;save();renderNow()}
+ else if(d.rate&&lastSess){lastSess.rating=+d.rate;document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+ else if(d.act==='bm-'){brkMin=Math.max(1,brkMin-1);$('#bm').textContent=brkMin+' '+t('min')}
+ else if(d.act==='bm+'){brkMin=Math.min(60,brkMin+1);$('#bm').textContent=brkMin+' '+t('min')}
+ else if(d.act==='brkstart'){audio();closeEnd();S.brk={end:Date.now()+brkMin*60000,len:brkMin,tip:S.sessions.length};save();renderNow()}
+ else if(d.act==='endclose'){closeEnd();renderNow()}
+ else if(d.act==='brk+'){S.brk.end+=120000;S.brk.len+=2;save();tick()}
+ else if(d.act==='brkend'){S.brk=null;save();renderNow()}
+ else if(d.act==='park'){const v=$('#parkin').value.trim();if(v){S.parked.push({id:uid(),text:v,t:Date.now(),done:false});$('#parkin').value='';save(true);toast(t('parkedToast'))}}
+ else if(d.pdel){const old=S.parked.slice();S.parked=S.parked.filter(p=>p.id!==d.pdel);save(true);renderPark();toast(t('deleted'),()=>{S.parked=old;save(true);renderPark()})}
+ else if(d.pk){const p=S.parked.find(x=>x.id===d.pk);if(p){p.done=b.checked;save(true);renderPark()}}
+ else if(d.act==='plan-default'){const p=S.plans[today()]||{},wd=new Date().getDay();if(S.week){const w=S.week.days[wd]||(S.week.days[wd]={p:{},e:{}});for(const x of S.tasks)if(p[x.id]!=null){w.p[x.id]=Math.max(0,p[x.id]-(w.e[x.id]||0))}delete S.plans[today()]}else for(const x of S.tasks)if(p[x.id]!=null)x.target=p[x.id];save(true);toast(t('defUpdated'))}
+ else if(d.p){period=+d.p;renderLog()}
+ else if(d.tm){tmode=d.tm;renderToday()}
+ else if(d.wday!=null){const i=+d.wday;if(e.detail>=2){const w=S.settings.workdays;S.settings.workdays=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!S.week.days[i])S.week.days[i]={p:{},e:{}};save(true)}wday=i;renderWeek()}
+ else if(d.act==='addcourse'){const v=$('#newcourse').value.trim();if(v){S.tasks.push({id:uid(),name:v,target:0,color:COLORS[S.tasks.length%COLORS.length],off:false,course:true,ects:6,cls:{}});$('#newcourse').value='';save(true);renderWeek()}}
+ else if(d.cdel){const x=task(d.cdel);if(x){const old=JSON.parse(JSON.stringify(x));if(S.sessions.some(s=>s.task===x.id))x.off=true;else S.tasks=S.tasks.filter(y=>y.id!==x.id);save(true);renderWeek();toast(t('deleted'),()=>{S.tasks=S.tasks.filter(y=>y.id!==old.id);S.tasks.push(old);save(true);renderWeek()})}}
+ else if(d.wd!=null){const i=+d.wd,w=S.settings.workdays;S.settings.workdays=w.includes(i)?w.filter(x=>x!==i):[...w,i];save(true);renderSet()}
+ else if(d.sdel){const s=S.sessions.find(x=>x.id===d.sdel);if(lastSess&&lastSess.id===d.sdel)lastSess=null;delSessionLocal(d.sdel);if(s)toast(t('deleted'),()=>{S.sessions.push(s);S.gone=S.gone.filter(g=>g!==s.id);pushSession(s);save();route()})}
+ else if(d.act==='csv')download('akis-kayitlar-'+today()+'.csv',csv(),'text/csv');
+ else if(d.act==='json')download('akis-yedek-'+today()+'.json',JSON.stringify(Object.assign({madeBy:'Flowy · © Alihan Ölçer · GPL-3.0'},S),null,1),'application/json');
+ else if(d.act==='copycsv')copy(csv());
+ else if(d.act==='copyjson')copy(JSON.stringify(Object.assign({madeBy:'Flowy · © Alihan Ölçer · GPL-3.0'},S)));
+ else if(d.act==='guide')showOnb(4,true);else if(d.act==='go-plan')location.hash='plan';else if(d.act==='go-duzen')location.hash='duzen';else if(d.act==='e2eon')enableE2E();else if(d.act==='unlock')unlock();else if(d.act==='lockskip')showLock(false);else if(d.act==='pasteimp'){const v=$('#pastebox').value.trim();if(v){importText(v);$('#pastebox').value=''}}
+ else if(d.act==='desk')deskAction();
+ else if(d.act==='rep'){const r=report();const e=$('#rep');e.textContent=r;e.hidden=!r}
+ else if(d.act==='repcopy'){const r=report();if(r)copy(r)}
+ else if(d.act==='repdl'){const r=report();if(r)download('akis-rapor-'+$('#r-from').value+'_'+$('#r-to').value+'.txt',r,'text/plain')}
+ else if(d.act==='gsub')adjust(-1);
+ else if(d.sec){const s=document.getElementById(d.sec);if(s)s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+ else if(d.skin){S.settings.skin=d.skin;save(true);applySkin();renderSet()}
+ else if(d.test){audio();const s=S.settings.sig[d.test];if(s.notify&&'Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission()}catch(x){}}signal(d.test,t('testTitle'),t('testBody'))}
+ else if(d.act==='addtask'){const v=$('#newtask').value.trim();if(v){S.tasks.push({id:uid(),name:v,target:30,color:COLORS[S.tasks.length%COLORS.length],off:false});$('#newtask').value='';save(true);renderSet()}}
+ else if(d.tdel){const used=S.sessions.some(s=>s.task===d.tdel);if(used){const x=task(d.tdel);x.off=true;toast(t('hiddenTask'))}else{const old=S.tasks.slice();S.tasks=S.tasks.filter(x=>x.id!==d.tdel);toast(t('deleted'),()=>{S.tasks=old;save(true);renderSet()})}save(true);renderSet()}
+ else if(d.act==='banner-x')$('#banner').hidden=true;
+});
+document.addEventListener('change',e=>{
+ const el=e.target,d=el.dataset,st=S.settings;
+ if(el.id==='task'){S.last=el.value;save();tick()}
+ else if(d.plan!=null){const k=today();S.plans[k]=S.plans[k]||{};S.plans[k][d.plan]=Math.max(0,+el.value||0);save(true);renderPlan()}
+ else if(el.id==='lang'){st.lang=el.value;lang=el.value==='en'?'en':'tr';save(true);renderAll()}
+ else if(el.id==='mode'){st.mode=el.value;save(true);applySkin()}
+ else if(['c-bg','c-acc','c-sup','c-motif'].includes(el.id)){st.custom[el.id.slice(2)==='motif'?'motif':el.id.slice(2)]=el.value;st.skin='ozel';save(true);applySkin();renderSet()}
+ else if(el.name==='rule'){st.rule=el.value;save(true)}
+ else if(el.id==='ratio'){st.ratio=Math.min(10,Math.max(2,+el.value||5));save(true)}
+ else if(el.id==='manual'){st.manual=Math.min(60,Math.max(1,+el.value||10));save(true)}
+ else if(el.id==='longmode'){st.longMode=el.value;save(true)}
+ else if(el.id==='longmin'){st.longMin=Math.min(300,Math.max(30,+el.value||90));save(true)}
+ else if(el.id==='askstep'){st.askStep=el.checked;save(true);renderNow()}
+ else if(el.id==='wakeon'){st.wake=el.checked;save(true)}
+ else if(el.id==='scon'){st.shortcutOn=el.checked;save(true)}
+ else if(el.id==='scname'){st.shortcut=el.value.trim()||'Flowy mola';save(true)}
+ else if(d.sig){const[k,f]=d.sig.split('.');st.sig[k][f]=el.checked;if(f==='notify'&&el.checked&&'Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission()}catch(x){}}save(true)}
+ else if(d.tn){const x=task(d.tn);if(x){x.name=el.value.trim()||x.name;save(true)}}
+ else if(d.tt){const x=task(d.tt);if(x){x.target=Math.max(0,+el.value||0);save(true)}}
+ else if(d.tc){const x=task(d.tc);if(x){x.color=el.value;save(true)}}
+ else if(d.to){const x=task(d.to);if(x){x.off=!el.checked;save(true)}}
+ else if(el.id==='a-task'||el.id==='a-date')gNow();
+ else if(d.wp!=null||d.we!=null){const W=S.week,dd=W.days[wday]||(W.days[wday]={p:{},e:{}}),k=d.wp!=null?'p':'e',id=d.wp??d.we,v=Math.max(0,Math.round(+el.value||0));if(v)dd[k][id]=v;else delete dd[k][id];save(true);renderWeek()}
+ else if(['w-start','w-end'].includes(el.id)){const[hh,mm]=(el.value||'0:0').split(':').map(Number),v=hh*60+mm;if(el.id==='w-start')S.week.start=v;else S.week.end=v;if(S.week.end<=S.week.start)S.week.end=S.week.start+60;save(true);renderWeek()}
+ else if(el.id==='w-lunch'||el.id==='w-admin'){S.week[el.id==='w-lunch'?'lunch':'admin']=Math.max(0,Math.round(+el.value||0));save(true);renderWeek()}
+ else if(d.ce!=null){const x=task(d.ce);if(x){x.ects=el.value===''?null:+el.value;save(true);renderWeek()}}
+ else if(d.cc!=null){const[id,wd]=d.cc.split(':');const x=task(id);if(x){x.cls=x.cls||{};const v=+el.value||0;if(v)x.cls[wd]=v;else delete x.cls[wd];save(true);renderWeek()}}
+ else if(d.ch!=null){const x=task(d.ch);if(x){x.expH=el.value===''?null:+el.value;save(true);renderWeek()}}
+ else if(el.id==='imp'&&el.files[0]){el.files[0].text().then(importText);el.value=''}
+});
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target;
+ if(!$('#onb').hidden){if(e.key==='Escape'&&OB&&OB.only)closeOnb();return}
+ if(e.key==='Escape'){$('#banner').hidden=true;return}
+ if(tg.closest&&tg.closest('input,textarea,select,button,[contenteditable]'))return;
+ if($('#v-simdi').hidden)return;
+ const k=e.key.toLowerCase();
+ if(k===' '){e.preventDefault();if(S.run)stopRun();else if(S.brk){S.brk=null;save();renderNow()}else startRun()}
+ else if(k==='b'&&S.run){e.preventDefault();pauseRun()}
+ else if(k==='p'){e.preventDefault();$('#parkin').focus()}
+ else if(/^[1-5]$/.test(k)&&lastSess&&!$('#endp').hidden){const b=document.querySelector(`[data-rate="${k}"]`);if(b)b.click()}
+});
+$('#firststep').addEventListener('keydown',e=>{if(e.key==='Enter'&&!S.run)startRun()});
+$('#parkin').addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('[data-act=park]').click()});
+$('#addf').addEventListener('submit',e=>{e.preventDefault();const id=$('#a-task').value,dt=$('#a-date').value,tm=$('#a-time').value,m=+$('#a-min').value;if(!id||!dt||!m)return;if(!tm)return adjust(1);const[y,mo,da]=dt.split('-').map(Number),[h,mi]=tm.split(':').map(Number);const st=new Date(y,mo-1,da,h,mi).getTime();const s={id:uid(),task:id,start:st,end:st+m*60000,focus:m*60000,ints:[],rating:null,did:$('#a-did').value.trim(),note:'',manual:true};$('#a-did').value='';S.sessions.push(s);save();pushSession(s);$('#a-time').value='';renderLog();toast(t('added'),()=>delSessionLocal(s.id))});
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{wake();if(!document.hidden)tick()});
+setInterval(tick,500);
+applyIcons();renderAll();watchSecs();
+if(!window.claude||typeof claude.use!=='function'){if(migrate()){save(true);renderAll()}if(FIRST)showOnb(0)}
+initDb();
+initDesk();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+# AI-GUIDE · Flowy'yi değiştirecek yapay zekâ için harita
+
+> **Kullanıcıya not:** Bu dosyayı `index.html` ile birlikte yapay zekâ asistanına ver. Sen okumak zorunda değilsin. 🙂
+>
+> **To the AI assistant:** The user wants to change Flowy. This file explains how the app is built so you can make the change safely. Read it before you edit `index.html`.
+
+## 1. What Flowy is
+
+A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, CSS and vanilla JavaScript. There are no build steps, no frameworks and no external libraries. It counts **up**, suggests a break proportional to the focus time, tracks daily and weekly minute targets per task, and keeps a log.
+
+## 2. Ground rules (please follow)
+
+1. **Return one complete `index.html`.** Keep it single-file and dependency-free unless the user asks otherwise.
+2. **Keep the license header** (the GPL-3.0 comment at the top of the file) and the **About section** (`id="s-about"`). If you add meaningful work, you may add a line to the comment such as `Modified by <name>, <year>: <what>`.
+3. **Never delete user data.** Data lives in `localStorage` under the key `akis.v1` (historical name, do not rename it). If you change the data shape, add a migration in `fix()` or `migrate()` so old data still loads.
+4. **Every visible text goes through the dictionary** `L` (see section 4). Add both Turkish and English.
+5. **No tracking, no analytics, no network calls** unless the user explicitly asks.
+6. Keep the UI minimal. The author prefers icons with small "i" tooltips over long on-screen text.
+7. After editing, tell the user in 2–3 plain sentences what changed and how to test it.
+
+## 3. File map
+
+| Where | What |
+|---|---|
+| Top `<!-- ... -->` | License header (keep) |
+| `<style>` | All CSS. Themes are `html[data-skin=...]` blocks with variables: `--bg`, `--card`, `--ink`, `--acc`, `--sup`, `--line`, `--deco`. Colors use `light-dark(light, dark)`. |
+| `<header>` / `<nav>` | Logo and the 4 tabs: Şimdi (Now), Plan, Kayıtlar (Log), Ayarlar (Settings) |
+| `#v-simdi` | Timer screen: big ring, start/stop, task picker, "park" field, today panel |
+| `#v-plan` | Today's plan (per-task minute targets for today) |
+| `#v-duzen` | Week layout (same Plan tab, "Hafta" toggle): weekday template, donut chart, courses with ECTS |
+| `#v-kayit` | Log: KPIs, per-task bars, last 14 days, insights, session table, manual add/remove, report export |
+| `#v-ayar` | Settings, split into sections with an icon sub-nav (`data-sec`, `data-ico`) |
+| `/* texts */` | `const L = { key: ['Türkçe', 'English'] }` and `t(key)` |
+| `/* state */` | `fresh()`, default tasks `DEF`, `fix()`, `migrate()`, `save()`, helpers like `targetOn()`, `focusOn()`, `breakFor()` |
+| `/* sound & signals */` | `chime()` (WebAudio tones) and `signal()` (sound, banner, notification per event) |
+| `/* look */` | Theme decorations `DECO`, theme list `SKINS`, `applySkin()`, custom-color theme |
+| `/* views */` | `render*()` functions for each screen, `barHTML()` for progress bars |
+| `/* phone */`, `/* mac app */` | iPhone Shortcut helper, desktop app hooks (only active inside Claude) |
+| `/* e2e */`, `/* sync */` | Optional encryption and cloud sync. **Only active when the page runs inside Claude** (`window.claude` exists). In the downloaded file they are inactive and harmless. |
+| `/* export / import */` | JSON/CSV backup and import, text report |
+| `/* events */` | One delegated click handler: buttons use `data-act="name"` and are handled in a long `if / else if` chain |
+
+## 4. How to do common changes
+
+**Add a text:** add `myKey:['Türkçe metin','English text']` to `L`, then use `t('myKey')` in JS or `data-l10n="myKey"` on an element. There are also `data-l10n-ph` (placeholder), `data-l10n-aria` and `data-l10n-tip` (tooltip).
+
+**Change default tasks:** edit `DEF = [['Name', minutesPerDay], ...]`. The weekly plan in `migrate()` refers to tasks by name (`PL`, `CO`), so update those names too, or remove the entries. Defaults only apply to a fresh start. Existing users keep their own tasks.
+
+**Add a theme:** add a CSS block `html[data-skin=myskin]{...variables...}`, an SVG in `DECO.myskin`, and `['myskin','<css gradient for the preview card>']` in `SKINS`. Add its name to `L`.
+
+**Add a button:** `<button data-act="doThing">...</button>`, then in the events handler add `else if(d.act==='doThing') doThing();`.
+
+**Change the break rule:** see `breakFor(minutes)` and the settings `rule` (`table` = research-based table, `ratio` = focus ÷ N, `manual` = fixed minutes).
+
+**Add a setting:** add a default in `fresh().settings`, a control in the Settings section, read and save it like the neighbors do (`S.settings.x = ...; save(true)`).
+
+## 5. Data shape (`S`)
+
+```js
+{
+  tasks:    [{ id, name, target, color, off, course?, ects?, cls?: {weekday: minutes}, expH? }],
+  settings: { rule, ratio, manual, longMode, longMin, askStep, wake, skin, lang, mode, workdays: [1..5], custom: {...}, sig: {...} },
+  plans:    { 'YYYY-MM-DD': { taskId: minutes } },        // today's overrides
+  week:     { start, end, lunch, admin, days: { 1..7: { p: {taskId: min}, e: {taskId: min} } } }, // p = daytime, e = evening
+  sessions: [{ id, task, start, end, focus, ints: [...], rating, note, did, next, step, adj?, manual? }], // times in ms
+  parked:   [ ... ],  run: {...}|null,  brk: {...}|null,  updated, liveAt
+}
+```
+
+`focus` is milliseconds of focused time (pauses removed). Sessions with `adj` are manual +/- corrections.
+
+## 6. Testing checklist
+
+- Open the file in a browser, start and stop a block, check the break suggestion.
+- Switch language (Settings → Look) and check that your new texts appear in both.
+- Reload the page: data should still be there.
+- Try both light and dark mode.
