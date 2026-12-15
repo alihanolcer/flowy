@@ -41,6 +41,8 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--
 #taskrows input:not([type]){width:100%;min-width:0;box-sizing:border-box}
 html:not(.adv) .adv{display:none!important}html.noclaude .claude-only{display:none!important}.advsw{display:inline-flex;gap:8px;align-items:center;margin:0 0 10px}
 html,body{overflow-x:clip}
+@media(max-width:600px){#s-alert th,#s-alert td{padding:6px 3px}#s-alert th{font-size:11px}#s-alert td:first-child{font-size:13px}#s-alert .x{padding:4px 8px;min-height:32px}}
+.timer:has(#endp:not([hidden])) #stepbox,.timer:has(#endp:not([hidden])) [data-act=start]{display:none}
 .uhid{display:none!important}.lgrp{padding:8px 0;border-bottom:1px solid var(--line)}.lgrp summary{cursor:pointer;padding:6px 0}.lgrp .lrow:last-child{border-bottom:0}.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}.lrow label{display:flex;gap:8px;align-items:center}
 .ropts{display:flex;flex-wrap:wrap;gap:6px 16px}.ropts label{display:flex;gap:6px;align-items:center}
 a.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px;color:inherit;text-decoration:none;box-sizing:border-box}
@@ -51,8 +53,7 @@ input,select,textarea{font-size:16px;min-height:44px;border-radius:10px;border:1
 .mut{color:var(--mut)}.small{font-size:13px}
 [hidden]{display:none!important}
 .qi{position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font:italic 600 13px Georgia,serif;color:var(--mut);background:transparent;cursor:help;flex:none}
-.qi::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:min(300px,80vw);background:var(--ink);color:var(--bg);font:300 13px/1.45 Lexend,system-ui,sans-serif;padding:8px 10px;border-radius:10px;text-align:start;opacity:0;pointer-events:none;transition:opacity .15s;z-index:8;white-space:normal}
-.qi:hover::after,.qi:focus::after{opacity:1}
+#tipbox{position:fixed;z-index:200;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--bg);font:300 13px/1.45 Lexend,system-ui,sans-serif;padding:8px 10px;border-radius:10px;box-shadow:0 6px 24px rgb(0 0 0 / .25);pointer-events:none;opacity:0;transition:opacity .12s}#tipbox.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -180,6 +181,8 @@ th{font-weight:500;font-size:14px;color:var(--mut)}
 .x{min-height:36px;padding:4px 10px}
 .big-total{font-size:40px;font-weight:400;line-height:1}
 .scroll{overflow-x:auto}
+@media(max-width:600px){#v-plan .stack tr{grid-template-columns:minmax(0,1fr) 76px 56px;align-items:center;gap:8px;border-bottom:1px solid var(--line)}#v-plan .stack td{padding:0!important}#v-plan .stack td::before{display:none!important}#v-plan .stack td input{width:100%}#v-plan .stack td:last-child{text-align:end}#v-plan .stack thead{display:block}#v-plan .stack thead tr{border-bottom:0;padding-block:0 4px}#v-plan .stack th{padding:0;font-size:12px;font-weight:400;color:var(--mut)}#v-plan .stack th:last-child{text-align:end}}
+#days .day>span:last-child{white-space:nowrap;font-size:12px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style>
 <section class="view wrap" id="v-plan" hidden>
@@ -201,7 +204,7 @@ th{font-weight:500;font-size:14px;color:var(--mut)}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .kpi b{display:block;font-size:30px;font-weight:400;line-height:1.1}
 .days{display:grid;gap:6px}
-.day{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.day{display:grid;grid-template-columns:5.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
 .day .tr{height:14px;border-radius:99px;background:var(--line);display:flex;overflow:hidden}
 .day .tr i{display:block;height:100%}
 .day .tgt{position:relative}
@@ -246,8 +249,8 @@ form.add label{display:grid;font-size:13px;color:var(--mut)}
 .subnav button{position:relative;flex:none;border-radius:12px;min-height:44px;width:48px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .subnav svg,.sec>h2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sec>h2{display:flex;align-items:center;gap:10px}
-.subnav button::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:6}
-.subnav button:hover::after,.subnav button:focus-visible::after{opacity:1}
+
+
 h2 .qi,h3 .qi{margin-inline-start:6px;vertical-align:middle}
 .subnav button[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sec{scroll-margin-top:70px;margin-top:24px}
@@ -410,6 +413,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 </main>
 <div id="onb" hidden role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:49;background:color-mix(in srgb,var(--bg) 92%,transparent);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto"><div class="panel" id="onbbox" style="max-width:440px;width:100%"></div></div>
 <div id="lock" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px"><div class="panel" style="max-width:360px;width:100%"><h2 data-l10n="lockT">Kayıtların şifreli</h2><p class="mut small" data-l10n="lockP">Bu cihazda bir kez parolanı gir.</p><input type="password" id="lockpw" autocomplete="current-password" data-l10n-aria="pw" style="width:100%"><p id="lockmsg" class="small" style="color:var(--warn,#c33)"></p><div class="row"><button class="pri" data-act="unlock" data-l10n="unlock">Aç</button><button data-act="lockskip" data-l10n="lockSkip">Şimdilik çevrimdışı kullan</button></div></div></div>
+<div id="tipbox" role="tooltip" aria-hidden="true"></div>
 <div id="toast" hidden><span></span><button hidden></button></div>
 
 <script>
@@ -724,11 +728,13 @@ function renderLog(){
  const ids=new Set([...Object.keys(by),...visTasks().filter(x=>[...days].some(d=>targetOn(x.id,d)>0)).map(x=>x.id)]);
  const rows=[...ids].map(id=>{let g=0;for(const d of days)g+=targetOn(id,d);return{id,f:Math.max(0,by[id]||0),g}}).sort((a,b)=>b.f-a.f);
  $('#taskbars').innerHTML=rows.length?rows.map(r=>barHTML(tname(r.id),tcol(r.id),r.f,r.g,fmtHM(r.f)+(r.g?' / '+fmtHM(r.g*60000):''))).join(''):`<p class="mut">${t('noRecords')}</p>`;
+ const hShort=ms=>{const m=Math.round(ms/60000);return m<60?m+(lang==='en'?' min':' dk'):(m/60).toFixed(1).replace('.',lang==='en'?'.':',').replace(/[.,]0$/,'')+(lang==='en'?' h':' sa')};
  const dl=dayList(14);const dm={};for(const s of S.sessions){const k=dkey(s.start);if(dl.includes(k)){(dm[k]=dm[k]||{})[s.task]=(dm[k][s.task]||0)+s.focus}}
- const dt=k=>visTasks().reduce((a,x)=>a+targetOn(x.id,k),0)*60000;
+ const first=S.sessions.length?S.sessions.reduce((a,s)=>Math.min(a,s.start),Infinity):Date.now(),fk=dkey(first);
+ const dt=k=>k<fk?0:visTasks().reduce((a,x)=>a+targetOn(x.id,k),0)*60000;
  const dsum=k=>Math.max(0,Object.values(dm[k]||{}).reduce((a,b)=>a+b,0));
  const dmx=Math.max(3600000,...dl.map(k=>Math.max(dsum(k),dt(k))));
- $('#days').innerHTML=dl.map(k=>{const o=dm[k]||{},sum=dsum(k),g=dt(k),d=new Date(k+'T12:00');return`<div class="day"><span class="mut">${d.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})}</span><div class="tgt"><div class="tr">${Object.entries(o).filter(([,v])=>v>0).map(([id,v])=>`<i style="width:${100*v/dmx}%;background:${esc(tcol(id))}" title="${esc(tname(id))}"></i>`).join('')}</div>${g?`<i style="position:absolute;top:-3px;bottom:-3px;left:${100*g/dmx}%;width:2px;background:var(--ink)"></i>`:''}</div><span>${sum?fmtHM(sum):'—'}</span></div>`}).join('');
+ $('#days').innerHTML=dl.map(k=>{const o=dm[k]||{},sum=dsum(k),g=dt(k),d=new Date(k+'T12:00');return`<div class="day"><span class="mut">${d.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})}</span><div class="tgt"><div class="tr">${Object.entries(o).filter(([,v])=>v>0).map(([id,v])=>`<i style="width:${100*v/dmx}%;background:${esc(tcol(id))}" title="${esc(tname(id))}"></i>`).join('')}</div>${g?`<i title="${esc(t('planned'))}" style="position:absolute;top:-3px;bottom:-3px;left:${100*g/dmx}%;width:2px;background:var(--ink);opacity:.45"></i>`:''}</div><span class="small">${sum||g?hShort(sum)+(g?' / '+hShort(g):''):'—'}</span></div>`}).join('');
  renderInsights();
  renderRepOpts();if(!$('#r-from').value){const d=new Date();d.setDate(d.getDate()-29);$('#r-from').value=dkey(d);$('#r-to').value=today()}
  const at=$('#a-task');const keepT=at.value;at.innerHTML=taskOptions(keepT||S.last);if(!$('#a-date').value)$('#a-date').value=today();gNow();
@@ -1183,6 +1189,15 @@ setInterval(tick,500);
 if(!window.claude||typeof claude.use!=='function')document.documentElement.classList.add('noclaude');
 if(!HASCLAUDE())sbFromLink();
 {let n=0,tm=null,last=-1;const h=document.querySelector('header h1');if(h){h.style.cursor='default';h.addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(n>=5){n=0;const a=L.egg[lang==='en'?1:0];let i;do{i=Math.floor(Math.random()*a.length)}while(i===last&&a.length>1);last=i;toast(a[i])}})}}
+{const tb=$('#tipbox');let cur=null;
+ const place=el=>{const tx=el.dataset.tip;if(!tx){hide();return}cur=el;tb.textContent=tx;tb.classList.add('on');const r=el.getBoundingClientRect(),w=tb.offsetWidth,h=tb.offsetHeight,m=12;let x=r.left+r.width/2-w/2;x=Math.max(m,Math.min(x,innerWidth-w-m));let y=r.bottom+8;if(y+h>innerHeight-m)y=Math.max(m,r.top-h-8);tb.style.left=x+'px';tb.style.top=y+'px'};
+ const hide=()=>{cur=null;tb.classList.remove('on')};
+ document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&e.pointerType!=='touch')place(el)});
+ document.addEventListener('pointerout',e=>{if(e.pointerType==='touch')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&el===cur&&!el.contains(e.relatedTarget))hide()});
+ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&el.matches(':focus-visible'))place(el)});
+ document.addEventListener('focusout',e=>{if(e.target===cur&&e.target.matches(':focus-visible'))hide()});
+ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.qi[data-tip]');if(el){el===cur&&tb.classList.contains('on')?hide():place(el)}else hide()},true);
+ addEventListener('scroll',hide,{passive:true});addEventListener('resize',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})}
 tagLayout();applyIcons();renderAll();watchSecs();
 if(!window.claude||typeof claude.use!=='function'){if(migrate()){save(true);renderAll()}if(FIRST)showOnb(0)}
 initDb();
