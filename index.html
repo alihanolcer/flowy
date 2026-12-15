@@ -978,7 +978,7 @@ function renderSync(){const b=$('#sbbox');if(!b)return;if(HASCLAUDE()){b.hidden=
  if(SBS){b.innerHTML=`<p style="margin:0 0 8px"><b>${esc(t('sbOn'))}</b> ${tip}<br><span class="small mut">${esc(SBS.user.email)}</span></p><button data-act="sb-out">${esc(t('sbOut'))}</button>`;return}
  b.innerHTML=`<p style="margin:0 0 8px"><b>${esc(t('sbOff'))}</b> ${tip}</p><div class="row" style="justify-content:flex-start"><input type="email" id="sbmail" autocomplete="email" placeholder="${esc(t('sbMail'))}" aria-label="${esc(t('sbMail'))}"><input type="password" id="sbpw" autocomplete="current-password" placeholder="${esc(t('sbPw'))}" aria-label="${esc(t('sbPw'))}"></div><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="pri" data-act="sb-in">${esc(t('sbIn'))}</button><button data-act="sb-up">${esc(t('sbUp'))}</button></div><p id="sbmsg" class="small mut"></p>`}
 async function sbDo(kind){const m=$('#sbmsg'),mail=$('#sbmail').value.trim(),pw=$('#sbpw').value;if(!mail||pw.length<8){m.textContent=t('sbNeed');return}m.textContent=t('busy');
- try{if(kind==='up'){const j=await sbAuth('signup',{email:mail,password:pw});if(j.access_token){sbKeep(sbSess(j));}else{m.textContent=t('sbCheck');return}}
+ try{if(kind==='up'){const j=await sbAuth('signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:mail,password:pw});if(j.access_token){sbKeep(sbSess(j));}else{m.textContent=t('sbCheck');return}}
   else sbKeep(sbSess(await sbAuth('token?grant_type=password',{email:mail,password:pw})));
   PREFER_REMOTE=true;renderSync();initDb()}catch(e){m.textContent=t('sbErr')+': '+e.message}}
 
