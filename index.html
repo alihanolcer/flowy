@@ -39,6 +39,8 @@ h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px}
 #todaybars .qadj{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}button.mini{min-height:28px;padding:0 9px;border-radius:999px;font-size:13px;line-height:1}
+#taskrows input:not([type]){width:100%;min-width:0;box-sizing:border-box}
+.uhid{display:none!important}.lgrp{padding:8px 0;border-bottom:1px solid var(--line)}.lgrp summary{cursor:pointer;padding:6px 0}.lgrp .lrow:last-child{border-bottom:0}.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}.lrow label{display:flex;gap:8px;align-items:center}
 a.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px;color:inherit;text-decoration:none;box-sizing:border-box}
 button.pri{background:var(--acc);border-color:var(--acc);color:#1a1205;font-weight:500}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
@@ -307,6 +309,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <h2 style="font-size:36px;margin:8px 0 4px" data-l10n="navSet">Ayarlar</h2>
 <div class="subnav" id="subnav">
 <button data-sec="s-look" data-ico="look" data-l10n-tip="secLook" data-l10n-aria="secLook"></button>
+<button data-sec="s-layout" data-ico="layout" data-l10n-tip="secLayout" data-l10n-aria="secLayout"></button>
 <button data-sec="s-brk" data-ico="brk" data-l10n-tip="secBreaks" data-l10n-aria="secBreaks"></button>
 <button data-sec="s-alert" data-ico="bell" data-l10n-tip="secAlerts" data-l10n-aria="secAlerts"></button>
 <button data-sec="s-dev" data-ico="dev" data-l10n-tip="secDevices" data-l10n-aria="secDevices"></button>
@@ -334,6 +337,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 </div>
 </div></div>
 
+<div class="sec" id="s-layout"><h2><i data-ico="layout"></i><span data-l10n="secLayout">Düzen</span><button type="button" class="qi" data-l10n-tip="layTip" aria-label="i">i</button></h2><div class="panel"><div id="laybox"></div><p style="margin:14px 0 0"><button data-act="lay-reset" data-l10n="layReset">Varsayılana dön</button></p></div></div>
 <div class="sec" id="s-brk"><h2><i data-ico="brk"></i><span data-l10n="secBreaks">Molalar</span></h2>
 <div class="panel set">
 <h3 data-l10n="brkLen">Mola süresi</h3>
@@ -485,7 +489,7 @@ obWhat:['Ne için kullanacaksın?','What will you use it for?'],obWhatP:['Birka�
 obN_ders:['Ders 1, Ders 2, Ders 3','Class 1, Class 2, Class 3'],obN_proje:['Proje','Project'],obN_okuma:['Okuma','Reading'],obN_is:['İş','Work'],obN_kisisel:['Kişisel','Personal'],
 obHours:['Günde ne kadar odaklanmak istersin?','How much focus a day?'],obHoursP:['Gerçekçi bir sayı seç. Hedefler görevlere eşit dağılır.','Pick a realistic number. It’s split across your tasks.'],obH:[h=>h+' sa',h=>h+' h'],obDays:['Hangi günler?','Which days?'],obWk:['Hafta içi','Weekdays'],obAll:['Her gün','Every day'],
 obBrk:['Molalar ve görünüm','Breaks and look'],obR_table:['Odak süresine göre (önerilen)','By focus length (recommended)'],obR_ratio:['Odak ÷ 5','Focus ÷ 5'],obR_manual:['Hep 10 dakika','Always 10 minutes'],obTheme:['Tema','Theme'],
-obGuide:['Nasıl kullanılır','How to use it'],obG1:['Şimdi’de bir görev seç ve Başlat’a bas. Sayaç ileri sayar, akıştaysan devam et.','On Now, pick a task and press Start. It counts up; keep going while you’re in flow.'],obG2:['Durunca ne kadar çalıştıysan ona göre bir mola önerir.','When you stop, it suggests a break sized to your work.'],obG3:['Plan’da hedeflerini ayarla, Kayıtlar’da ne yaptığını gör.','Set targets in Plan, see what you did in Log.'],obG4:['Her şey Ayarlar’dan değişir. Bu rehber Ayarlar → Hakkında’da.','Everything is in Settings. This guide lives in Settings → About.'],qMinus:[n=>n+': kayıttan 5 dakika çıkar',n=>n+': remove 5 minutes from the log'],qPlus:[n=>n+': kayda 5 dakika ekle',n=>n+': add 5 minutes to the log'],qTip:['−5 / +5: Bugünün kaydına 5 dakika odak ekler ya da çıkarır. Hedefi değiştirmez. Sayacı açmayı unuttuğunda ya da fazla saydığında kullan.','−5 / +5: adds or removes 5 minutes of focus in today’s log. It doesn’t change the target. Use it when you forgot the timer or it counted too much.'],qDone:[(n,d,m)=>n+': '+d+' dk · bugün '+m+' dk',(n,d,m)=>n+': '+d+' min · today '+m+' min'],showGuide:['Rehberi göster','Show the guide'],feedback:['Geri bildirim gönder','Send feedback'],source:['Kaynak kod','Source code'],
+obGuide:['Nasıl kullanılır','How to use it'],obG1:['Şimdi’de bir görev seç ve Başlat’a bas. Sayaç ileri sayar, akıştaysan devam et.','On Now, pick a task and press Start. It counts up; keep going while you’re in flow.'],obG2:['Durunca ne kadar çalıştıysan ona göre bir mola önerir.','When you stop, it suggests a break sized to your work.'],obG3:['Plan’da hedeflerini ayarla, Kayıtlar’da ne yaptığını gör.','Set targets in Plan, see what you did in Log.'],obG4:['Her şey Ayarlar’dan değişir. Bu rehber Ayarlar → Hakkında’da.','Everything is in Settings. This guide lives in Settings → About.'],qMinus:[n=>n+': kayıttan 5 dakika çıkar',n=>n+': remove 5 minutes from the log'],qPlus:[n=>n+': kayda 5 dakika ekle',n=>n+': add 5 minutes to the log'],qTip:['−5 / +5: Bugünün kaydına 5 dakika odak ekler ya da çıkarır. Hedefi değiştirmez. Sayacı açmayı unuttuğunda ya da fazla saydığında kullan.','−5 / +5: adds or removes 5 minutes of focus in today’s log. It doesn’t change the target. Use it when you forgot the timer or it counted too much.'],qDone:[(n,d,m)=>n+': '+d+' dk · bugün '+m+' dk',(n,d,m)=>n+': '+d+' min · today '+m+' min'],secLayout:['Düzen','Layout'],layTip:['Sekmeleri ve bölümleri gizle, göster ya da ↑↓ ile yerlerini değiştir. Gizlediğin şey silinmez, istediğin zaman geri açarsın.','Hide, show or reorder tabs and sections with ↑↓. Hidden things aren’t deleted; turn them back on anytime.'],layReset:['Varsayılana dön','Reset to default'],layTabs:['Sekmeler','Tabs'],layPlanD:['Plan · Bugün','Plan · Today'],layPlanW:['Plan · Hafta','Plan · Week'],layPlanList:['Görev listesi','Task list'],layWGrid:['Günlük plan ve grafik','Day plan and chart'],layKpi:['Özet sayılar','Summary numbers'],layGrid:['Görevlere göre ve son 14 gün','By task and last 14 days'],layIns:['İçgörüler','Insights'],layRep:['Rapor','Report'],layUp:['Yukarı taşı','Move up'],layDown:['Aşağı taşı','Move down'],showGuide:['Rehberi göster','Show the guide'],feedback:['Geri bildirim gönder','Send feedback'],source:['Kaynak kod','Source code'],
 madeBy:['Flowy · Alihan Ölçer · GPL-3.0','Flowy · Alihan Ölçer · GPL-3.0'],secAbout:['Hakkında','About'],maker:['Yapımcı','Made by'],fossP:['Flowy’yi herkes kullanabilsin diye açık kaynak olarak paylaşıyorum. Kendin için dilediğin gibi kullanabilir ve değiştirebilirsin. Başkalarıyla paylaşırsan tek ricam, Flowy’nin açık kaynak kalması ve emeği geçenlerin adlarının durması. GPL-3.0 lisansı da bunu istiyor. Bir şeyi geliştirirsen ya da bir fikrin olursa paylaşırsan çok sevinirim.','I share Flowy as open source so anyone can use it. For yourself, use and change it however you like. If you share it with others, my only request is that Flowy stays open source and the names of everyone who worked on it stay in. The GPL-3.0 license asks for the same. If you improve something or have an idea, I’d be glad if you shared it.'],licRead:['Lisansı oku','Read the license'],storeDbS:['Hesabına bağlı · canlı eşitleniyor','Tied to your account · syncing live'],storeLocalS:['<b>Sadece bu tarayıcıda</b>','<b>Only in this browser</b>'],storeDb:['Kayıtların Claude hesabına bağlı ve canlı: Mac’te başlattığın blok telefonda da sürer, birinde durdurursan öbüründe de durur. Başkasıyla paylaşırsan o kendi ayrı kayıtlarını tutar.','Your data is tied to your Claude account and live: a block started on the Mac keeps running on the phone, and stopping it on one stops it on the other. Anyone you share with keeps separate data.'],
 storeLocal:['Kayıtlar şu an <b>sadece bu tarayıcıda</b> tutuluyor. Tarayıcı verisini silersen gider; ara sıra yedek indir.','Data is kept <b>only in this browser</b> right now. Clearing browser data deletes it; download a backup now and then.'],
 gNow:[(n,d,f,g)=>`${n}, ${d}: şu an ${f} odak${g!=null?' / hedef '+g+' dk':''}`,(n,d,f,g)=>`${n}, ${d}: ${f} focus${g!=null?' / target '+g+' min':''}`],gNothing:['Çıkarılacak süre yok','Nothing to remove'],adjNote:[(s,m)=>s+m+' dk düzeltme',(s,m)=>s+m+' min adjustment'],
@@ -569,7 +573,7 @@ function applySkin(){
   for(const k in set)root.style.setProperty(k,set[k]);root.style.colorScheme=dark?'dark':'light';root.dataset.skin='ozel';$('#deco').innerHTML=DECO[c.motif]||''}
  else{root.dataset.skin=st.skin;$('#deco').innerHTML=DECO[st.skin]||''}
 }
-const ICO={about:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',look:'<path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-2 .9H6v-3.5a3 3 0 0 1 .9-2z"/><path d="M13 5l6 6"/><path d="M4 21c1.5 0 2.5-1 2.5-2.5"/>',brk:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',dev:'<rect x="3" y="5" width="13" height="9" rx="1.5"/><path d="M1.5 17h16"/><rect x="18" y="8" width="4.5" height="10" rx="1"/>',tasks:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/>',data:'<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><path d="M12 11v5M9.8 13.8 12 16l2.2-2.2"/>',keys:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/>',res:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'};
+const ICO={layout:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',about:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',look:'<path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-2 .9H6v-3.5a3 3 0 0 1 .9-2z"/><path d="M13 5l6 6"/><path d="M4 21c1.5 0 2.5-1 2.5-2.5"/>',brk:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',dev:'<rect x="3" y="5" width="13" height="9" rx="1.5"/><path d="M1.5 17h16"/><rect x="18" y="8" width="4.5" height="10" rx="1"/>',tasks:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/>',data:'<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><path d="M12 11v5M9.8 13.8 12 16l2.2-2.2"/>',keys:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/>',res:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'};
 function applyIcons(){document.querySelectorAll('[data-ico]').forEach(e=>{if(!e.querySelector('svg'))e.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[e.dataset.ico]||''}</svg>`)})}
 function applyLang(){
  document.documentElement.lang=lang;document.title='Flowy';
@@ -584,9 +588,9 @@ function applyLang(){
 
 /* ---------- views ---------- */
 const VIEWS=['simdi','plan','kayit','duzen','ayar'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'simdi';for(const x of VIEWS)$('#v-'+x).hidden=x!==v;const nv=v==='duzen'?'plan':v;document.querySelectorAll('nav a').forEach(a=>a.dataset.v===nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render(v)}
+function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'simdi';if(tabHidden(v))v=['simdi','plan','kayit'].find(x=>!tabHidden(x))||'ayar';for(const x of VIEWS)$('#v-'+x).hidden=x!==v;const nv=v==='duzen'?'plan':v;document.querySelectorAll('nav a').forEach(a=>a.dataset.v===nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render(v)}
 function render(v){if(v==='simdi')renderNow();if(v==='plan')renderPlan();if(v==='kayit')renderLog();if(v==='ayar')renderSet();if(v==='duzen')renderWeek()}
-function renderAll(){applyLang();applySkin();route()}
+function renderAll(){applyLang();applySkin();applyLayout();route()}
 const visTasks=()=>S.tasks.filter(x=>!x.off);
 function taskOptions(sel){return visTasks().map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(x.name)}</option>`).join('')}
 
@@ -758,7 +762,7 @@ function renderSet(){
  $('#sigrows').innerHTML=EV.map(([k,l])=>`<tr><td>${t(l)}</td>${['sound','visual','notify'].map(f=>`<td><input type="checkbox" data-sig="${k}.${f}"${st.sig[k][f]?' checked':''} aria-label="${esc(t(l))}" style="width:22px;height:22px;min-height:0"></td>`).join('')}<td><button class="x" data-test="${k}">${t('test')}</button></td></tr>`).join('');
  $('#taskrows').innerHTML=S.tasks.map(x=>`<tr><td data-l="${esc(t('color'))}"><input type="color" value="${esc(x.color)}" data-tc="${esc(x.id)}" aria-label="${esc(t('color'))}" style="width:52px;padding:2px"></td><td data-l="${esc(t('name'))}"><input value="${esc(x.name)}" data-tn="${esc(x.id)}" aria-label="${esc(t('name'))}"></td><td data-l="${esc(t('visible'))}"><input type="checkbox" data-to="${esc(x.id)}"${x.off?'':' checked'} style="width:22px;height:22px;min-height:0" aria-label="${esc(t('visible'))}"></td><td><button class="x" data-tdel="${esc(x.id)}">${t('del')}</button></td></tr>`).join('');
  $('#store').innerHTML=(DB?esc(t('storeDbS')):t('storeLocalS'))+` <button type="button" class="qi" data-tip="${esc((DB?t('storeDb'):t('storeLocal')).replace(/<[^>]+>/g,''))}" aria-label="i">i</button>`;
- renderE2E();deskRender();
+ renderE2E();renderLayout();deskRender();
 }
 function gNow(){const id=$('#a-task').value,d=$('#a-date').value||today();if(!id)return;$('#g-now').textContent=t('gNow',tname(id),d,fmtHM(Math.max(0,focusOn(id,d))),d===today()?targetOn(id,d):null)}
 function adjust(sign){const id=$('#a-task').value,d=$('#a-date').value||today(),m=Math.round(+$('#a-min').value||0);if(!id||!m)return;
@@ -851,6 +855,28 @@ async function updateTray(force){
  const o={icon:TRAYICON,toolTip:t('trayTip'),menu};const ti=trayTitle();if(ti)o.title=ti;
  try{await DK.tray.set(o)}catch(e){}
 }
+
+/* ---------- layout (show/hide/reorder) ---------- */
+const LAY=[
+ {g:'tabs',key:'layTabs',ord:1,items:[['simdi','navNow','nav a[data-v=simdi]'],['plan','navPlanTab','nav a[data-v=plan]'],['kayit','navLog','nav a[data-v=kayit]'],['ayar','navSet','nav a[data-v=ayar]',1]]},
+ {g:'now',key:'navNow',items:[['n-step','firstStep','#stepbox'],['n-park','park','#v-simdi .park'],['n-today','today','#v-simdi .stage > .panel']]},
+ {g:'plan',key:'layPlanD',ord:1,items:[['p-today','layPlanList','#v-plan .grid2 > .panel:nth-child(1)'],['p-park','parked','#v-plan .grid2 > .panel:nth-child(2)']]},
+ {g:'week',key:'layPlanW',ord:1,items:[['w-grid','layWGrid','#v-duzen > .wgrid'],['w-tot','weekTotals','#v-duzen > .panel'],['w-crs','courses','#cdet']]},
+ {g:'log',key:'navLog',ord:1,items:[['k-kpi','layKpi','#kpis'],['k-grid','layGrid','#v-kayit > .grid2'],['k-ins','layIns','#ins'],['k-sess','sessions','#v-kayit > .panel:has(#addf)'],['k-rep','layRep','#v-kayit > .panel:has(#rep)']]},
+ {g:'set',key:'navSet',ord:1,items:[['s-look','secLook','#s-look'],['s-layout','secLayout','#s-layout',1],['s-brk','secBreaks','#s-brk'],['s-alert','secAlerts','#s-alert'],['s-dev','secDevices','#s-dev'],['s-tasks','secTasks','#s-tasks'],['s-data','secData','#s-data'],['s-keys','secKeys','#s-keys'],['s-res','secResearch','#s-res'],['s-about','secAbout','#s-about',1]]}];
+function tagLayout(){for(const G of LAY)for(const [id,,sel] of G.items){const e=document.querySelector(sel);if(e)e.dataset.blk=id;if(G.g==='set'){const b=document.querySelector(`#subnav [data-sec="${id}"]`);if(b)b.dataset.blks=id}}}
+function layOf(){const L0=S.settings.layout||(S.settings.layout={ord:{},hid:[]});L0.ord=L0.ord||{};L0.hid=L0.hid||[];return L0}
+function layOrder(G){const o=(layOf().ord[G.g]||[]).filter(id=>G.items.some(i=>i[0]===id));for(const i of G.items)if(!o.includes(i[0]))o.push(i[0]);return o}
+function placeIn(els){els=els.filter(Boolean);if(!els.length)return;const par=els[0].parentNode;const set=new Set(els);let first=[...par.children].find(c=>set.has(c));let ref=first.previousElementSibling;for(const e of els){par.insertBefore(e,ref?ref.nextSibling:par.firstChild);ref=e}}
+function applyLayout(){const Lh=new Set(layOf().hid);
+ for(const G of LAY){const o=layOrder(G);
+  for(const [id,,,lock] of G.items){const h=!lock&&Lh.has(id);const e=document.querySelector(`[data-blk="${id}"]`);if(e)e.classList.toggle('uhid',h);const b=document.querySelector(`[data-blks="${id}"]`);if(b)b.classList.toggle('uhid',h)}
+  if(G.ord){placeIn(o.map(id=>document.querySelector(`[data-blk="${id}"]`)));if(G.g==='set')placeIn(o.map(id=>document.querySelector(`[data-blks="${id}"]`)))}}}
+function tabHidden(v){if(v==='duzen')v='plan';return v!=='ayar'&&layOf().hid.includes(v)}
+function renderLayout(){const box=$('#laybox');if(!box)return;const Lh=new Set(layOf().hid);const op=box.children.length?new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.g)):new Set(['tabs']);
+ box.innerHTML=LAY.map(G=>`<details class="lgrp" data-g="${G.g}" ${op.has(G.g)?'open':''}><summary><b>${esc(t(G.key))}</b></summary>`+layOrder(G).map((id,i,a)=>{const it=G.items.find(x=>x[0]===id),lock=!!it[3];return `<div class="lrow"><label><input type="checkbox" data-lh="${id}" ${Lh.has(id)&&!lock?'':'checked'} ${lock?'disabled':''}> ${esc(t(it[1]))}</label>${G.ord?`<span><button class="mini" data-lm="${G.g}|${id}|-1" ${i?'':'disabled'} aria-label="${esc(t('layUp'))}">↑</button><button class="mini" data-lm="${G.g}|${id}|1" ${i<a.length-1?'':'disabled'} aria-label="${esc(t('layDown'))}">↓</button></span>`:''}</div>`}).join('')+'</details>').join('')}
+function layMove(g,id,dir){const G=LAY.find(x=>x.g===g),o=layOrder(G),i=o.indexOf(id),j=i+dir;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];layOf().ord[g]=o;save(true);applyLayout();renderLayout();route()}
+function layHide(id,show){const L0=layOf();L0.hid=L0.hid.filter(x=>x!==id);if(!show)L0.hid.push(id);save(true);applyLayout();renderLayout();route()}
 
 /* ---------- onboarding ---------- */
 const OBK=['ders','proje','okuma','is','kisisel'];
@@ -993,6 +1019,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-pk]');if(!b)return;const d=b.dataset;
  if(d.act&&d.act.startsWith('ob-')){obAct(d.act,b);return}
  if(d.qa){quickAdj(d.qt,d.qa==='+'?1:-1);return}
+ if(d.lm){const [g,id,dir]=d.lm.split('|');layMove(g,id,+dir);return}
+ if(d.act==='lay-reset'){S.settings.layout={ord:{},hid:[]};save(true);applyLayout();renderLayout();route();return}
  if(d.act==='start')startRun();
  else if(d.act==='stop')stopRun();
  else if(d.act==='pause'||d.act==='resume')pauseRun();
@@ -1034,6 +1062,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target,d=el.dataset,st=S.settings;
+ if(d.lh){layHide(d.lh,el.checked);return}
  if(el.id==='task'){S.last=el.value;save();tick()}
  else if(d.plan!=null){const k=today();S.plans[k]=S.plans[k]||{};S.plans[k][d.plan]=Math.max(0,+el.value||0);save(true);renderPlan()}
  else if(el.id==='lang'){st.lang=el.value;lang=el.value==='en'?'en':'tr';save(true);renderAll()}
@@ -1080,7 +1109,7 @@ $('#addf').addEventListener('submit',e=>{e.preventDefault();const id=$('#a-task'
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{wake();if(!document.hidden)tick()});
 setInterval(tick,500);
-applyIcons();renderAll();watchSecs();
+tagLayout();applyIcons();renderAll();watchSecs();
 if(!window.claude||typeof claude.use!=='function'){if(migrate()){save(true);renderAll()}if(FIRST)showOnb(0)}
 initDb();
 initDesk();
