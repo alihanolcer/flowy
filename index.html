@@ -123,7 +123,7 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 .view{padding-top:12px;padding-bottom:48px}
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}.stage>.timer{grid-row:span 2}.stage>.panel:has(#parklist){grid-column:2}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.stage>.timer{grid-row:auto}.stage>.panel:has(#parklist){grid-column:auto}}
-.deco{position:absolute;inset:-10px -18px auto -18px;height:520px;z-index:0;pointer-events:none;overflow:hidden}
+.deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.deco .dc{position:absolute;width:clamp(170px,34vw,330px);height:auto;aspect-ratio:300/260;overflow:hidden}.dc-tl{left:0;top:calc(var(--hh,72px) + 4px)}.dc-tr{right:0;top:calc(var(--hh,72px) + 4px)}.dc-bl{left:0;bottom:0}.dc-br{right:0;bottom:0}@media (max-width:640px){.deco .dc{width:46vw}}#v-simdi .stage>*:not(.deco){position:relative;z-index:1}
 .deco svg{width:100%;height:100%}
 .timer{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0}
 .ringbox{position:relative;width:min(380px,82vw);aspect-ratio:1}
@@ -723,8 +723,9 @@ function applyA11y(){foldSecs();const st=S.settings,r=document.documentElement;r
  if(st.font==='atk'&&!document.getElementById('atkff')){const e=document.createElement('style');e.id='atkff';e.textContent="@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;font-display:swap;src:url(fonts/atkinson-400.woff2) format('woff2')}@font-face{font-family:'Atkinson Hyperlegible';font-weight:500 700;font-display:swap;src:url(fonts/atkinson-700.woff2) format('woff2')}";document.head.appendChild(e)}}
 let SRK=null;function say(m){const e=$('#sr');if(!e)return;e.textContent='';setTimeout(()=>{e.textContent=m},60)}
 function srState(){const k=S.run?(S.run.ps?'p':'r'+S.run.task):S.brk?'b':'i';if(SRK!==null&&k!==SRK)say(k[0]==='r'?t('inFocus')+' · '+tname(S.run.task):k==='p'?t('paused'):k==='b'?t('brk')+' · '+t('brkOf',S.brk.len):t('ready'));SRK=k}
-function fitDeco(){const v=$('#deco svg');if(!v)return;if(!v.dataset.par)v.dataset.par=v.getAttribute('preserveAspectRatio')||'xMidYMin slice';v.setAttribute('preserveAspectRatio',innerWidth<700?'xMidYMin meet':v.dataset.par)}
-addEventListener('resize',()=>fitDeco());
+/* the theme art sits in the four corners of the screen, so it shows on any screen size */
+function fitDeco(){const d=$('#deco'),v=d&&d.querySelector(':scope>svg');if(!v)return;const parts=[['tl','0 0 300 260'],['tr','500 0 300 260'],['bl','0 260 300 260'],['br','500 260 300 260']];
+ d.innerHTML='';for(const [c,vb] of parts){const x=v.cloneNode(true);x.setAttribute('viewBox',vb);x.setAttribute('preserveAspectRatio','xMidYMid meet');x.setAttribute('class','dc dc-'+c);d.appendChild(x)}}
 function applySkin(){
  const st=S.settings,root=document.documentElement,c=st.custom;
  root.style.colorScheme=st.mode==='system'?'':st.mode;if(st.mode==='system')delete root.dataset.theme;else root.dataset.theme=st.mode;
@@ -883,7 +884,7 @@ async function safeAct(a,el){
  else if(a==='dir-off'){try{await idb('kv','readwrite',st=>st.delete('dir'))}catch(e){}renderSnaps()}}
 
 /* ---------- updates: never without asking (web version) ---------- */
-const APP_VER='2026.12.16j';let UPD=null;
+const APP_VER='2026.12.16k';let UPD=null;
 const updOn=()=>location.protocol==='https:'&&!HASCLAUDE()&&'serviceWorker' in navigator&&!/\/versions\//.test(location.pathname);
 async function updCheck(){if(!updOn())return;try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(!v||!v.v||v.v===APP_VER)return;UPD=v;if(S.settings.upd==='auto')updApply();else renderUpd()}catch(e){}}
 function renderUpd(){const b=$('#updbar');if(!b)return;if(!UPD){b.hidden=true;return}const n=UPD.notes?(UPD.notes[lang]||UPD.notes.en||''):'';
