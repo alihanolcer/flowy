@@ -365,9 +365,9 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <div class="subnav" id="subnav2">
 <button data-sec="s-blocks" data-ico="blocks" data-l10n-tip="secBlocksLay" data-l10n-aria="secBlocksLay"></button>
 <button data-sec="s-diff" data-ico="game" data-l10n-tip="secDiff" data-l10n-aria="secDiff"></button>
+<button data-sec="s-keys" data-ico="keys" data-l10n-tip="secKeys" data-l10n-aria="secKeys"></button>
 <button data-sec="s-fancy" data-ico="fancy" data-l10n-tip="secFancy" data-l10n-aria="secFancy"></button>
 <button data-sec="s-ultra" data-ico="ultra" data-l10n-tip="ultraOn" data-l10n-aria="ultraOn"></button>
-<button data-sec="s-keys" data-ico="keys" data-l10n-tip="secKeys" data-l10n-aria="secKeys"></button>
 <button data-sec="s-res" data-ico="res" data-l10n-tip="secResearch" data-l10n-aria="secResearch"></button>
 </div>
 <div class="sec" id="s-blocks"><h2><i data-ico="blocks"></i><span data-l10n="secBlocksLay">Bloklar ve düzen</span></h2><h3 style="margin:0 0 6px" data-l10n="subTimerScr">Sayaç ekranı</h3><p class="mut small" style="margin:0 0 8px" data-l10n="blocksIntro"></p><div class="panel"><div id="bxbox"></div></div><div id="s-layout" style="margin-top:18px"><h3 style="display:flex;align-items:center;gap:6px;margin:0 0 8px"><span data-l10n="secLayout">Düzen</span><button type="button" class="qi" data-l10n-tip="layTip" aria-label="i">i</button></h3><div class="panel"><div id="laybox"></div><p style="margin:14px 0 0"><button data-act="lay-reset" data-l10n="layReset">Varsayılana dön</button></p></div></div></div>
@@ -377,28 +377,50 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <label><input type="radio" name="carry" value="spread"><span><b data-l10n="dSpread">Dağıtmalı</b><small data-l10n="dSpreadP">Fazlası haftanın kalan iş günlerine bölünür. Biraz nefes payı.</small></span></label>
 <label><input type="radio" name="carry" value="story"><span><b data-l10n="dStory">Hikâye modu</b><small data-l10n="dStoryP">Fazlası ertesi güne çizgili geçer. Zorluk için değil, hikâye için oynayanlara.</small></span></label>
 </div><p class="small mut" style="margin:10px 0 0" data-l10n="diffNote">Kredi hafta içinde kalır, pazartesi sıfırlanır. Bir günün hedefi en fazla yarıya iner.</p></div></div>
-<div class="sec" id="s-fancy"><h2><i data-ico="fancy"></i><span data-l10n="secFancy">Görsel kokoşluk</span></h2><div class="panel set"><p class="mut small" style="margin:0 0 8px" data-l10n="fancyIntro"></p><label style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" id="anim"> <span data-l10n="animL">Hareketli tema</span></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="glow"> <span data-l10n="glowL">Parıltı</span></label><p class="small mut" style="margin:2px 0 0" data-l10n="animP"></p></div></div>
-<div class="sec" id="s-ultra"><h2><i data-ico="ultra"></i><span data-l10n="ultraOn">İnanılmaz detaylı ayarlar</span></h2><label class="advsw"><input type="checkbox" id="ultraon"> <span data-l10n="ultraAct">Aç</span><button type="button" class="qi" data-l10n-tip="ultraTip" aria-label="i">i</button></label><div class="panel" id="ultrabox"></div></div>
 <div class="sec" id="s-keys"><h2><i data-ico="keys"></i><span data-l10n="secKeys">Kısayollar</span></h2>
 <div class="panel"><label><input type="checkbox" id="keyson"> <span data-l10n="keysOn">Klavye kısayollarını kullan</span></label><table><tbody id="keyrows"></tbody></table><p class="small mut" id="keymsg" role="status" aria-live="polite"></p><button class="mini" data-act="keys-reset" data-l10n="sbDefault">Varsayılana dön</button><p class="small mut" style="margin:8px 0 0"><button type="button" class="qi" data-l10n-tip="keysNote" aria-label="i">i</button></p></div></div>
-
+<div class="sec" id="s-fancy"><h2><i data-ico="fancy"></i><span data-l10n="secFancy">Görsel kokoşluk</span></h2><div class="panel set"><p class="mut small" style="margin:0 0 8px" data-l10n="fancyIntro"></p><label style="display:flex;gap:8px;align-items:center;margin-top:0"><input type="checkbox" id="anim"> <span data-l10n="animL">Hareketli tema</span></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="glow"> <span data-l10n="glowL">Parıltı</span></label><p class="small mut" style="margin:2px 0 0" data-l10n="animP"></p></div></div>
+<div class="sec" id="s-ultra"><h2><i data-ico="ultra"></i><span data-l10n="ultraOn">İnanılmaz detaylı ayarlar</span></h2><label class="advsw"><input type="checkbox" id="ultraon"> <span data-l10n="ultraAct">Aç</span><button type="button" class="qi" data-l10n-tip="ultraTip" aria-label="i">i</button></label><div class="panel" id="ultrabox"></div></div>
 <div class="sec" id="s-res"><h2><i data-ico="res"></i><span data-l10n="secResearch">Neden böyle?</span></h2>
 <div class="panel ev"><ul id="reslist"></ul></div></div>
+
 </section>
 <section class="view wrap" id="v-ayar" hidden>
 <h2 style="font-size:36px;margin:8px 0 4px" data-l10n="navSet">Ayarlar</h2>
 
 <div class="subnav" id="subnav">
-<button data-sec="s-look" data-ico="look" data-l10n-tip="secLook" data-l10n-aria="secLook"></button>
-<button data-sec="s-a11y" data-ico="a11y" data-l10n-tip="secA11y" data-l10n-aria="secA11y"></button>
+<button data-sec="s-tasks" data-ico="tasks" data-l10n-tip="secTasks" data-l10n-aria="secTasks"></button>
 <button data-sec="s-brk" data-ico="brk" data-l10n-tip="secBreaks" data-l10n-aria="secBreaks"></button>
 <button data-sec="s-alert" data-ico="bell" data-l10n-tip="secAlerts" data-l10n-aria="secAlerts"></button>
-<button data-sec="s-dev" data-ico="dev" data-l10n-tip="secDevices" data-l10n-aria="secDevices"></button>
-<button data-sec="s-tasks" data-ico="tasks" data-l10n-tip="secTasks" data-l10n-aria="secTasks"></button>
+<button data-sec="s-look" data-ico="look" data-l10n-tip="secLook" data-l10n-aria="secLook"></button>
+<button data-sec="s-a11y" data-ico="a11y" data-l10n-tip="secA11y" data-l10n-aria="secA11y"></button>
 <button data-sec="s-data" data-ico="data" data-l10n-tip="secData" data-l10n-aria="secData"></button>
+<button data-sec="s-dev" data-ico="dev" data-l10n-tip="secDevices" data-l10n-aria="secDevices"></button>
 <button data-sec="s-about" data-ico="about" data-l10n-tip="secAbout" data-l10n-aria="secAbout"></button>
 </div>
 
+<div class="sec" id="s-tasks"><h2><i data-ico="tasks"></i><span data-l10n="secTasks">Görevler</span></h2>
+<div class="panel">
+<div class="scroll"><table class="stack"><thead><tr><th data-l10n="color">Renk</th><th data-l10n="name">Ad</th><th data-l10n="visible">Görünür</th><th></th></tr></thead><tbody id="taskrows"></tbody></table></div>
+<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="newtask" data-l10n-ph="newTaskPh"><button data-act="addtask" data-l10n="addTask">Görev ekle</button></div>
+</div></div>
+<div class="sec" id="s-brk"><h2><i data-ico="brk"></i><span data-l10n="secBreaks">Molalar</span></h2>
+<div class="panel set">
+<h3 data-l10n="brkLen">Mola süresi</h3>
+<label><input type="radio" name="rule" value="ratio"> <span data-l10n="ruleRatio">Orana göre: odak süresi ÷</span> <input type="number" id="ratio" min="2" max="10" class="num"></label>
+<label><input type="radio" name="rule" value="table"> <span><span data-l10n="ruleTable">Kademeli tablo</span><br><span class="small mut" data-l10n="ruleTableSrc"></span></span></label>
+<label><input type="radio" name="rule" value="manual"> <span data-l10n="ruleManual">Hep aynı:</span> <input type="number" id="manual" min="1" max="60" class="num"> <span data-l10n="min">dk</span></label>
+<h3 data-l10n="longTitle">Uzun blok hatırlatması</h3>
+<label><span data-l10n="longAfter">Aralıksız</span> <input type="number" id="longmin" min="30" max="300" step="10" class="num"> <span data-l10n="longAfter2">dk çalışınca</span>
+<select id="longmode"><option value="off" data-l10n="longOff">hiçbir şey yapma</option><option value="quiet" data-l10n="longQuiet">sayacın altına sessizce not düş</option><option value="alert" data-l10n="longAlert">uyarı ver</option></select><button type="button" class="qi" data-l10n-tip="longTip" aria-label="i">i</button></label>
+<h3 data-l10n="startTitle">Başlarken</h3>
+<label><input type="checkbox" id="askstep"> <span data-l10n="askStep">"İlk somut adımım" alanını göster</span><button type="button" class="qi" data-l10n-tip="askStepTip" aria-label="i">i</button></label>
+</div></div>
+<div class="sec" id="s-alert"><h2><i data-ico="bell"></i><span data-l10n="secAlerts">Bildirimler</span></h2>
+<div class="panel">
+<div class="scroll"><table><thead><tr><th data-l10n="event">Olay</th><th data-l10n="sound">Ses</th><th data-l10n="onScreen">Ekranda</th><th data-l10n="notif">Bildirim</th><th data-l10n="vibrate">Titreşim</th><th></th></tr></thead><tbody id="sigrows"></tbody></table></div>
+<p class="small mut" style="margin:8px 0 0"><button type="button" class="qi" data-l10n-tip="notifNote" aria-label="i">i</button></p>
+</div></div>
 <div class="sec" id="s-look"><h2><i data-ico="look"></i><span data-l10n="secLook">Görünüm</span></h2>
 <div class="panel set">
 <label><span data-l10n="language">Dil</span><select id="lang"><option value="tr">Türkçe</option><option value="en">English</option></select><p class="small mut" id="lxnote" style="margin:4px 0 0;flex-basis:100%"></p></label>
@@ -416,7 +438,6 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 </div>
 <label style="margin-top:10px"><span data-l10n="parkLblL">Park düğmesinin yazısı</span> <input id="parklbl" maxlength="30" style="width:14em"></label>
 </div></div>
-
 <div class="sec" id="s-a11y"><h2><i data-ico="a11y"></i><span data-l10n="secA11y">Erişilebilirlik</span></h2>
 <div class="panel set">
 <p class="mut small" style="margin:0 0 8px" data-l10n="a11yIntro"></p>
@@ -428,26 +449,21 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <label><input type="checkbox" id="a-ng"> <span data-l10n="aNoGoal">Hedefleri gizle</span><button type="button" class="qi" data-l10n-tip="aNoGoalTip" aria-label="i">i</button></label>
 <p class="mut small" style="margin:8px 0 0" data-l10n="aSrNote"></p>
 </div></div>
-
-<div class="sec" id="s-brk"><h2><i data-ico="brk"></i><span data-l10n="secBreaks">Molalar</span></h2>
+<div class="sec" id="s-data"><h2><i data-ico="data"></i><span data-l10n="secData">Kayıtlarım</span></h2>
 <div class="panel set">
-<h3 data-l10n="brkLen">Mola süresi</h3>
-<label><input type="radio" name="rule" value="ratio"> <span data-l10n="ruleRatio">Orana göre: odak süresi ÷</span> <input type="number" id="ratio" min="2" max="10" class="num"></label>
-<label><input type="radio" name="rule" value="table"> <span><span data-l10n="ruleTable">Kademeli tablo</span><br><span class="small mut" data-l10n="ruleTableSrc"></span></span></label>
-<label><input type="radio" name="rule" value="manual"> <span data-l10n="ruleManual">Hep aynı:</span> <input type="number" id="manual" min="1" max="60" class="num"> <span data-l10n="min">dk</span></label>
-<h3 data-l10n="longTitle">Uzun blok hatırlatması</h3>
-<label><span data-l10n="longAfter">Aralıksız</span> <input type="number" id="longmin" min="30" max="300" step="10" class="num"> <span data-l10n="longAfter2">dk çalışınca</span>
-<select id="longmode"><option value="off" data-l10n="longOff">hiçbir şey yapma</option><option value="quiet" data-l10n="longQuiet">sayacın altına sessizce not düş</option><option value="alert" data-l10n="longAlert">uyarı ver</option></select><button type="button" class="qi" data-l10n-tip="longTip" aria-label="i">i</button></label>
-<h3 data-l10n="startTitle">Başlarken</h3>
-<label><input type="checkbox" id="askstep"> <span data-l10n="askStep">"İlk somut adımım" alanını göster</span><button type="button" class="qi" data-l10n-tip="askStepTip" aria-label="i">i</button></label>
+<p id="store"></p>
+<div id="lvls" class="panel" style="margin:6px 0 12px"></div>
+<div id="sbbox" class="panel" style="margin:6px 0 12px" hidden></div>
+<div id="e2e" class="panel" style="margin:6px 0 12px"></div>
+<details id="snapd"><summary data-l10n="snapT">Otomatik yedekler</summary><div id="snaps" style="margin-top:8px"></div></details>
+<div class="row" style="justify-content:flex-start">
+<button data-act="csv" data-l10n="dlCsv">CSV indir</button><button data-act="json" data-l10n="dlJson">Yedek indir (JSON)</button><button data-act="copycsv" data-l10n="cpCsv">CSV'yi kopyala</button><button data-act="copyjson" data-l10n="cpJson">Yedeği kopyala</button>
+</div>
+<label class="mut small"><span data-l10n="loadFile">Yedekten yükle</span><input type="file" id="imp" accept=".json,.csv,application/json,text/csv"></label>
+<details><summary><span data-l10n="pasteTitle">Yedeği yapıştırarak yükle</span></summary><p class="small mut" style="margin:6px 0"><button type="button" class="qi" data-l10n-tip="pasteNote" aria-label="i">i</button></p>
+<textarea id="pastebox" rows="5" style="width:100%;font-size:14px" data-l10n-aria="pasteTitle"></textarea>
+<button class="pri" data-act="pasteimp" style="margin-top:8px" data-l10n="load">Yükle</button></details>
 </div></div>
-
-<div class="sec" id="s-alert"><h2><i data-ico="bell"></i><span data-l10n="secAlerts">Bildirimler</span></h2>
-<div class="panel">
-<div class="scroll"><table><thead><tr><th data-l10n="event">Olay</th><th data-l10n="sound">Ses</th><th data-l10n="onScreen">Ekranda</th><th data-l10n="notif">Bildirim</th><th data-l10n="vibrate">Titreşim</th><th></th></tr></thead><tbody id="sigrows"></tbody></table></div>
-<p class="small mut" style="margin:8px 0 0"><button type="button" class="qi" data-l10n-tip="notifNote" aria-label="i">i</button></p>
-</div></div>
-
 <div class="sec" id="s-dev"><h2><i data-ico="dev"></i><span data-l10n="secDevices">Cihazlar</span><button type="button" class="qi" data-l10n-tip="devTip" aria-label="i">i</button></h2>
 <div class="seg" id="osseg" style="margin:0 0 10px;flex-wrap:wrap"><button data-os="ios">iPhone / iPad</button><button data-os="android">Android</button><button data-os="mac">Mac</button><button data-os="win">Windows</button><button data-os="other" data-l10n="osOther">Diğer</button></div>
 <div class="grid2">
@@ -468,32 +484,9 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <button id="deskbtn" class="pri" data-act="desk" hidden></button>
 </div>
 </div></div>
-
-<div class="sec" id="s-tasks"><h2><i data-ico="tasks"></i><span data-l10n="secTasks">Görevler</span></h2>
-<div class="panel">
-<div class="scroll"><table class="stack"><thead><tr><th data-l10n="color">Renk</th><th data-l10n="name">Ad</th><th data-l10n="visible">Görünür</th><th></th></tr></thead><tbody id="taskrows"></tbody></table></div>
-<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="newtask" data-l10n-ph="newTaskPh"><button data-act="addtask" data-l10n="addTask">Görev ekle</button></div>
-</div></div>
-
-
-<div class="sec" id="s-data"><h2><i data-ico="data"></i><span data-l10n="secData">Kayıtlarım</span></h2>
-<div class="panel set">
-<p id="store"></p>
-<div id="lvls" class="panel" style="margin:6px 0 12px"></div>
-<div id="sbbox" class="panel" style="margin:6px 0 12px" hidden></div>
-<div id="e2e" class="panel" style="margin:6px 0 12px"></div>
-<details id="snapd"><summary data-l10n="snapT">Otomatik yedekler</summary><div id="snaps" style="margin-top:8px"></div></details>
-<div class="row" style="justify-content:flex-start">
-<button data-act="csv" data-l10n="dlCsv">CSV indir</button><button data-act="json" data-l10n="dlJson">Yedek indir (JSON)</button><button data-act="copycsv" data-l10n="cpCsv">CSV'yi kopyala</button><button data-act="copyjson" data-l10n="cpJson">Yedeği kopyala</button>
-</div>
-<label class="mut small"><span data-l10n="loadFile">Yedekten yükle</span><input type="file" id="imp" accept=".json,.csv,application/json,text/csv"></label>
-<details><summary><span data-l10n="pasteTitle">Yedeği yapıştırarak yükle</span></summary><p class="small mut" style="margin:6px 0"><button type="button" class="qi" data-l10n-tip="pasteNote" aria-label="i">i</button></p>
-<textarea id="pastebox" rows="5" style="width:100%;font-size:14px" data-l10n-aria="pasteTitle"></textarea>
-<button class="pri" data-act="pasteimp" style="margin-top:8px" data-l10n="load">Yükle</button></details>
-</div></div>
-
 <div class="sec" id="s-about"><h2><i data-ico="about"></i><span data-l10n="secAbout">Hakkında</span></h2>
 <div class="panel"><p style="margin:0 0 6px"><span class="mut" data-l10n="maker">Yapımcı</span><br><b style="font-size:20px">Alihan Ölçer</b></p><p style="margin:12px 0 0" data-l10n="aboutWhy">Verimlilik, rahatlık, özgürlük ve bir insan olarak değerli olduğunuzu, düşünüldüğünüzü hissetmek: Flowy’yi bu ihtiyaçlarınıza katkı olsun diye yaptım.</p><p style="margin:10px 0 0" data-l10n="promise">Flowy’de reklam yok, takip yok, kayıtlarınız kimseye satılmaz ve hep ücretsiz kalacak. Flowy size sormadan değişmez: yeni sürüm çıkınca neyin değiştiğini görürsünüz, isterseniz güncellersiniz. Eski sürümler de hep indirilebilir kalır.</p><p style="margin:10px 0 0" data-l10n="fossP">Flowy’yi herkes kullanabilsin diye açık kaynak olarak paylaşıyorum. Kendin için dilediğin gibi kullanabilir ve değiştirebilirsin. Başkalarıyla paylaşırsan tek ricam, Flowy’nin açık kaynak kalması ve emeği geçenlerin adlarının durması. GPL-3.0 lisansı da bunu istiyor. Bir şeyi geliştirirsen ya da bir fikrin olursa paylaşırsan çok sevinirim.</p><p class="row" style="margin:12px 0 0;justify-content:flex-start;gap:8px;flex-wrap:wrap"><button data-act="guide" data-l10n="showGuide">Rehberi göster</button><button class="web-only" data-act="dl-offline" data-l10n="dlOffline">Çevrimdışı sürümü indir</button><a class="btn" href="https://github.com/alihanolcer/flowy/issues/new/choose" target="_blank" rel="noopener" data-l10n="feedback">Geri bildirim gönder</a><a class="btn" href="https://github.com/alihanolcer/flowy" target="_blank" rel="noopener" data-l10n="source">Kaynak kod</a><a class="btn web-only" href="https://github.com/alihanolcer/flowy/tree/main/versions" target="_blank" rel="noopener" data-l10n="oldVers">Önceki sürümler</a></p><label class="web-only small" style="display:flex;gap:8px;align-items:center;margin-top:10px"><span data-l10n="updL">Yeni sürüm çıkınca</span><select id="updmode"><option value="ask" data-l10n="updAsk">bana sorsun</option><option value="auto" data-l10n="updAuto">kendiliğinden güncellensin</option></select></label><p class="small mut" style="margin:10px 0 0">GPL-3.0 · © 2026 Alihan Ölçer · <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener" data-l10n="licRead">Lisansı oku</a></p></div></div>
+
 </section>
 </main>
 <div id="onb" hidden role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:1000;background:color-mix(in srgb,var(--bg) 97%,transparent);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto"><div class="panel" id="onbbox" style="max-width:440px;width:100%"></div></div>
@@ -896,7 +889,7 @@ async function safeAct(a,el){
  else if(a==='dir-off'){try{await idb('kv','readwrite',st=>st.delete('dir'))}catch(e){}renderSnaps()}}
 
 /* ---------- updates: never without asking (web version) ---------- */
-const APP_VER='2026.12.16p';let UPD=null;
+const APP_VER='2026.12.16q';let UPD=null;
 const updOn=()=>location.protocol==='https:'&&!HASCLAUDE()&&'serviceWorker' in navigator&&!/\/versions\//.test(location.pathname);
 async function updCheck(){if(!updOn())return;try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(!v||!v.v||v.v===APP_VER)return;UPD=v;if(S.settings.upd==='auto')updApply();else renderUpd()}catch(e){}}
 function renderUpd(){const b=$('#updbar');if(!b)return;if(!UPD){b.hidden=true;return}const n=UPD.notes?(UPD.notes[lang]||UPD.notes.en||''):'';
@@ -1148,8 +1141,8 @@ const LAY=[
  {g:'plan',key:'layPlanD',items:[['p-today','layPlanList','#v-plan .panel:has(#planrows)']]},
  {g:'week',key:'layPlanW',ord:1,items:[['w-grid','layWGrid','#v-duzen > .wgrid'],['w-tot','weekTotals','#v-duzen > .panel'],['w-crs','courses','#cdet']]},
  {g:'log',key:'navLog',ord:1,items:[['k-kpi','layKpi','#kpis'],['k-grid','layGrid','#v-kayit > .grid2'],['k-ins','layIns','#ins'],['k-sess','sessions','#v-kayit > .panel:has(#addf)'],['k-rep','layRep','#v-kayit > .panel:has(#rep)']]},
- {g:'ext',key:'navExtra',ord:1,items:[['s-blocks','secBlocksLay','#s-blocks',1],['s-diff','secDiff','#s-diff'],['s-fancy','secFancy','#s-fancy'],['s-ultra','ultraOn','#s-ultra'],['s-keys','secKeys','#s-keys'],['s-res','secResearch','#s-res']]},
- {g:'set',key:'navSet',ord:1,items:[['s-look','secLook','#s-look'],['s-a11y','secA11y','#s-a11y'],['s-brk','secBreaks','#s-brk'],['s-alert','secAlerts','#s-alert'],['s-dev','secDevices','#s-dev'],['s-tasks','secTasks','#s-tasks'],['s-data','secData','#s-data'],['s-about','secAbout','#s-about',1]]}];
+ {g:'ext',key:'navExtra',ord:1,items:[['s-blocks','secBlocksLay','#s-blocks',1],['s-diff','secDiff','#s-diff'],['s-keys','secKeys','#s-keys'],['s-fancy','secFancy','#s-fancy'],['s-ultra','ultraOn','#s-ultra'],['s-res','secResearch','#s-res']]},
+ {g:'set',key:'navSet',ord:1,items:[['s-tasks','secTasks','#s-tasks'],['s-brk','secBreaks','#s-brk'],['s-alert','secAlerts','#s-alert'],['s-look','secLook','#s-look'],['s-a11y','secA11y','#s-a11y'],['s-data','secData','#s-data'],['s-dev','secDevices','#s-dev'],['s-about','secAbout','#s-about',1]]}];
 const ADV=['#s-dev','#s-keys','#s-res','#s-layout','#custombox','h3[data-l10n=longTitle]','#longmin','#longmode','h3[data-l10n=startTitle]','#askstep','#imp','#pastebox','#cdet'];
 function tagAdv(){for(const q of ADV){let e=document.querySelector(q);if(!e)continue;if(e.matches('input,select,textarea'))e=e.closest('label,details')||e;e.classList.add('adv');if(e.classList.contains('sec')){const b=document.querySelector(`.subnav [data-sec="${e.id}"]`);if(b)b.classList.add('adv')}}}
 function applyAdv(){document.documentElement.classList.toggle('adv',!!S.settings.adv);const c=$('#advon');if(c)c.checked=!!S.settings.adv}
