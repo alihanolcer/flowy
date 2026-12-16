@@ -12,6 +12,8 @@ GitHub'da Issues → New issue'ya basıp size uyan şablonu seçin: Hata, Fikir,
 
 ### Çeviri
 
+Ayrıntılar ve Weblate için `TRANSLATING.md` dosyasına bakın.
+
 1. `lang/` klasöründen kendi dilinizin dosyasını açın. Dosya yoksa `lang/es.json` dosyasını kopyalayıp dil koduyla adlandırın (örneğin `zza.json`).
 2. Her satırda solda bir anahtar, sağda metin var. Sadece metni değiştirin. `{0}` ve `{1}` gibi yerler sayılar için, onları olduğu gibi bırakın.
 3. Yeni bir dil eklediyseniz `index.html` içinde `LANGS` listesine dilin kodunu ve kendi dilindeki adını ekleyin. Sağdan sola yazılan bir dilse `RTL` listesine de ekleyin.
@@ -36,6 +38,8 @@ I'm really glad you want to contribute to Flowy. A bug, an idea, a translation o
 On GitHub, press Issues → New issue and pick the template that fits: Bug, Idea, Translation or Accessibility. Writing what you saw and what you expected is enough. A screenshot makes it even easier.
 
 ### Translation
+
+See `TRANSLATING.md` for details and Weblate.
 
 1. Open your language's file in the `lang/` folder. If there isn't one, copy `lang/es.json` and name it with your language code (for example `zza.json`).
 2. Each line has a key on the left and text on the right. Only change the text. Places like `{0}` and `{1}` are for numbers, so leave them as they are.

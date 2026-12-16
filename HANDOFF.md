@@ -314,3 +314,23 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - `tests/regression.py` 20/20 geçti.
 
 **Sıradakiler:** yeni metinlerin çevirisi, GitHub Actions (P2-18), `build.mjs` (önce sor), `versions/` büyümesi.
+
+## Güncelleme: 16 Aralık, altıncı tur (çeviri düzeni)
+
+**Alihan'ın kalıcı kuralları (her hesap uygulasın):**
+- Çeviri işinde Alihan'a hangi modelde olunduğunu hatırlat (Opus mu Sonnet mi). Zor diller Opus'la, Sonnet'in yapabildikleri Sonnet'le.
+- Çeviri için `index.html`'i okuma. `node tools/l10n.mjs todo <kodlar>` ile yalnız eksik metinleri al, çevir, `merge` ile ekle.
+- Gönüllü çeviri için Weblate kullanılacak (aşağıya bak).
+- Bu hesap GitHub'a gönderemezse değişiklik yama (`.patch`) olarak öbür hesaba gelir. Tüm dosyayı yapıştırma, token yer.
+
+**Biten:**
+- `tools/l10n.mjs` (bağımlılık yok): `export`, `status`, `todo`, `merge`. `merge`, `{0}` yer tutucularını ve bilinmeyen anahtarları kontrol eder.
+- `lang/en.json` (Weblate kaynağı) ve `lang/tr.json`: yama küçük kalsın diye eklenmedi. **Yamayı uygulayan hesap `node tools/l10n.mjs export` çalıştırıp bu iki dosyayı da commit etsin** (781 metin). Uygulama bu ikisini okumaz.
+- `t()`: boş çeviri (`""`) artık eksik sayılıyor ve İngilizceye düşüyor. Weblate boş değer yazarsa ekran boş kalmasın diye.
+- `TRANSLATING.md`: Weblate kurulum adımları ve az tokenli yapay zekâ akışı.
+
+**Önemli bulgu:** Diğer 23 dil metinlerin yalnız ~%13'ünü kapsıyor (781'den ~100). Uygulamanın çoğu bu dillerde İngilizce görünüyor. Hepsini yapay zekâyla çevirmek çok token ister; Weblate bunun için.
+
+**Alihan'ın yapacağı:** hosted.weblate.org'da projeyi açmak ve Libre planı istemek (adımlar `TRANSLATING.md`'de). Bunu Claude yapamaz, hesap gerekiyor.
+
+**Sorulacak:** `L` sözlüğü `index.html`'in ~80 KB'ı. İleride `build.mjs` ile (P2-16) Türkçe/İngilizce metinler de ayrı dosyaya taşınabilir. Önce Alihan'a sor.
