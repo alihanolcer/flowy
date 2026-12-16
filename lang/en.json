@@ -598,6 +598,7 @@
     "tcShowHidden": "Show hidden ({0})",
     "tcHideHidden": "Hide them again",
     "tcOk": "today’s goal reached",
+    "rmEnc": "Messages are end-to-end encrypted",
     "rmAsk": "This room is on someone else’s server: {0}. If you join, your name and what you choose to share pass through that server. In Together mode, people in the room can start and stop your timer. Join only if the link came from someone you know.",
     "rmAskYes": "Join",
     "rmAskNo": "Cancel",
