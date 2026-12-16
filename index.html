@@ -527,7 +527,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <textarea id="pastebox" rows="5" style="width:100%;font-size:14px" data-l10n-aria="pasteTitle"></textarea>
 <button class="pri" data-act="pasteimp" style="margin-top:8px" data-l10n="load">Yükle</button></details>
 </div></div>
-<div class="sec" id="s-dev"><h2><i data-ico="dev"></i><span data-l10n="secDevices">Cihazlar</span><button type="button" class="qi" data-l10n-tip="devTip" aria-label="i">i</button></h2>
+<div class="sec" id="s-dev"><h2><i data-ico="dev"></i><span data-l10n="secDevices">Uygulama olarak kur</span><button type="button" class="qi" data-l10n-tip="devTip" aria-label="i">i</button></h2>
 <div class="seg" id="osseg" style="margin:0 0 10px;flex-wrap:wrap"><button data-os="ios">iPhone / iPad</button><button data-os="android">Android</button><button data-os="mac">Mac</button><button data-os="win">Windows</button><button data-os="other" data-l10n="osOther">Diğer</button></div>
 <div class="grid2">
 <div class="panel set web-only"><h3 data-l10n="instTitle">Uygulama olarak kur</h3><ol id="osinst" class="small" style="margin:0;padding-inline-start:1.2em"></ol><p class="small mut" style="margin:8px 0 0" data-l10n="syncAll">Hangi cihazda olursan ol aynı hesapla giriş yaparsan kayıtların eşitlenir (Kayıt ve yedek).</p></div>
@@ -587,7 +587,7 @@ todayMin:['Bugün (dk)','Today (min)'],done:['Yapılan','Done'],plannedFocus:['b
 parked:['Sonra bakarız listesi','Later list'],parkedNote:['Odaklanırken aklınıza gelip bıraktıklarınız.','Things that came to mind while you were focused.'],
 pToday:['Bugün','Today'],pWeek:['Bu hafta','This week'],p30:['Son 30 gün','Last 30 days'],byTask:['Görevlere göre','By task'],last14:['Son 14 gün','Last 14 days'],last14Note:['Her sütun bir gün, en sağdaki bugün. Renkler görevler, ince çizgi o günün planı. Boş sütun o gün kayıt olmadığını gösterir. Bir sütunun üzerine gelin ya da dokunun, altında o günün süresi yazar.','Each column is a day, the rightmost is today. Colors are tasks, the thin line is that day’s plan. An empty column means nothing was logged that day. Hover over or tap a column to see that day’s time below.'],
 sessions:['Oturumlar','Sessions'],date:['Tarih','Date'],start:['Başlangıç','Start'],startOpt:['Başlangıç (isteğe bağlı)','Start (optional)'],focusMin:['Odak (dk)','Focus (min)'],addManual:['Elle ekle','Add manually'],focus:['Odak','Focus'],ints:['Bölünme','Interruptions'],rating:['Puan','Rating'],note:['Not','Note'],
-secLook:['Görünüm','Look'],setQPh:['Ayarlarda ve Ekstra’da ara','Search Settings and Extras'],setQCnt:[n=>n+' sonuç',n=>n+(n===1?' result':' results')],setQ0:['Bulunamadı. Başka bir kelime deneyin.','Nothing found. Try another word.'],setQGo:['Açmak için seçin','Choose one to open it'],secBreaks:['Molalar','Breaks'],secAlerts:['Bildirimler','Notifications'],vibrate:['Titreşim','Vibration'],secDevices:['Cihazlar','Devices'],secTasks:['Görevler','Tasks'],secGod:['Tanrısal ayarlar','God mode'],secData:['Kayıtlarım','My data'],secKeys:['Kısayollar','Shortcuts'],secResearch:['Neden böyle?','Why it works this way'],
+secLook:['Görünüm','Look'],setQPh:['Ayarlarda ve Ekstra’da ara','Search Settings and Extras'],setQCnt:[n=>n+' sonuç',n=>n+(n===1?' result':' results')],setQ0:['Bulunamadı. Başka bir kelime deneyin.','Nothing found. Try another word.'],setQGo:['Açmak için seçin','Choose one to open it'],secBreaks:['Molalar','Breaks'],secAlerts:['Bildirimler','Notifications'],vibrate:['Titreşim','Vibration'],secDevices:['Uygulama olarak kur','Install as an app'],secTasks:['Görevler','Tasks'],secGod:['Tanrısal ayarlar','God mode'],secData:['Kayıtlarım','My data'],secKeys:['Kısayollar','Shortcuts'],secResearch:['Neden böyle?','Why it works this way'],
 language:['Dil','Language'],mode:['Açık / koyu','Light / dark'],modeSystem:['Sistem','System'],modeLight:['Açık','Light'],modeDark:['Koyu','Dark'],modeTip:['"Sistem", Mac’in ya da telefonun açık/koyu ayarını izler. Kendi temanızda renkler sabittir.','"System" follows your Mac’s or phone’s light/dark setting. Your own theme keeps its colors fixed.'],
 theme:['Tema','Theme'],customTheme:['Kendi temam','My own theme'],cBg:['Zemin','Background'],cAcc:['Vurgu','Accent'],cSup:['İkinci renk','Second color'],cMotif:['Motif','Motif'],mNone:['Yok','None'],
 customNote:['Renkleri değiştirince tema otomatik olarak "Kendi temam"a geçer. Yazı rengi zemine göre ayarlanır.','Changing a color switches to "My own theme". Text color adapts to the background.'],
@@ -1079,7 +1079,7 @@ async function safeAct(a,el){
  else if(a==='dir-off'){try{await idb('kv','readwrite',st=>st.delete('dir'))}catch(e){}renderSnaps()}}
 
 /* ---------- updates: never without asking (web version) ---------- */
-const APP_VER='2026.12.16zd';let UPD=null;
+const APP_VER='2026.12.16ze';let UPD=null;
 const updOn=()=>location.protocol==='https:'&&!HASCLAUDE()&&'serviceWorker' in navigator&&!/\/versions\//.test(location.pathname);
 async function updCheck(){if(!updOn())return;try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(!v||!v.v||v.v===APP_VER)return;UPD=v;if(S.settings.upd==='auto')updApply();else renderUpd()}catch(e){}}
 function renderUpd(){const b=$('#updbar');if(!b)return;if(!UPD){b.hidden=true;return}const n=UPD.notes?(UPD.notes[lang]||UPD.notes.en||''):'';

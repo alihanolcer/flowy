@@ -32,7 +32,7 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 | `#v-duzen` | Week layout (same Plan tab, "Hafta" toggle): weekday template, donut chart, courses with ECTS |
 | `#v-kayit` | Log: KPIs, per-task bars, last 14 days, insights, session table, manual add/remove, report export |
 | `#v-ekstra` | Extras: difficulty, layout, very detailed settings, shortcuts, research |
-| `#v-ayar` | Settings: look, breaks, notifications, devices, my data, about. Both use an icon sub-nav (`data-sec`, `data-ico`) |
+| `#v-ayar` | Settings: look, breaks, notifications, accessibility, my data, install as an app (`#s-dev`), about. Both use an icon sub-nav (`data-sec`, `data-ico`) |
 | `/* texts */` | `const L = { key: ['Türkçe', 'English'] }` and `t(key)` |
 | `/* state */` | `fresh()`, default tasks `DEF`, `fix()`, `migrate()`, `save()`, helpers like `targetOn()`, `focusOn()`, `breakFor()` |
 | `/* sound & signals */` | `chime()` (WebAudio tones) and `signal()` (sound, banner, notification, vibration per event; settings in `S.settings.sig`) |

@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16ze
+- Ayarlar'daki “Cihazlar” bölümünün adı “Uygulama olarak kur” oldu (23 dilde). · The “Devices” section in Settings is renamed “Install as an app” (in all 23 languages).
+
 ## 2026.12.16zd
 - Kurulum adımları (iPhone, Android, Mac, Windows) bilgisayarla arası iyi olmayanlar için yeniden yazıldı: her düğmenin nerede olduğu ve neye benzediği yazıyor (örneğin adres çubuğunun sağındaki, içinde aşağı ok olan küçük dizüstü bilgisayar simgesi). Mac'te Brave de anlatılıyor. · Install steps (iPhone, Android, Mac, Windows) are rewritten for people who aren't comfortable with computers: each button is described by where it is and what it looks like (for example the small laptop icon with a down arrow at the right of the address bar). Brave on Mac is covered.
 
