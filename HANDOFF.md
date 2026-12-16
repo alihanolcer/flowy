@@ -34,7 +34,7 @@ Bu dosya, Flowy üzerinde sırayla çalışan Claude oturumları (ve başka yapa
 
 ### Sıradakiler
 1. Alihan önizlemeye bakınca `dev` → `main`, sonra ona sorup sürüm (öneri `2026.12.17`). Sürüm notu kısa: "Başlıklar, temalar ve yeni bölümler 23 dilde."
-2. **Şu an yapılıyor: kalan bütün çeviriler (Alihan "eksikleri tamamla" dedi, `res`/`resX` dahil).** Her dil ayrı commit. Bitti: de, es, fr, pt, ru, ar, fa, he. Sıradaki: az, hy, hi, id, ja, ko, zh, sw, am, so, ha, yo, zu, ku, ckb. Bir dili bitirince `node tools/i18n-missing.mjs --lang XX` yalnız şunları göstermeli: `app`, `rcNone`, `egg`, `madeBy`, `trayTip` (bunlar bilerek İngilizce/aynı kalıyor). Biçim: `tools/i18n-apply.py DOSYA.py`, dosyada `T={'xx': '''anahtar = değer'''}`; listeler `a || b`, `res`/`resX` JSON olarak.
+2. **Şu an yapılıyor: kalan bütün çeviriler (Alihan "eksikleri tamamla" dedi, `res`/`resX` dahil).** Her dil ayrı commit. Bitti: de, es, fr, pt, ru, ar, fa, he, az. Sıradaki: hy, hi, id, ja, ko, zh, sw, am, so, ha, yo, zu, ku, ckb. Bir dili bitirince `node tools/i18n-missing.mjs --lang XX` yalnız şunları göstermeli: `app`, `rcNone`, `egg`, `madeBy`, `trayTip` (bunlar bilerek İngilizce/aynı kalıyor). Biçim: `tools/i18n-apply.py DOSYA.py`, dosyada `T={'xx': '''anahtar = değer'''}`; listeler `a || b`, `res`/`resX` JSON olarak.
    Eski not: her dilde ~569 anahtar İngilizce görünüyordu (bildirim/toast metinleri, sihirbaz `wz*`, seviyeler `lv*`, odalar `rm*`, ayar ayrıntıları, "Neden böyle?" kartları `res`/`resX`). `res`/`resX` bilimsel metin; kaynaklardaki ifadeyi bozmadan çevirmek gerek, önce Alihan'a sor.
 3. Eski listeden açık kalanlar: testleri GitHub Actions'ta çalıştırmak (P2-18), Ayarlar'da arama (P1-9), `build.mjs` (P2-16, önce sor), `versions/` klasörünün büyümesi (P2-21).
 
