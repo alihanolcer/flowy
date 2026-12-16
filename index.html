@@ -916,6 +916,7 @@ function stopRun(){
  if(f<K('minBlock')*1000){save();renderNow();return toast(t('tooShort'))}
  const s={id:uid(),task:r.task,start:r.start,end:n,focus:f,ints:r.ints.map(i=>i.type||'?'),rating:null,note:'',step:r.step||'',next:''};if(r.need)s.nvc={need:r.need};
  S.sessions.push(s);suggAfterStop();save();snap(true);pushSession(s);lastSess=s;brkMin=breakFor(mins(f));renderNow();renderSugg();showEnd();
+ requestAnimationFrame(()=>{const p=$('#endp');if(p&&!p.hidden){p.style.scrollMarginTop='calc(var(--hh,72px) + 8px)';p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('rm')?'auto':'smooth'});const h=p.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}});
 }
 function pauseRun(){if(!S.run)return;if(S.run.ps){S.run.paused+=Date.now()-S.run.ps;S.run.ps=null}else{S.run.ps=Date.now();S.run.ints.push({t:Date.now(),type:null})}save();renderNow()}
 function showEnd(){
@@ -923,6 +924,10 @@ function showEnd(){
  const keep={w:$('#nvwhy')?.value,dd:$('#enddid')?.value,n:$('#endnote')?.value,x:$('#endnext')?.value,m:$('#endmin')?.value};
  p.innerHTML=`<h2>${esc(t('endTitle',tname(s.task),fmtHM(s.focus)))}</h2>
  <p class="mut small">${esc(t('intsCount',s.ints.length))}</p>
+ <p style="margin:10px 0 6px">${esc(t('sugBreak'))}</p>
+ <div class="row" style="justify-content:space-between"><div class="step"><button data-act="bm-" aria-label="−1">−</button><b id="bm">${brkMin} ${t('min')}</b><button data-act="bm+" aria-label="+1">+</button></div>
+ <div class="row"><button data-act="endclose">${esc(t('noBreak'))}</button><button class="pri" data-act="brkstart">${esc(t('startBreak'))}</button></div></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:16px 0 4px">
  <p style="margin:12px 0 6px">${esc(t('howFocused'))}</p>
  <div class="rate">${[1,2,3,4,5].map(i=>`<button data-rate="${i}" aria-pressed="${s.rating===i}">${i}</button>`).join('')}</div>
  <p class="mut small" style="margin:4px 0 12px">${esc(t('rateScale'))}</p>
@@ -930,9 +935,7 @@ function showEnd(){
  <input id="enddid" placeholder="${esc(t('didWent'))}" style="width:100%" aria-label="${esc(t('didWent'))}">
  <input id="endnext" placeholder="${esc(t('nextTry'))}" style="width:100%;margin-top:8px" aria-label="${esc(t('nextTry'))}">
  <div class="row" style="justify-content:flex-start;margin-top:10px"><label class="small mut" for="endmin">${esc(t('endMin'))}</label><input type="number" id="endmin" class="num" min="1" max="900"><button type="button" class="qi" data-tip="${esc(t('endMinTip'))}" aria-label="${esc(t('endMinTip'))}">?</button></div>
- <p style="margin:14px 0 6px">${esc(t('sugBreak'))}</p>
- <div class="row" style="justify-content:space-between"><div class="step"><button data-act="bm-" aria-label="−1">−</button><b id="bm">${brkMin} ${t('min')}</b><button data-act="bm+" aria-label="+1">+</button></div>
- <div class="row"><button data-act="endclose">${esc(t('noBreak'))}</button><button class="pri" data-act="brkstart">${esc(t('startBreak'))}</button></div></div>`;
+`;
  $('#enddid').value=keep.dd??(s.did||'');if(keep.w!=null&&$('#nvwhy'))$('#nvwhy').value=keep.w;$('#endnext').value=keep.x??(s.next||'');$('#endmin').value=keep.m??Math.round(s.focus/60000);
  p.hidden=false;
 }
