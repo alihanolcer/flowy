@@ -304,3 +304,13 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - Ayarlar'da arama (P1-9).
 - `build.mjs` (P2-16, önce Alihan'a sor).
 - `versions/` klasörünün büyümesi (P2-21).
+
+## Güncelleme: 16 Aralık, beşinci tur (öbür hesap, GitHub bağlı değildi, yama olarak geldi)
+
+**Biten (sürüm numarası verilmedi):**
+- P1-9 Ayarlar'da arama: Ayarlar başlığının altında arama kutusu (`#setq`). Ayarlar ve Ekstra'daki bölüm başlıkları, `h3`, `label`, bildirim tablosu ve tema kartları taranır; "i" ipuçlarının metni de aranır. Türkçe harfler ve aksanlar fark etmez ("yazi" = "yazı"). En çok 12 sonuç. Sonuca dokununca gerekirse Ekstra'ya geçer, kapalı bölümü açar, öğeyi vurgular ve odağı ayara verir. Enter ilk sonuca gider, Esc temizler, oklarla sonuçlarda gezilir.
+- Yeni metinler: `setQPh`, `setQN`, `setQ0`, `setQGo` (yalnız TR/EN, diğer diller İngilizceye düşer).
+- "Gelişmiş" gruplaması yapılmadı: `fix()` herkes için `adv=true` yaptığı için şu an anlamsız.
+- `tests/regression.py` 20/20 geçti.
+
+**Sıradakiler:** yeni metinlerin çevirisi, GitHub Actions (P2-18), `build.mjs` (önce sor), `versions/` büyümesi.

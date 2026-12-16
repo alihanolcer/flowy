@@ -98,6 +98,7 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 - **Themes.** Each skin can have a one-line description `skD_<skin>` shown in `#skq` (`gunayQ` and `ejderQ` for the two with quotes/credits). The Dragons skin (`ejder`) loads ink layers from `art/ejder/*.webp` through SVG masks filled with `var(--ink)`, `var(--acc)` or `var(--sup)`, so they follow light/dark. The service worker caches them on first use. Keep new art public domain and credit it in the caption and README.
 - **Quieter timer.** The idle tip shows only for the first 3 blocks; the ring caption is visible only when the ring is not a goal ring (it is always in the SVG `aria-label`); the Later panel hides while empty.
 - **Tests.** `tests/regression.py` (20 checks) — run it before every release.
+- **Settings search.** `/* settings search */` block before `tagLayout()`: `#setq` searches headings, `h3`, `label`, table headers, notification rows and theme cards in `#v-ayar` and `#v-ekstra` (not `#ultrabox`, which has its own search). Results go to `#setres`; `go()` switches to Extras if needed, opens the folded section and focuses the control. New settings are found automatically as long as they sit in a `label` or `h3`.
 
 ## 6. Compatibility and size
 
