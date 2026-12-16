@@ -198,3 +198,62 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - 70643ef Plainer defaults and README
 - bac3f83 Keep a single, quiet easter egg
 - c2aafe2 Funny default tasks, chores and hobby in setup
+
+## Güncelleme: 16 Aralık, ikinci tur (Opus)
+
+**Biten (commit'ler GitHub'da, sürüm numarası henüz verilmedi):**
+- P0-3: "Neden böyle?" düzeltildi.
+  - Smits kademesi doğru yazıldı. 15 dk kademesi korundu ama "Flowy'nin eklemesi" diye etiketlendi, böylece mevcut ayarlar bozulmadı.
+  - Göksu'nun yöntemi düzeltildi.
+  - Biwer karşıt kanıt kartı eklendi.
+  - Etki büyüklükleri eklendi (d ≈ 0,65 ve 0,40).
+  - Bağlantılar DOI'ye çevrildi.
+  - "Önerilen ÷5" yerine "varsayılan" yazıldı.
+- P0-5: `obHoursP` metni dürüstleşti. "Bulaşık dağı" adı bilerek seçilmiş bir şaka adı, Alihan'a sorulacak.
+- Plan / Dersler yeniden tasarlandı:
+  - "Haftalık toplam" artık çubuklu bir liste. Derslerde beklenen süre ince bir çizgiyle görünüyor ve "Planı tamamla" düğmesi var (geri alınabilir).
+  - Dersler kart olarak görünüyor; her kartta hesabın düz bir cümleyle açıklaması var.
+  - Var olan bir görev ders yapılabiliyor.
+  - "Ders değil" düğmesi görevi silmiyor.
+  - Halka açıklamasındaki "Ders" etiketi "Derste (sınıfta)" oldu.
+- Ölçer:
+  - "Dersler" bloğu: bu hafta / beklenen ve toplam.
+  - "Zaman içinde" bloğu: son 12 hafta sütunları ve ay takvimi (dokununca ayrıntı). Kıyas cümlesi yok.
+  - Telefonda grafik sütunları en az 26 px genişlikte ve yana kaydırılabiliyor (P1-10'un 14 gün kısmı).
+- P1-6: Bitir'den sonra önerilen mola ve "Molaya başla" kartın en üstünde. Kart görünüme kayıyor ve odak başlığa gidiyor.
+
+**Alihan'a sorulacaklar:**
+1. P0-4: Alihan'ın Supabase projesini kendisinden başka kullanan var mı? Yoksa eski `flowy.sb` geçiş yolu (index.html'de `location.hostname==='alihanolcer.github.io'` satırı) kaldırılabilir. Varsa bir kez görünen bir taşıma bildirimi eklenecek.
+2. "Günlük işler" seçilince görev adı "Bulaşık dağı" mı kalsın?
+3. P1-8 terimler:
+   - "Sonra bakarız", "Park et" ve "Park edilen düşünceler" için tek ad ne olsun?
+   - "Beraber" mi "Birlikte" mi?
+   - Sekmenin adı Ölçer mi İlerleme mi?
+
+**Sonnet için uygun, sıradaki işler:**
+- P1-15: "Puanı hiç sorma" ayarı. Uç ekranında puanlama gizlenir, varsayılanı açık.
+- P1-14: Bildirimler bölümüne telefonda gecikme uyarısı cümlesi (TR+EN).
+- P1-11:
+  - Yüzdeleri `Intl.NumberFormat(loc(),{style:'percent'})` ile yaz ("%26").
+  - Dil değişince adı hiç değişmemiş varsayılan görevleri `DEF_EN` adlarına geçir.
+- P1-10: %150 yazı boyutunda 390 px'te halka taşıyor. Halka genişliği `min(80vw, …)` olsun.
+- P1-12: Halkaya duruma göre değişen bir `aria-label` ve altına kısa bir açıklama.
+- P2-20:
+  - favicon, `meta description`, OG etiketleri
+  - yedek dosyasının adı `flowy-yedek-…` olsun, eski adlar yine içe alınsın
+  - onboarding diyaloğuna `aria-labelledby`
+  - "4 kısa soru" ile nokta sayısının tutarlılığı
+- P2-19: AI-GUIDE.md güncellemesi.
+- P2-22: CHANGELOG.md.
+- P2-23: README'nin başına ekran görüntüsü ve üç satırlık özet.
+- Issue şablonlarında "sen" yerine "siz".
+- En son: tek sürüm çıkar.
+  - `APP_VER` önerisi `2026.12.17`.
+  - `version.json` notu kısa olsun.
+  - `versions/` kopyası eklenecek.
+
+**Daha büyük, Opus'a kalan işler:**
+- P1-9: Ayarlar sayfasına arama kutusu ve "Gelişmiş" gruplaması.
+- P1-7: Tema süslemeleri panel dışındaki metinlerin okunmasını zorlaştırıyor.
+- P2-16: Kaynağı modüllere bölüp tek dosyaya birleştiren bir build adımı (`build.mjs`).
+- P2-18: Playwright testleri ve CI.
