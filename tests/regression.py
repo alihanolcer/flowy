@@ -5,7 +5,7 @@ F=lambda e:[x for x in e if '404' not in x and 'favicon' not in x]
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
 async def axe(h):
     await h.pg.add_script_tag(content=AXE)
-    return await h.js("""async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>v.id+':'+v.nodes.length)}""")
+    return await h.js("""async()=>{scrollTo(0,0);await new Promise(r=>setTimeout(r,50));const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>v.id+':'+v.nodes.length)}""")
 async def main():
     # onboarding
     h=await H().start(phone=True)
