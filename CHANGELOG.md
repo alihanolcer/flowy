@@ -2,6 +2,10 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16u
+- Rehberde karışık emojiler yerine uygulamanın kendi simgeleri, hizalı satırlar. · The guide uses the app's own icons instead of mixed emoji, in aligned rows.
+- Halka açıklaması ve kurtarma kodu metinleri 23 dilde çevrili. · Ring caption and recovery code texts translated into all 23 languages.
+
 ## 2026.12.16t
 
 **Yeni · New**
