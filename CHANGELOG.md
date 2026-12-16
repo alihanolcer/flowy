@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16w
+- Su teması: dört kat dalga, boy boy kabarcıklar. Hareketli temada dalgalar farklı hızlarda akar, kabarcıklar yükselir. Parıltı açıkken su yüzeyinde ışıltılar yanıp söner. · Water theme: four layers of waves and bubbles of many sizes. With Moving theme, waves flow at different speeds and bubbles rise. With Glow on, glints sparkle on the water.
+
 ## 2026.12.16v
 - Ayarlar'da arama kutusu. Ayarlar ve Ekstra'daki başlıkları, ayarları ve ipuçlarını bulur; Türkçe harfler fark etmez. Enter ilk sonuca gider. · A search box in Settings. It finds headings, settings and tips in Settings and Extras, ignoring accents. Enter opens the first result.
 - Rehbere iki satır: cihazlar arası eşitleme, ve Flowy'nin ücretsiz, reklamsız, açık kaynak olduğu, veri toplamadığı. · Two new guide lines: syncing across devices, and that Flowy is free, ad-free, open source and collects no data.
