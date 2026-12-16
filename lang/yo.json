@@ -151,5 +151,12 @@
     "gtPark": "Bí nǹkan kan bá wá sọ́kàn rẹ nígbà ìfọkànsí, kọ ọ́ sínú àpótí tó wà lábẹ́ aago. Àkójọ náà á dúró dè ọ́ níbẹ̀ títí ìsinmi.",
     "gtLook": "Nínú Ètò ìṣàmúlò → Ìrísí, yan àkòrí, ìmọ́lẹ̀/òkùnkùn àti àwọ̀ tìrẹ. Nínú Àfikún, o lè tan ìṣípòpadà àti ìtànṣán àkòrí.",
     "gtA11y": "Ètò ìṣàmúlò → Ìráyè ní ìwọ̀n ọ̀rọ̀, lẹ́tà tó rọrùn láti kà, àyè tó gbòòrò láàárín ìlà, ìyàtọ̀ àwọ̀ gíga, dín ìṣípòpadà kù àti fífi àfojúsùn pamọ́.",
-    "gtKeys": "Lórí bọ́tìnnì, Space ń bẹ̀rẹ̀ tàbí parí, B ń kọ ìdádúró sílẹ̀, P ń mú ọ lọ sí àpótí èrò. Yí wọn padà nínú Àfikún."
+    "gtKeys": "Lórí bọ́tìnnì, Space ń bẹ̀rẹ̀ tàbí parí, B ń kọ ìdádúró sílẹ̀, P ń mú ọ lọ sí àpótí èrò. Yí wọn padà nínú Àfikún.",
+    "gtSafeL": "Ṣé àkọsílẹ̀ mi wà láìléwu?",
+    "gtSafeD": "Ibi tí ẹ̀dà ìpamọ́ wà, àti bí mo bá gbàgbé ọ̀rọ̀ aṣínà",
+    "gtSafe": "Flowy ń ṣe ẹ̀dà ìpamọ́ sórí ẹ̀rọ yìí lójoojúmọ́; o lè dá a padà nínú Ètò ìṣàmúlò → Àkọsílẹ̀ mi. Bí fóònù bá sọnù tàbí tí a pa dátà aṣàwákiri rẹ́, àwọn ẹ̀dà yìí náà á lọ: tan ìbáramu tàbí ṣe ìgbàsílẹ̀ ẹ̀dà kan lóṣooṣù kí o sì fi pamọ́ síbi tó ní ààbò. Bí ìfipamọ́-àṣírí bá wà ní títàn, pa kóòdù ìmúpadà mọ́ pẹ̀lú.",
+    "bkRemT": "Àsìkò láti ṣe ẹ̀dà ìpamọ́",
+    "bkRemP": "Àkọsílẹ̀ rẹ wà lórí ẹ̀rọ yìí nìkan, ẹ̀dà tó kẹ́yìn sì ti ju oṣù kan lọ. Bí fóònù bá sọnù tàbí tí a pa dátà aṣàwákiri rẹ́, àkọsílẹ̀ á lọ. Ṣe ìgbàsílẹ̀ ẹ̀dà kan kí o sì fi pamọ́ síbi tó ní ààbò (bí í-meèlì rẹ tàbí fódà ìkùukùu), tàbí tan ìbáramu nínú Ètò ìṣàmúlò → Àkọsílẹ̀ mi.",
+    "bkLater": "Rán mi létí lẹ́yìn ọ̀sẹ̀ kan",
+    "dlJson": "Ṣe ìgbàsílẹ̀ ẹ̀dà (JSON)"
 }

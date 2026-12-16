@@ -152,5 +152,12 @@
     "gtPark": "Si une pensée vous vient pendant la concentration, écrivez-la dans le champ sous le minuteur. La liste vous attend là pour la pause.",
     "gtLook": "Dans Réglages → Apparence, choisissez le thème, clair/sombre et vos couleurs. Dans Extras, vous pouvez activer le mouvement et l’éclat des thèmes.",
     "gtA11y": "Réglages → Accessibilité propose la taille du texte, une police facile à lire, plus d’interligne, un contraste élevé, moins de mouvement et le masquage des objectifs.",
-    "gtKeys": "Au clavier, Espace démarre ou arrête, B note une interruption, P va au champ des pensées. Vous pouvez les changer dans Extras."
+    "gtKeys": "Au clavier, Espace démarre ou arrête, B note une interruption, P va au champ des pensées. Vous pouvez les changer dans Extras.",
+    "gtSafeL": "Mes données sont-elles en sécurité ?",
+    "gtSafeD": "Où sont les sauvegardes, et si j’oublie un mot de passe",
+    "gtSafe": "Flowy fait chaque jour une sauvegarde sur cet appareil ; vous pouvez la restaurer dans Réglages → Mes données. Si le téléphone est perdu ou les données du navigateur effacées, ces sauvegardes disparaissent aussi : activez la synchronisation ou téléchargez une sauvegarde une fois par mois et gardez-la en lieu sûr. Si le chiffrement est activé, gardez aussi le code de récupération.",
+    "bkRemT": "C’est l’heure d’une sauvegarde",
+    "bkRemP": "Vos données ne sont que sur cet appareil et votre dernière sauvegarde date de plus d’un mois. Si le téléphone est perdu ou les données du navigateur effacées, elles disparaissent. Téléchargez une sauvegarde et gardez-la en lieu sûr (par exemple dans vos e-mails ou un dossier cloud), ou activez la synchronisation dans Réglages → Mes données.",
+    "bkLater": "Me le rappeler dans une semaine",
+    "dlJson": "Télécharger une sauvegarde (JSON)"
 }

@@ -152,5 +152,12 @@
     "gtPark": "Diqqət edərkən ağlınıza bir şey gəlsə, taymerin altındakı sahəyə yazın. Siyahı fasiləyə qədər orada gözləyir.",
     "gtLook": "Ayarlar → Görünüş bölməsində mövzu, açıq/tünd və öz rənglərinizi seçin. Əlavələrdə mövzuların hərəkətini və parıltısını aça bilərsiniz.",
     "gtA11y": "Ayarlar → Əlçatanlıq bölməsində yazı ölçüsü, asan oxunan şrift, geniş sətir aralığı, yüksək kontrast, hərəkəti azaltmaq və hədəfləri gizlətmək var.",
-    "gtKeys": "Klaviaturada Boşluq başladır və ya bitirir, B fasiləni qeyd edir, P fikirlər sahəsinə aparır. Əlavələrdə dəyişə bilərsiniz."
+    "gtKeys": "Klaviaturada Boşluq başladır və ya bitirir, B fasiləni qeyd edir, P fikirlər sahəsinə aparır. Əlavələrdə dəyişə bilərsiniz.",
+    "gtSafeL": "Qeydlərim təhlükəsizdirmi?",
+    "gtSafeD": "Ehtiyat nüsxələr haradadır, parolu unutsam nə olar",
+    "gtSafe": "Flowy hər gün bu cihazda ehtiyat nüsxə saxlayır; Ayarlar → Qeydlərim bölməsindən geri qaytara bilərsiniz. Telefon itsə və ya brauzer məlumatı silinsə, bu nüsxələr də gedir: sinxronizasiyanı açın və ya ayda bir dəfə ehtiyat nüsxə yükləyib təhlükəsiz yerdə saxlayın. Şifrələmə açıqdırsa, bərpa kodunu da saxlayın.",
+    "bkRemT": "Ehtiyat nüsxə vaxtıdır",
+    "bkRemP": "Qeydləriniz yalnız bu cihazdadır və son ehtiyat nüsxədən bir aydan çox keçib. Telefon itsə və ya brauzer məlumatı silinsə, qeydlər də gedir. Ehtiyat nüsxə yükləyib təhlükəsiz yerdə saxlayın (məsələn e-poçtunuzda və ya bulud qovluğunda) və ya Ayarlar → Qeydlərim bölməsində sinxronizasiyanı açın.",
+    "bkLater": "Bir həftə sonra xatırlat",
+    "dlJson": "Ehtiyat nüsxəni yüklə (JSON)"
 }

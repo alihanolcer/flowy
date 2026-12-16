@@ -2,6 +2,11 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16zh
+- Eşitleme hesabı için “Parolamı unuttum”: e-postaya sıfırlama bağlantısı gider, bağlantıya dokununca Flowy açılır ve yeni parola sorar. · “I forgot my password” for the sync account: a reset link goes to the email; tapping it opens Flowy, which asks for a new password.
+- Yedek hatırlatması: eşitleme kapalıysa, en az 5 oturum varsa ve 30 gündür yedek indirilmediyse Sayaç ekranının üstünde tek dokunuşla yedek indiren bir kutu çıkar. “Bir hafta sonra hatırlat” ile ertelenir. · Backup reminder: with sync off, at least 5 sessions and no backup saved for 30 days, a box at the top of the Timer offers a one-tap backup download. “Remind me in a week” snoozes it.
+- Rehbere “Kayıtlarım güvende mi?” konusu: yedeklerin nerede durduğu, neye karşı korumadığı, kurtarma kodu. 23 dilde. · A “Is my data safe?” guide topic: where backups are, what they don't protect against, the recovery code. In all 23 languages.
+
 ## 2026.12.16zg
 - Gökkuşağı temasından bulutlar kaldırıldı. · Clouds removed from the Rainbow theme.
 

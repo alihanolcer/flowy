@@ -151,5 +151,12 @@
     "gtPark": "Idan wani abu ya zo maka yayin mai da hankali, rubuta shi a akwatin da ke ƙarƙashin agogo. Jerin yana jiran ka a can har lokacin hutu.",
     "gtLook": "A Saituna → Kamanni zaɓi jigo, haske/duhu da launukanka. A Ƙari za ka iya kunna motsi da hasken jigogi.",
     "gtA11y": "Saituna → Samun dama yana da girman rubutu, rubutu mai sauƙin karantawa, faɗin tazara tsakanin layuka, babban bambanci, rage motsi da ɓoye buri.",
-    "gtKeys": "A madannai, Space yana farawa ko tsayawa, B yana rubuta katsewa, P yana kai ka akwatin tunani. Canza su a Ƙari."
+    "gtKeys": "A madannai, Space yana farawa ko tsayawa, B yana rubuta katsewa, P yana kai ka akwatin tunani. Canza su a Ƙari.",
+    "gtSafeL": "Bayanana suna lafiya?",
+    "gtSafeD": "Ina ajiyar madadin take, idan na manta kalmar sirri fa",
+    "gtSafe": "Flowy yana ajiye madadi a wannan na’urar kowace rana; za ka iya dawo da shi a Saituna → Bayanana. Idan waya ta ɓace ko aka goge bayanan burauza, waɗannan madadin ma za su tafi: kunna daidaitawa ko sauke madadi sau ɗaya a wata ka ajiye a wuri mai aminci. Idan ɓoyewa a kunne take, ajiye lambar dawowa ma.",
+    "bkRemT": "Lokacin ajiyar madadi ya yi",
+    "bkRemP": "Bayananka suna wannan na’urar kaɗai, kuma madadin ƙarshe ya wuce wata ɗaya. Idan waya ta ɓace ko aka goge bayanan burauza, bayanan za su tafi. Sauke madadi ka ajiye a wuri mai aminci (misali a imel ɗinka ko babban fayil na girgije), ko kunna daidaitawa a Saituna → Bayanana.",
+    "bkLater": "Tunatar da ni bayan mako ɗaya",
+    "dlJson": "Sauke madadi (JSON)"
 }

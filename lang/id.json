@@ -152,5 +152,12 @@
     "gtPark": "Kalau ada yang terlintas saat fokus, tulis di kolom di bawah pengatur waktu. Daftarnya menunggu di sana sampai istirahat.",
     "gtLook": "Di Pengaturan → Tampilan pilih tema, terang/gelap, dan warnamu sendiri. Di Ekstra kamu bisa menyalakan gerak dan kilau tema.",
     "gtA11y": "Pengaturan → Aksesibilitas punya ukuran teks, huruf yang mudah dibaca, jarak baris lebih lebar, kontras tinggi, kurangi gerak, dan sembunyikan target.",
-    "gtKeys": "Di keyboard, Spasi memulai atau mengakhiri, B mencatat gangguan, P membawa ke kolom pikiran. Ubah di Ekstra."
+    "gtKeys": "Di keyboard, Spasi memulai atau mengakhiri, B mencatat gangguan, P membawa ke kolom pikiran. Ubah di Ekstra.",
+    "gtSafeL": "Apakah dataku aman?",
+    "gtSafeD": "Di mana cadangan, dan kalau lupa kata sandi",
+    "gtSafe": "Flowy menyimpan cadangan di perangkat ini setiap hari; kamu bisa memulihkannya di Pengaturan → Dataku. Kalau ponsel hilang atau data peramban dihapus, cadangan itu ikut hilang: nyalakan sinkron atau unduh cadangan sebulan sekali dan simpan di tempat aman. Kalau enkripsi aktif, simpan juga kode pemulihan.",
+    "bkRemT": "Saatnya mencadangkan",
+    "bkRemP": "Datamu hanya ada di perangkat ini dan cadangan terakhir sudah lebih dari sebulan. Kalau ponsel hilang atau data peramban dihapus, datamu hilang. Unduh cadangan dan simpan di tempat aman (misalnya di email atau folder awan), atau nyalakan sinkron di Pengaturan → Dataku.",
+    "bkLater": "Ingatkan seminggu lagi",
+    "dlJson": "Unduh cadangan (JSON)"
 }

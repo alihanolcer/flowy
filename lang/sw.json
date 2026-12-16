@@ -151,5 +151,12 @@
     "gtPark": "Kitu kikikujia ukiwa umezingatia, kiandike kwenye kisanduku chini ya kipima muda. Orodha inasubiri hapo hadi mapumziko.",
     "gtLook": "Katika Mipangilio → Mwonekano chagua mandhari, mwanga/giza na rangi zako. Kwenye Ziada unaweza kuwasha mwendo na mng’ao wa mandhari.",
     "gtA11y": "Mipangilio → Ufikivu ina ukubwa wa maandishi, fonti rahisi kusoma, nafasi pana kati ya mistari, utofautishaji wa juu, kupunguza mwendo na kuficha malengo.",
-    "gtKeys": "Kwenye kibodi, Nafasi huanza au kumaliza, B hurekodi kukatizwa, P hukupeleka kwenye kisanduku cha mawazo. Badilisha kwenye Ziada."
+    "gtKeys": "Kwenye kibodi, Nafasi huanza au kumaliza, B hurekodi kukatizwa, P hukupeleka kwenye kisanduku cha mawazo. Badilisha kwenye Ziada.",
+    "gtSafeL": "Je, rekodi zangu ziko salama?",
+    "gtSafeD": "Nakala rudufu ziko wapi, na nikisahau nenosiri",
+    "gtSafe": "Flowy huhifadhi nakala kwenye kifaa hiki kila siku; unaweza kuirejesha kwenye Mipangilio → Rekodi zangu. Simu ikipotea au data ya kivinjari ikifutwa, nakala hizo nazo hupotea: washa usawazishaji au pakua nakala mara moja kwa mwezi na uiweke mahali salama. Usimbaji fiche ukiwa umewashwa, hifadhi pia msimbo wa kurejesha.",
+    "bkRemT": "Wakati wa kuhifadhi nakala",
+    "bkRemP": "Rekodi zako ziko kwenye kifaa hiki pekee na nakala ya mwisho ina zaidi ya mwezi. Simu ikipotea au data ya kivinjari ikifutwa, rekodi zinapotea. Pakua nakala na uiweke mahali salama (kwa mfano kwenye barua pepe au folda ya wingu), au washa usawazishaji kwenye Mipangilio → Rekodi zangu.",
+    "bkLater": "Nikumbushe baada ya wiki",
+    "dlJson": "Pakua nakala (JSON)"
 }

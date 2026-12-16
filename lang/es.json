@@ -152,5 +152,12 @@
     "gtPark": "Si algo le viene a la cabeza mientras se concentra, escríbalo en el campo bajo el temporizador. La lista se queda ahí para el descanso.",
     "gtLook": "En Ajustes → Apariencia elija tema, claro/oscuro y sus propios colores. En Extras puede activar el movimiento y el brillo de los temas.",
     "gtA11y": "En Ajustes → Accesibilidad hay tamaño de texto, una fuente fácil de leer, más interlineado, alto contraste, menos movimiento y ocultar metas.",
-    "gtKeys": "En el teclado, Espacio empieza o termina, B marca una interrupción y P lleva al campo de ideas. Puede cambiarlos en Extras."
+    "gtKeys": "En el teclado, Espacio empieza o termina, B marca una interrupción y P lleva al campo de ideas. Puede cambiarlos en Extras.",
+    "gtSafeL": "¿Están seguros mis datos?",
+    "gtSafeD": "Dónde están las copias y qué pasa si olvido una contraseña",
+    "gtSafe": "Flowy guarda cada día una copia en este dispositivo; puede recuperarla en Ajustes → Mis datos. Si pierde el móvil o borra los datos del navegador, esas copias también se van: active la sincronización o descargue una copia una vez al mes y guárdela en un lugar seguro. Si el cifrado está activado, guarde también el código de recuperación.",
+    "bkRemT": "Hora de hacer una copia",
+    "bkRemP": "Sus datos solo están en este dispositivo y su última copia tiene más de un mes. Si pierde el móvil o borra los datos del navegador, se pierden. Descargue una copia y guárdela en un lugar seguro (por ejemplo en su correo o en una carpeta en la nube), o active la sincronización en Ajustes → Mis datos.",
+    "bkLater": "Recordármelo en una semana",
+    "dlJson": "Descargar copia (JSON)"
 }

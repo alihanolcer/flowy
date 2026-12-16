@@ -151,5 +151,12 @@
     "gtPark": "Uma kukhona okufika engqondweni ngesikhathi ugxilile, kubhale ebhokisini elingaphansi kwesibali-sikhathi. Uhlu lukulindile lapho kuze kube yikhefu.",
     "gtLook": "KuZilungiselelo → Ukubukeka khetha itimu, ukukhanya/ubumnyama nemibala yakho. Kokwengeziwe ungavula ukunyakaza nokukhanya kwezitayela.",
     "gtA11y": "Izilungiselelo → Ukufinyeleleka kunosayizi wombhalo, ifonti elula ukuyifunda, isikhala esibanzi phakathi kwemigqa, ukugqama okuphezulu, ukunciphisa ukunyakaza nokufihla imigomo.",
-    "gtKeys": "Kukhibhodi, i-Space iqala noma iqede, u-B ubhala ukuphazamiseka, u-P ukuyisa ebhokisini lemicabango. Kushintshe kokwengeziwe."
+    "gtKeys": "Kukhibhodi, i-Space iqala noma iqede, u-B ubhala ukuphazamiseka, u-P ukuyisa ebhokisini lemicabango. Kushintshe kokwengeziwe.",
+    "gtSafeL": "Ingabe amarekhodi ami aphephile?",
+    "gtSafeD": "Lapho kugcinwa khona izipele, nokuthi kwenzekani uma ngikhohlwa iphasiwedi",
+    "gtSafe": "I-Flowy igcina isipele kule divayisi nsuku zonke; ungayibuyisa kuZilungiselelo → Amarekhodi ami. Uma ifoni ilahleka noma idatha yesiphequluli isuswa, lezi zipele nazo ziyahamba: vula ukuvumelanisa noma udawunilode isipele kanye ngenyanga usigcine endaweni ephephile. Uma ukubethela kuvuliwe, gcina nekhodi yokubuyisa.",
+    "bkRemT": "Isikhathi sesipele",
+    "bkRemP": "Amarekhodi akho akule divayisi kuphela, futhi isipele sokugcina sesidlule inyanga. Uma ifoni ilahleka noma idatha yesiphequluli isuswa, amarekhodi ayahamba. Dawunilode isipele usigcine endaweni ephephile (isibonelo ku-imeyili yakho noma kufolda yefu), noma uvule ukuvumelanisa kuZilungiselelo → Amarekhodi ami.",
+    "bkLater": "Ngikhumbuze ngemuva kwesonto",
+    "dlJson": "Dawunilode isipele (JSON)"
 }

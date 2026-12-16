@@ -152,5 +152,12 @@
     "gtPark": "Heke di dema balkişandinê de tiştek bê bîra we, wê di qada binê demjimêrê de binivîsin. Lîste heta bêhnvedanê li wir dimîne.",
     "gtLook": "Di Mîheng → Xuyang de tema, ronî/tarî û rengên xwe hilbijêrin. Di Zêde de hûn dikarin tevger û biriqîna temayan vekin.",
     "gtA11y": "Di Mîheng → Gihîştinbarî de mezinahiya nivîsê, tîpeke hêsan-xwendin, valahiya rêzan a firehtir, kontrasta bilind, kêmkirina tevgerê û veşartina armancan hene.",
-    "gtKeys": "Li ser klavyeyê Valahî dest pê dike an diqedîne, B navberkirinê tomar dike, P dibe qada ramanan. Di Zêde de biguherînin."
+    "gtKeys": "Li ser klavyeyê Valahî dest pê dike an diqedîne, B navberkirinê tomar dike, P dibe qada ramanan. Di Zêde de biguherînin.",
+    "gtSafeL": "Tomarên min ewle ne?",
+    "gtSafeD": "Paşekeft li ku ne, û heke şîfre ji bîr bibe",
+    "gtSafe": "Flowy her roj li ser vê amûrê paşekeftekê digire; hûn dikarin wê di Mîheng → Tomarên min de vegerînin. Heke telefon winda bibe an daneyên gerokê bên jêbirin, ev paşekeft jî diçin: hevdemkirinê vekin an mehê carekê paşekeftekê daxînin û li cihekî ewle bihêlin. Heke şîfrekirin vekirî ye, koda vegerandinê jî biparêzin.",
+    "bkRemT": "Dema paşekeftê ye",
+    "bkRemP": "Tomarên we tenê li ser vê amûrê ne û paşekefta dawî ji mehekê kevntir e. Heke telefon winda bibe an daneyên gerokê bên jêbirin, tomar jî diçin. Paşekeftekê daxînin û li cihekî ewle bihêlin (wek e-nameya xwe an peldankeke ewrî), an di Mîheng → Tomarên min de hevdemkirinê vekin.",
+    "bkLater": "Piştî hefteyekê bîne bîra min",
+    "dlJson": "Paşekeftê daxîne (JSON)"
 }

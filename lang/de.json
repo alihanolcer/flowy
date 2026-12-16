@@ -152,5 +152,12 @@
     "gtPark": "Fällt Ihnen beim Fokussieren etwas ein, schreiben Sie es in das Feld unter dem Timer. Die Liste sammelt sich dort für Ihre Pause.",
     "gtLook": "Unter Einstellungen → Aussehen wählen Sie Design, hell/dunkel und eigene Farben. Unter Extras können Sie bewegte Designs und Leuchten einschalten.",
     "gtA11y": "Unter Einstellungen → Barrierefreiheit gibt es Textgröße, eine leicht lesbare Schrift, mehr Zeilenabstand, hohen Kontrast, weniger Bewegung und das Ausblenden von Zielen.",
-    "gtKeys": "Auf der Tastatur startet oder stoppt die Leertaste, B markiert eine Unterbrechung, P springt zum Feld für Einfälle. Ändern können Sie das unter Extras."
+    "gtKeys": "Auf der Tastatur startet oder stoppt die Leertaste, B markiert eine Unterbrechung, P springt zum Feld für Einfälle. Ändern können Sie das unter Extras.",
+    "gtSafeL": "Sind meine Daten sicher?",
+    "gtSafeD": "Wo Sicherungen liegen und was bei vergessenem Passwort passiert",
+    "gtSafe": "Flowy sichert Ihre Daten jeden Tag automatisch auf diesem Gerät; unter Einstellungen → Meine Daten können Sie sie zurückholen. Geht das Handy verloren oder werden die Browserdaten gelöscht, sind diese Sicherungen auch weg: Schalten Sie den Sync ein oder laden Sie einmal im Monat eine Sicherung herunter und legen Sie sie an einen sicheren Ort. Ist die Verschlüsselung an, bewahren Sie auch den Wiederherstellungscode auf.",
+    "bkRemT": "Zeit für eine Sicherung",
+    "bkRemP": "Ihre Daten sind nur auf diesem Gerät, und die letzte Sicherung ist über einen Monat alt. Geht das Handy verloren oder werden die Browserdaten gelöscht, sind die Daten weg. Laden Sie eine Sicherung herunter und legen Sie sie an einen sicheren Ort (zum Beispiel in Ihre E-Mail oder einen Cloud-Ordner), oder schalten Sie unter Einstellungen → Meine Daten den Sync ein.",
+    "bkLater": "In einer Woche erinnern",
+    "dlJson": "Sicherung herunterladen (JSON)"
 }

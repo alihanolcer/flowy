@@ -151,5 +151,12 @@
     "gtPark": "Haddii wax kuu soo dhacaan marka aad diirad saarayso, ku qor sanduuqa ka hooseeya saacad-tiriska. Liisku halkaas ayuu sugayaa ilaa nasashada.",
     "gtLook": "Dejinta → Muuqaal ka dooro mawduuc, iftiin/mugdi iyo midabadaada. Dheeri waxaad ka daari kartaa dhaqdhaqaaqa iyo dhalaalka mawduucyada.",
     "gtA11y": "Dejinta → Helitaan waxaa ku jira cabbirka qoraalka, far sahlan in la akhriyo, kala fogaansho ballaaran oo xariiqyada ah, iswaafaqid sare, dhaqdhaqaaq yar iyo qarinta hadafyada.",
-    "gtKeys": "Kiiboodhka, Space wuu bilaabaa ama joojiyaa, B wuxuu diiwaangeliyaa kala go’, P wuxuu kuu geeyaa sanduuqa fikradaha. Ka beddel Dheeri."
+    "gtKeys": "Kiiboodhka, Space wuu bilaabaa ama joojiyaa, B wuxuu diiwaangeliyaa kala go’, P wuxuu kuu geeyaa sanduuqa fikradaha. Ka beddel Dheeri.",
+    "gtSafeL": "Xogtaydu ma badbaadsan tahay?",
+    "gtSafeD": "Halka kaydku yaal, iyo haddii aan furaha sirta illoobo",
+    "gtSafe": "Flowy maalin kasta wuxuu kayd ku sameeyaa qalabkan; waxaad ka soo celin kartaa Dejinta → Diiwaannadayda. Haddii taleefanku lumo ama xogta biraawsarka la tirtiro, kaydadkaasina way baxayaan: daar isku waafajinta ama bishiiba mar soo deji kayd oo meel ammaan ah dhig. Haddii sir-qarintu daaran tahay, kaydi koodka soo celinta sidoo kale.",
+    "bkRemT": "Waa waqtigii kaydka",
+    "bkRemP": "Xogtaadu waxay ku jirtaa qalabkan oo keliya, kaydkii ugu dambeeyayna wuxuu dhaafay bil. Haddii taleefanku lumo ama xogta biraawsarka la tirtiro, xogtu way baxaysaa. Soo deji kayd oo meel ammaan ah dhig (tusaale ahaan iimaylkaaga ama gal daruur), ama ka daar isku waafajinta Dejinta → Diiwaannadayda.",
+    "bkLater": "I xusuusi toddobaad kadib",
+    "dlJson": "Soo deji kaydka (JSON)"
 }

@@ -151,5 +151,12 @@
     "gtPark": "Se algo vier à cabeça enquanto você se concentra, escreva no campo abaixo do cronômetro. A lista fica ali para a pausa.",
     "gtLook": "Em Configurações → Aparência escolha tema, claro/escuro e suas cores. Em Extras você pode ligar o movimento e o brilho dos temas.",
     "gtA11y": "Configurações → Acessibilidade tem tamanho do texto, uma fonte fácil de ler, mais espaço entre linhas, alto contraste, menos movimento e ocultar metas.",
-    "gtKeys": "No teclado, Espaço começa ou termina, B marca uma interrupção e P leva ao campo de ideias. Você pode mudar isso em Extras."
+    "gtKeys": "No teclado, Espaço começa ou termina, B marca uma interrupção e P leva ao campo de ideias. Você pode mudar isso em Extras.",
+    "gtSafeL": "Meus dados estão seguros?",
+    "gtSafeD": "Onde ficam os backups e se eu esquecer uma senha",
+    "gtSafe": "O Flowy faz um backup neste dispositivo todo dia; você pode restaurá-lo em Configurações → Meus dados. Se o celular se perder ou os dados do navegador forem apagados, esses backups somem também: ative a sincronização ou baixe um backup uma vez por mês e guarde em lugar seguro. Se a criptografia estiver ativa, guarde também o código de recuperação.",
+    "bkRemT": "Hora de fazer um backup",
+    "bkRemP": "Seus dados estão só neste dispositivo e o último backup tem mais de um mês. Se o celular se perder ou os dados do navegador forem apagados, os dados somem. Baixe um backup e guarde em lugar seguro (por exemplo no seu e-mail ou numa pasta na nuvem), ou ative a sincronização em Configurações → Meus dados.",
+    "bkLater": "Lembrar daqui a uma semana",
+    "dlJson": "Baixar backup (JSON)"
 }
