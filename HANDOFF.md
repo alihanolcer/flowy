@@ -257,3 +257,26 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - P1-7: Tema süslemeleri panel dışındaki metinlerin okunmasını zorlaştırıyor.
 - P2-16: Kaynağı modüllere bölüp tek dosyaya birleştiren bir build adımı (`build.mjs`).
 - P2-18: Playwright testleri ve CI.
+
+## Güncelleme: 16 Aralık, üçüncü tur (öbür hesap, Opus)
+
+**Önceki turun soruları cevaplandı ve uygulandı (commit cd4959a):** eski otomatik sunucu yolu kaldırıldı, "Bulaşık dağı" kaldı, adlar "Sonra bakarız" ve "Beraber çalış" oldu, sekme "Ölçer" olarak kaldı.
+
+**Bu turda biten, "Sonnet için" listesinin tamamı ve sürüm 2026.12.16s:**
+- P1-15: Ayarlar → Molalar → "Blok bitince → Odak puanını sor" (`S.settings.askRate`, varsayılan açık).
+- P1-14: Bildirimler bölümünde telefonda gecikme cümlesi (`notifDelay`).
+- P1-11: `pct()` ile yüzdeler (TR "%25", EN "25%"). Dil değişince adı değişmemiş varsayılan görevler yeni dile geçiyor (`defNames()`, `renameDefaults()`).
+- P1-10: %150 yazıda halka (`--z` ile `calc(82vw / var(--z))`) ve telefonda üst menü tek satır.
+- P1-12: Halkanın altında ve `aria-label`'ında ne gösterdiği yazıyor (`ringCap()`).
+- P2-20: favicon, `meta description`, OG/Twitter etiketleri ve `og-image.png`; yedek adları `flowy-yedek-…` / `flowy-kayitlar-…`; tanıtım diyaloğunda `aria-labelledby`; noktalar yalnızca 4 soru adımında.
+- Ek: "Mola bitti" bandının kontrastı düzeltildi (axe hatasıydı, eskiden de vardı). İngilizcede kalan "park" ifadeleri "Later" oldu.
+- P2-19 AI-GUIDE.md, P2-22 CHANGELOG.md, P2-23 README başı (özet + `docs/` ekran görüntüleri), issue şablonları "siz".
+- `tests/regression.py`: Playwright + axe duman testleri (20 kontrol, hepsi geçti). Nasıl çalıştırılacağı `tests/README.md`'de. Artık test betikleri kaybolmuyor.
+
+**Sıradakiler (daha büyük işler):**
+1. P2-18: `tests/regression.py`'yi GitHub Actions'ta her push/PR'da çalıştır.
+2. P1-7: Tema süslemeleri panel dışındaki metinlerin (ipucu satırı, halka açıklaması, Ölçer başlıkları) okunmasını zorlaştırıyor.
+3. P1-9: Ayarlar'a arama kutusu ve "Gelişmiş" gruplaması.
+4. P2-16: Kaynağı modüllere bölüp tek dosyaya birleştiren `build.mjs` (önce Alihan'a sor, büyük değişiklik).
+5. P2-21: `versions/` klasörü büyüyor (her sürüm ~370 KB). Etiket push'u engelli olduğu için Releases şimdilik zor; Alihan'la konuş.
+6. Telefonda Almanca gibi uzun dillerde üst menü yazıları "…" ile kısalıyor (tek satır uğruna). Alihan şimdilik yalnız simgeli menü istemiyor. İleride örnek olarak gösterilebilir, ama sormadan yapma.
