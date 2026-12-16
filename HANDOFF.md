@@ -359,3 +359,5 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - `tests/regression.py` 20/20.
 
 **Sıradakiler:** `build.mjs` (P2-16, önce sor), `versions/` büyümesi (P2-21, konuş), `gunayQ`/`ejderQ` çevirisi, zor dillerin (am, ha, so, yo, zu, ku, ckb, hy) anadili konuşan biri tarafından kontrolü.
+
+- 2026.12.16za: Ayarlar/Ekstra bölümleri varsayılan kapalı (Alihan: "şu anlık gizli olsun"). `SEC_OPEN`'da yalnız Ölçer bölümleri kaldı. Üstteki simgeye basınca bölüm açılıyor. `.fb` 48 px. **Sorulacak:** hangi bölümler varsayılan açık olsun (öneri: Molalar ve Görünüm).

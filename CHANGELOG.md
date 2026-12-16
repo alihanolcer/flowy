@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16za
+- Ayarlar ve Ekstra'daki bölümler kapalı başlar. Başlığa ya da üstteki simgeye dokununca açılır, açık kalanı Flowy hatırlar. Aç/kapat düğmesi büyüdü (48 px). · Sections in Settings and Extras start closed. Tap the heading or the icon at the top to open one; Flowy remembers what you left open. The open/close button is bigger (48 px).
+
 ## 2026.12.16z
 
 **Temalar · Themes**
