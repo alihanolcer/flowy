@@ -6,7 +6,7 @@
 
 ## 1. What Flowy is
 
-A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, CSS and vanilla JavaScript. There are no build steps, no frameworks and no external libraries. It counts **up**, suggests a break proportional to the focus time, tracks daily and weekly minute targets per task, and keeps a log.
+A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is the embedded font). It contains plain HTML, CSS and vanilla JavaScript. There are no build steps, no frameworks and no external libraries. It counts **up**, suggests a break proportional to the focus time, tracks daily and weekly minute targets per task, and keeps a log.
 
 ## 2. Ground rules (please follow)
 
@@ -25,7 +25,7 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 | Top `<!-- ... -->` | License header (keep) |
 | `manifest.webmanifest`, `sw.js`, icons | Install-to-home-screen and offline cache for the hosted copy (GitHub Pages). Bump the cache name in `sw.js` when you change file names. |
 | `<style>` | All CSS. Themes are `html[data-skin=...]` blocks with variables: `--bg`, `--card`, `--ink`, `--acc`, `--sup`, `--line`, `--deco`. Colors use `light-dark(light, dark)`. |
-| `<header>` / `<nav>` | Logo and the 5 tabs: Sayaç (Timer, `#simdi`), Plan, İlerleme (Progress, `#kayit`), Ekstra (Extras, `#ekstra`), Ayarlar (Settings, `#ayar`). Hash names are kept from older versions. |
+| `<header>` / `<nav>` | Logo and the 5 tabs: Sayaç (Timer, `#simdi`), Plan, Ölçer (Progress, `#kayit`), Ekstra (Extras, `#ekstra`), Ayarlar (Settings, `#ayar`). Hash names are kept from older versions. |
 | `#v-simdi` | Timer screen: big ring, start/stop, task picker, "park" field, today panel |
 | `#v-plan` | Today's plan (per-task minute targets for today) |
 | `#v-duzen` | Week layout (same Plan tab, "Hafta" toggle): weekday template, donut chart, courses with ECTS |
@@ -38,12 +38,12 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 | `/* look */` | Theme decorations `DECO`, theme list `SKINS`, `applySkin()`, custom-color theme |
 | `/* views */` | `render*()` functions for each screen, `barHTML()` for progress bars |
 | `/* phone */`, `/* mac app */` | iPhone Shortcut helper, desktop app hooks (only active inside Claude) |
-| `/* independent sync (Supabase) */` | Used outside Claude. `SB_URL` / `SB_KEY` point to the author's Supabase project. **If you fork Flowy, replace them with your own project** (table `flowy_docs`, SQL in `SUPABASE.md`). `sbDb()` mimics the small database interface the sync code expects. |
+| `/* independent sync (Supabase) */` | Used outside Claude. There is no shared server and no built-in server address: `SB_URL` / `SB_KEY` come only from what the person enters (stored in `localStorage` as `flowy.sbcfg`) or from a device link that carries their own server. Never add a default server, never ask for a secret / service_role key (table `flowy_docs`, SQL in `SUPABASE.md`). `sbDb()` mimics the small database interface the sync code expects. |
 | `/* e2e */`, `/* sync */` | Optional end-to-end encryption (AES-GCM, key from a passphrase via PBKDF2) and the sync logic. Works with Claude's database or with Supabase. |
 | `/* export / import */` | JSON/CSV backup and import |
 | `report()`, `repOpt()` | Customizable report (sections, task filter, txt / Markdown / CSV), options in `S.settings.rep` |
-| `/* layout */` | `LAY` registry: show/hide/reorder tabs and blocks (`S.settings.layout`). `ADV` list: items hidden unless "Advanced settings" is on (`S.settings.adv`) |
-| `/* events */` | One delegated click handler: buttons use `data-act="name"` and are handled in a long `if / else if` chain |
+| `/* layout */` | `LAY` registry: show/hide/reorder tabs and blocks (`S.settings.layout`). `ADV` list: items that can be hidden with "Advanced settings" (`S.settings.adv`; `fix()` currently turns it on for everyone) |
+| `/* events */` | One delegated click handler: buttons use `data-act="name"` and are handled in a long `if / else if` chain. Some functions (`startRun`, `stopRun`, `pauseRun`) are wrapped later by the room code: search for `startRun=(f=>` before changing them |
 
 ## 4. How to do common changes
 
@@ -66,11 +66,11 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 ```js
 {
   tasks:    [{ id, name, target, color, off, course?, ects?, cls?: {weekday: minutes}, expH? }],
-  settings: { rule, ratio, manual, longMode, longMin, askStep, wake, skin, lang, mode, workdays: [1..5], custom: {...}, sig: {...} },
+  settings: { rule, ratio, manual, longMode, longMin, askStep, askRate, wake, skin, lang, mode, workdays: [1..5], custom: {...}, sig: {...} },
   plans:    { 'YYYY-MM-DD': { taskId: minutes } },        // today's overrides
   week:     { start, end, lunch, admin, days: { 1..7: { p: {taskId: min}, e: {taskId: min} } } }, // p = daytime, e = evening
   sessions: [{ id, task, start, end, focus, ints: [...], rating, note, did, next, step, adj?, manual? }], // times in ms
-  parked:   [ ... ],  run: {...}|null,  brk: {...}|null,  updated, liveAt
+  parked:   [ ... ],  run: {...}|null,  brk: {...}|null,  updated, liveAt, wAt   // wAt: time of the last local write, used to merge tabs
 }
 ```
 
@@ -84,6 +84,11 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 - **Safety net**: `snap()` writes a daily snapshot to IndexedDB (`flowy` → `snaps`, last 14 days). Restoring goes through `importJson()`, which only adds and never deletes. If `localStorage` can't be parsed, the raw text is kept under `akis.broken.<time>` and the newest snapshot is loaded.
 - **Updates**: `APP_VER` in `index.html` and `version.json` in the repo. `sw.js` serves from its cache and only refreshes when the page sends `update`. Each release also goes into `versions/<APP_VER>.html`.
 - **Needs and feelings** (`NV`): optional; stored on a session as `nvc: {need, feel, met, unmet, why}`.
+- **Several tabs**: a `storage` event listener calls `tabMerge()`. Sessions are merged by `id`, and for the running block the newer `liveAt` wins. Never write `S` to `localStorage` outside `save()`.
+- **Default task names**: `defNames()` / `renameDefaults()` switch untouched default task names (ids `t0`…`t4`, or setup names from `obN_*`) when the language changes. Renamed tasks are never touched.
+- **Numbers**: use `pct(x)` for percentages (it writes "%25" in Turkish, "25%" in English), `fmtHM()` for durations, `nf1()` for one decimal.
+- **Ring**: `ringCap(kind, percent)` writes the line under the ring and the ring's `aria-label` (`goal`, `hour`, `brk`, `none`).
+- **Release steps**: change `APP_VER` and `version.json` once at the end, copy `index.html` to `versions/<APP_VER>.html`, add a section to `CHANGELOG.md`. Group many commits into one release.
 
 ## 6. Compatibility and size
 
@@ -98,3 +103,5 @@ A single-file study timer (`index.html`, about 125 KB). It contains plain HTML, 
 - Turn on a few accessibility settings and check that nothing overlaps at 150% text size.
 - Reload the page: data should still be there.
 - Try both light and dark mode.
+- Open it in two tabs, start a block in one and press +5 in the other, reload both: both changes should stay.
+- Phone width (390 px) with a very long task name and at 150% text size: nothing should be wider than the screen.

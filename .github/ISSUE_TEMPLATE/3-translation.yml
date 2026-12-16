@@ -1,5 +1,5 @@
 name: Çeviri · Translation
-description: Bir çeviriyi düzelt ya da yeni bir dil ekle · Fix a translation or add a language
+description: Bir çeviriyi düzeltin ya da yeni bir dil ekleyin · Fix a translation or add a language
 labels: [translation]
 body:
   - type: input
@@ -11,4 +11,4 @@ body:
   - type: textarea
     attributes:
       label: Ne değişmeli? · What should change?
-      description: "Yanlış metin → doğrusu. Ya da yeni dil dosyasını buraya ekle. · Wrong text → right text. Or attach a new language file."
+      description: "Yanlış metin → doğrusu. Ya da yeni dil dosyasını buraya ekleyin. · Wrong text → right text. Or attach a new language file."

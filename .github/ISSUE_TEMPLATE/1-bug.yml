@@ -1,5 +1,5 @@
 name: Hata · Bug
-description: Bir şey beklediğin gibi çalışmadı · Something didn't work as you expected
+description: Bir şey beklediğiniz gibi çalışmadı · Something didn't work as you expected
 labels: [bug]
 body:
   - type: textarea
@@ -9,7 +9,7 @@ body:
       required: true
   - type: textarea
     attributes:
-      label: Ne olmasını bekliyordun? · What did you expect?
+      label: Ne olmasını bekliyordunuz? · What did you expect?
   - type: input
     attributes:
       label: Cihaz ve tarayıcı · Device and browser

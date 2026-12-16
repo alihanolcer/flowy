@@ -1,8 +1,16 @@
 # Flowy
 
-[Türkçe](#türkçe) · [English](#english)
+**İleri sayan, ücretsiz ve açık kaynak bir odak sayacı.** Molayı ne kadar çalıştığınıza göre önerir. Reklam yok, takip yok, hesap gerekmez. Kayıtlarınız cihazınızda kalır.
+**A free, open source focus timer that counts up.** It suggests a break based on how long you worked. No ads, no tracking, no account. Your data stays on your device.
 
-https://alihanolcer.github.io/flowy/
+👉 **https://alihanolcer.github.io/flowy/** · tarayıcıda açın, isterseniz uygulama olarak kurun · open it in a browser, install it as an app if you like
+
+<p>
+<img src="docs/screenshot-desktop.png" alt="Flowy'nin sayaç ekranı: 37 dakikadır süren bir blok ve bugünün görev listesi · Flowy's timer screen: a block running for 37 minutes and today's task list" width="640">
+<img src="docs/screenshot-phone.png" alt="Telefonda koyu temada Ölçer: bu haftanın özeti · Progress on a phone in dark mode: this week's summary" width="200">
+</p>
+
+[Türkçe](#türkçe) · [English](#english) · [Değişiklikler · Changelog](CHANGELOG.md)
 
 ---
 

@@ -1,0 +1,44 @@
+# Değişiklikler · Changelog
+
+Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
+
+## 2026.12.16s
+
+**Düzeltmeler · Fixes**
+- Flowy iki sekmede açıkken bir sekmedeki değişiklik öbüründekini silebiliyordu. Artık sekmeler birbirinin değişikliğini alıp birleştiriyor. · With Flowy open in two tabs, a change in one could wipe out the other. Tabs now merge each other's changes.
+- Uzun görev adları telefonda görev seçicisini taşırmıyor. Görev adları en fazla 80 karakter. · Long task names no longer overflow the task picker on phones. Task names are limited to 80 characters.
+- %150 yazı boyutunda telefonda sayaç halkası ekrandan taşmıyor, üst menü tek satırda kalıyor. · At 150% text size the timer ring fits on phones and the top menu stays on one row.
+
+**Daha dürüst bilgi · More honest information**
+- "Neden böyle?" kartları düzeltildi: Smits ve ark. (2025) kademeleri doğru yazıldı (15 dk kademesi Flowy'nin eklemesi olarak işaretli), Göksu ve ark. (2026)'nın yöntemi düzeltildi, Biwer ve ark. (2023) karşıt kanıt olarak eklendi, etki büyüklükleri ve DOI bağlantıları geldi. "Önerilen" yerine "varsayılan" yazıyor. · "Why it works this way" cards corrected: the Smits et al. (2025) steps are right (the 15-minute step is marked as Flowy's addition), the Göksu et al. (2026) design is fixed, Biwer et al. (2023) added as counter-evidence, effect sizes and DOI links added. "Recommended" now reads "default".
+- Kurulumdaki saat dağılımı metni gerçekte ne olduğunu söylüyor. · The setup text now says how hours are really split.
+- Bildirimler bölümünde: telefonda Flowy ekranda değilken mola sonu uyarısı gecikebilir. · Notifications section: on phones the end-of-break alert can be late when Flowy isn't on screen.
+- Eski, yazarın sunucusuna otomatik bağlanma yolu kaldırıldı. Kodda başka birinin sunucusuna giden otomatik bir yol yok. · The old automatic link to the author's server is gone. No automatic path to anyone else's server is left in the code.
+
+**Yeni · New**
+- Bitir'den sonra önerilen mola ve "Molaya başla" en üstte. · After Finish, the suggested break and "Start break" come first.
+- Halkanın altında ne gösterdiği yazıyor (hedefe göre, saat başı ya da molanın kalanı). Ekran okuyucular da duyar. · Under the ring it says what it shows (toward the target, the hour, or the break left). Screen readers hear it too.
+- Ayarlar → Molalar → "Odak puanını sor" ile blok sonundaki 1–5 puanı kapatabilirsiniz. · Settings → Breaks → "Ask for a focus rating" turns off the 1–5 rating after a block.
+- Plan: daha açık haftalık toplamlar, beklenen süre çizgisi ve "Planı tamamla", açıklamalı ders kartları, var olan bir görevi ders yapma. · Plan: clearer weekly totals, an expected-time line and "Fill the plan", course cards with a plain explanation, turning an existing task into a course.
+- Ölçer: Dersler bloğu, son 12 hafta ve ay takvimi (kıyas cümlesi yok), telefonda daha geniş grafik sütunları. · Progress: a Courses block, the last 12 weeks and a month calendar (no comparisons), wider chart columns on phones.
+- Aynı şeyin tek adı var: "Sonra bakarız", "Beraber çalış". · One name per thing: "Later list", "Study together".
+- Dil değişince adını hiç değiştirmediğiniz varsayılan görevler de o dile geçer. Yüzdeler dile göre yazılır (%25 · 25%). · Default tasks you never renamed follow the language. Percentages follow the language (%25 · 25%).
+- Yedek dosyalarının adı `flowy-yedek-…` ve `flowy-kayitlar-…`. Eski adlı yedekler de içe alınır. · Backup files are named `flowy-yedek-…` and `flowy-kayitlar-…`. Old backups still import.
+- Bağlantı paylaşılınca önizleme görseli çıkar, sekmede simge görünür. · Shared links show a preview image, and the tab shows an icon.
+
+## 2026.12.16n – 2026.12.16r
+- Tek parça tema çizimi (bilgisayarda tam ekran, telefonda altta), telefonda kaydırırken sabit kalıyor. · One-piece theme art (full screen on computers, at the bottom on phones), steady while scrolling.
+- Ölçer'de simgeli, açılır kapanır başlıklar. Bölümlerin açık/kapalı hali hatırlanıyor. · Progress has icon headings that fold. Open/closed sections are remembered.
+- Kurulumda ana ekran blokları ve okuma kolaylığı adımı. · Setup asks which blocks go on the main screen and about easier reading.
+- Son 14 gün sütunları, dokununca o günün süresi ve planı. · Last 14 days as columns; tap for that day's time and plan.
+- Bloklar ve Düzen birleşti. Ayarlar ve Ekstra kullanım sırasına göre dizildi. · Blocks and Layout merged. Settings and Extras ordered by use.
+
+## 2026.12.16 – 2026.12.16m
+- Değiştirilebilir kısayollar, şifreleme için kurtarma kodu ve parola değiştirme, bir bağlantıyla başka cihaz bağlama. · Changeable shortcuts, recovery code and passphrase change for encryption, connecting another device with a link.
+- İsteğe bağlı hareketli ve parıltılı temalar ("Görsel kokoşluk"), daha zengin Bilim ve Büyü temaları. · Optional moving and glowing themes ("Eye candy"), richer Science and Magic themes.
+- "Neden böyle?" kanıt kartları. · "Why it works this way" evidence cards.
+
+## 15 Aralık 2026 · December 15, 2026
+- İlk açık kaynak sürümler: ileri sayan sayaç, Flowtime tarzı molalar, görevler, plan, Ölçer, raporlar. · First open source versions: count-up timer, Flowtime-style breaks, tasks, plan, Progress, reports.
+- Ortak sunucu yok: isteyen kendi Supabase sunucusunu kurar, uçtan uca şifreleme isteğe bağlı. · No shared server: anyone who wants sync sets up their own Supabase server; end-to-end encryption is optional.
+- Beraber çalışma odaları, günlük yedekler, sormadan güncellenmeme, 23 dil, erişilebilirlik ayarları, temalar. · Study-together rooms, daily backups, ask-first updates, 23 languages, accessibility settings, themes.
