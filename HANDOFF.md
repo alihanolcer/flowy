@@ -369,3 +369,15 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - 2026.12.16zd: `inst_*` sade dille yeniden yazıldı. **Alihan'ın kuralı:** kullanıcıya giden adımlar çok bilmeyen biri için yazılsın, düğmeler yeri ve görünüşüyle anlatılsın (AI-GUIDE kural 6). DMG Mac uygulaması konuşuldu, Alihan "sonra bakalım" dedi (öneri: WKWebView sarmalayıcı, GitHub Actions macOS'ta DMG, imzasız; bildirim için köprü gerekir).
 
 - 2026.12.16zh: `sbForgot()` (Supabase `/auth/v1/recover`, `redirect_to` = site), `sbFromLink()` `type=recovery` görünce `sbNewPw()` diyaloğu (`PUT /auth/v1/user`). Kendi sunucusunu kuran kişi Supabase'te Site URL'yi ve izinli yönlendirmeleri ayarlamış olmalı (SUPABASE.md). Yedek hatırlatması `bkRem()`, `S.settings.bkAt` (Yedek indir/kopyala günceller), `bkSnooze`. Rehber konusu `safe`. Test: gerçek bir Supabase e-postasıyla uçtan uca denenmedi, ağ taklit edilerek denendi.
+
+## Güncelleme: 16 Aralık, dokuzuncu tur (sürüm 2026.12.16zi, güvenlik + görev kartları)
+
+- **Güvenlik taraması yapıldı.** Kapananlar: oda XSS'i (`roomRecv` artık alanları tek tek süzüyor; `#oda=` linki başka sunucuya katılmadan önce soruyor: `RJ`), anahtar `localStorage`'dan IndexedDB'ye (`flowy-key` → `k` → `key`, extractable:false; `storedKey()` eski `akis.key`'i bir kez taşır), parola değiştirme/yeni kod için `fullKey()` şu anki parolayı ister, `sb-out` anahtarı unutur (`forgetKey()`), PBKDF2 `KIT=600000` (kilitte `it` alanı; yoksa 310000; `unlock()` yükseltir), `<meta>` CSP (connect-src yalnızca `*.supabase.co`), `wzCheck` + `sbOpenCheck()` yeni kayıtlar açıksa uyarır, `uid()` artık zaman taşımıyor.
+- **Bilerek yapılmayanlar:** AES-GCM'e AAD eklenmedi, çünkü güncellenmemiş cihazlar yeni kayıtları açamazdı. Sunucu kişinin kendisinin olduğu için risk düşük. `updated` / `at` alanları şifreliyken de açık kalıyor.
+- **Dikkat:** CSP yeni bir dış adres eklenirse (ör. yeni bir API) `connect-src`'ye de eklenmeli. Kilit 600.000 tura yükseltildikten sonra eski sürümdeki bir cihaz parolayı yazmak zorunda kalırsa açamaz; önce güncellemesi gerekir.
+- **Görev kartları:** `#tcards`, `renderCards()`, `cardOrder()` (sabit → bugün hedefi olan → kalan). Görevde `pin` ve `hideNow`. Düzenleme modu `TCE`, gizlenenleri göster `TCH`. Sıra `S.tasks` dizisinin sırası (`tcOrder()`), her yerde geçerli. Eski `<select id="task">` gizli duruyor ve hâlâ seçili görevin kaynağı.
+- **Plan → Hafta:** `data-act="wall"` seçili günün dakikalarını bütün çalışma günlerine kopyalar, geri alınabilir.
+- **Saniye:** `S.settings.secs`, `fmtHM()` sonuna saniye ekler. Anahtar İnanılmaz detaylı ayarlar'ın başında.
+- **Çeviri eksik:** yeni metinler (`tc*`, `wAll*`, `secs*`, `secU`, `rmAsk*`, `npCur*`, `rcNewGo`, `wzC4`, `sbOpenW`) yalnızca Türkçe ve İngilizce. Diğer diller İngilizceye düşüyor: `node tools/l10n.mjs todo <kodlar>`.
+- **Bilinen, eskiden kalma test hatası:** `tests/regression.py` telefonda `#ayar` için `target-size` (Molalar → `input[name=rule][value=ratio]`). 2026.12.16zh'de de var.
+- **Sırada:** Alihan bilimsel araştırma istedi (odak, motivasyon, sayaçlar, planlama, en iyi araçlar) ve bulguların Flowy'ye eklenmesini.

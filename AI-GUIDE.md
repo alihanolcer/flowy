@@ -103,6 +103,11 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 - **Tests.** `tests/regression.py` (20 checks) — run it before every release.
 - **Settings search.** `/* settings search */` block before `tagLayout()`: `#setq` searches headings, `h3`, `label`, table headers, notification rows and theme cards in `#v-ayar` and `#v-ekstra` (not `#ultrabox`, which has its own search). Results go to `#setres`; `go()` switches to Extras if needed, opens the folded section and focuses the control. New settings are found automatically as long as they sit in a `label` or `h3`.
 
+## 5d. Added in 2026.12.16zi
+
+- **Task cards** (`#tcards`, `renderCards()`, `cardOrder()`): pinned (`x.pin`) first, then tasks with a goal today (`tView>0`, highlighted until reached), then the rest. `x.hideNow` hides a task in the timer only. Order is the order of `S.tasks` (`tcOrder()`). The hidden `<select id="task">` is still the source of the chosen task.
+- **Security:** a `<meta>` Content-Security-Policy allows network requests only to `*.supabase.co`; add any new host there. The encryption key lives in IndexedDB (`flowy-key`) as a non-extractable CryptoKey; never write it to `localStorage`. Data from study rooms is untrusted: whitelist and escape every field.
+
 ## 6. Compatibility and size
 
 - A generated block between `/*compat:light-dark*/` and `/*/compat*/` gives older browsers (before 2024) the same colors without `light-dark()`. If you change theme colors, update that block too (or regenerate it from the `light-dark()` rules).
