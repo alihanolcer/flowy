@@ -167,6 +167,7 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 .stepbox{display:grid;gap:4px;width:min(460px,100%)}
 .hint{max-width:420px;text-align:center;font-size:14px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:0}
 #sclink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--sup);color:#fff;text-decoration:none;font-weight:500}
+/* long names */.timer{min-width:0;max-width:100%}.taskrow{flex-wrap:nowrap;min-width:0;max-width:100%}.taskrow>label{flex:none}#task{min-width:0;max-width:100%;flex:1 1 auto;text-overflow:ellipsis;overflow:hidden}
 #runstep{font-size:14px;color:var(--mut);text-align:center;max-width:420px;margin:0}
 </style>
 <main>
@@ -174,7 +175,7 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 <div class="stage">
 
 <div class="timer">
-<div class="row"><label class="mut small" for="task" data-l10n="task">Görev</label><select id="task"></select></div>
+<div class="row taskrow"><label class="mut small" for="task" data-l10n="task">Görev</label><select id="task"></select></div>
 <div class="ringbox">
 <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="var(--card)" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="100" cy="100" r="88" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/></svg>
 <div class="c"><div id="clock" role="timer" aria-live="off">00:00</div><div id="state">Hazır</div><div id="sub"></div></div>
@@ -402,7 +403,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <div class="sec" id="s-tasks"><h2><i data-ico="tasks"></i><span data-l10n="secTasks">Görevler</span></h2>
 <div class="panel">
 <div class="scroll"><table class="stack"><thead><tr><th data-l10n="color">Renk</th><th data-l10n="name">Ad</th><th data-l10n="visible">Görünür</th><th></th></tr></thead><tbody id="taskrows"></tbody></table></div>
-<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="newtask" data-l10n-ph="newTaskPh"><button data-act="addtask" data-l10n="addTask">Görev ekle</button></div>
+<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="newtask" maxlength="80" data-l10n-ph="newTaskPh"><button data-act="addtask" data-l10n="addTask">Görev ekle</button></div>
 </div></div>
 <div class="sec" id="s-brk"><h2><i data-ico="brk"></i><span data-l10n="secBreaks">Molalar</span></h2>
 <div class="panel set">
@@ -679,7 +680,17 @@ function migrate(){let ch=false;if(!S.settings.planV2){for(const x of S.tasks)if
  return ch}
 let DB=null,base='',DL=null,metaT,bT,tT,lastSess=null,brkMin=5,period=1,tmode='d';
 let lastLive=JSON.stringify([S.run,S.brk]),applying=false;
-function save(meta){SAVEN++;if(BROKEN)return;if(meta)S.updated=Date.now();{const Lv=JSON.stringify([S.run,S.brk]);if(Lv!==lastLive){lastLive=Lv;if(!applying){S.liveAt=Date.now();pushLive()}}wake()}try{localStorage.setItem('akis.v1',JSON.stringify(S))}catch(e){}snap();if(meta){clearTimeout(metaT);metaT=setTimeout(pushMeta,1200)}}
+let WAT=0;
+function tabMerge(o,theirsBase){if(!o||!Array.isArray(o.tasks)||!Array.isArray(o.sessions))return false;
+ const gone=new Set([...(S.gone||[]),...(o.gone||[])]);const mine=S;
+ const base=theirsBase?o:S,other=theirsBase?S:o;
+ const have=new Set(base.sessions.map(x=>x.id));const sess=base.sessions.filter(x=>!gone.has(x.id));for(const x of other.sessions)if(!have.has(x.id)&&!gone.has(x.id))sess.push(x);
+ const live=(o.liveAt||0)>(mine.liveAt||0)?o:mine,meta=(o.updated||0)>(mine.updated||0)?o:mine;
+ const N={...meta,sessions:sess,gone:[...gone],run:live.run,brk:live.brk,liveAt:live.liveAt,wAt:Math.max(o.wAt||0,mine.wAt||0)};
+ const mt=new Set(N.tasks.map(x=>x.id));for(const x of (meta===o?mine:o).tasks)if(!mt.has(x.id)&&sess.some(z=>z.task===x.id))N.tasks.push(x);
+ S=N;return true}
+addEventListener('storage',e=>{if(e.key!=='akis.v1'||!e.newValue||BROKEN)return;let o;try{o=JSON.parse(e.newValue)}catch(x){return}if(tabMerge(o,true)){WAT=S.wAt||0;lastLive=JSON.stringify([S.run,S.brk]);try{fix()}catch(x){}renderAll()}});
+function save(meta){if(!WAT&&S)WAT=S.wAt||0;SAVEN++;if(BROKEN)return;if(meta)S.updated=Date.now();{const Lv=JSON.stringify([S.run,S.brk]);if(Lv!==lastLive){lastLive=Lv;if(!applying){S.liveAt=Date.now();pushLive()}}wake()}try{const d=JSON.parse(localStorage.getItem('akis.v1')||'null');if(d&&(d.wAt||0)>WAT){tabMerge(d,false);lastLive=JSON.stringify([S.run,S.brk])}}catch(e){}S.wAt=Math.max(Date.now(),(S.wAt||0)+1);WAT=S.wAt;try{localStorage.setItem('akis.v1',JSON.stringify(S))}catch(e){}snap();if(meta){clearTimeout(metaT);metaT=setTimeout(pushMeta,1200)}}
 function toast(text,undo){const e=$('#toast'),b=e.querySelector('button');e.querySelector('span').textContent=text;b.hidden=!undo;b.textContent=t('undo');b.onclick=undo?()=>{undo();e.hidden=true}:null;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,undo?6000:2600)}
 
 const today=()=>dkey(Date.now());
@@ -997,7 +1008,7 @@ function renderSet(){
  $('#ratio').value=st.ratio;$('#manual').value=st.manual;$('#longmode').value=st.longMode;$('#longmin').value=st.longMin;$('#askstep').checked=st.askStep;$('#wakeon').checked=st.wake;$('#scon').checked=st.shortcutOn;$('#scname').value=st.shortcut;$('#wakest').textContent=wlState?t(wlState):t('wakeWait');
  const EV=[['target','evTarget'],['brk','evBrk'],['long','evLong'],['room','evRoom']];
  $('#sigrows').innerHTML=EV.map(([k,l])=>`<tr><td>${t(l)}</td>${['sound','visual','notify','vibrate'].map(f=>`<td><input type="checkbox" data-sig="${k}.${f}"${st.sig[k][f]?' checked':''} aria-label="${esc(t(l))}: ${esc(t(f==='visual'?'onScreen':f==='notify'?'notif':f))}" style="width:22px;height:22px;min-height:0"></td>`).join('')}<td><button class="x" data-test="${k}">${t('test')}</button></td></tr>`).join('');
- $('#taskrows').innerHTML=S.tasks.map(x=>`<tr><td data-l="${esc(t('color'))}"><input type="color" value="${esc(x.color)}" data-tc="${esc(x.id)}" aria-label="${esc(t('color'))}" style="width:52px;padding:2px"></td><td data-l="${esc(t('name'))}"><input value="${esc(x.name)}" data-tn="${esc(x.id)}" aria-label="${esc(t('name'))}"></td><td data-l="${esc(t('visible'))}"><input type="checkbox" data-to="${esc(x.id)}"${x.off?'':' checked'} style="width:22px;height:22px;min-height:0" aria-label="${esc(t('visible'))}"></td><td><button class="x" data-tdel="${esc(x.id)}">${t('del')}</button></td></tr>`).join('');
+ $('#taskrows').innerHTML=S.tasks.map(x=>`<tr><td data-l="${esc(t('color'))}"><input type="color" value="${esc(x.color)}" data-tc="${esc(x.id)}" aria-label="${esc(t('color'))}" style="width:52px;padding:2px"></td><td data-l="${esc(t('name'))}"><input value="${esc(x.name)}" maxlength="80" data-tn="${esc(x.id)}" aria-label="${esc(t('name'))}"></td><td data-l="${esc(t('visible'))}"><input type="checkbox" data-to="${esc(x.id)}"${x.off?'':' checked'} style="width:22px;height:22px;min-height:0" aria-label="${esc(t('visible'))}"></td><td><button class="x" data-tdel="${esc(x.id)}">${t('del')}</button></td></tr>`).join('');
  $('#store').innerHTML=(DB?esc(t('storeDbS')):t('storeLocalS'))+` <button type="button" class="qi" data-tip="${esc((DB?t('storeDb'):t('storeLocal')).replace(/<[^>]+>/g,''))}" aria-label="i">i</button>`;
  renderOS();renderUltra();renderLevels();renderSync();renderE2E();renderLayout();document.querySelectorAll('[name=carry]').forEach(r=>r.checked=r.value===(S.settings.carry||'off'));deskRender();
 }
