@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16y
+- Telefonda üstteki süs başlığın tam altında sabit durur, başlık kaydırırken gizlenince zıplamaz. Bölme çizgisi temaya göre seçilir; gökkuşağı yayları ve ejderha panoları ikiye bölünmez. · On phones the top art stays fixed just under the full header and no longer jumps when the header hides while scrolling. The split line depends on the theme, so rainbow arcs and dragon panels are not cut in two.
+
 ## 2026.12.16x
 - Telefonda tema süsleri ikiye bölünür: üst kısmı başlığın altında, alt kısmı ekranın altında. Önceden hepsi aşağıda toplanıyordu. · On phones the theme art is split: its top part sits under the header, its bottom part at the bottom of the screen. Before, all of it was crowded at the bottom.
 - Su temasına şelale: Hareketli temada su akar, dibinde köpük kabarır; Parıltı açıkken şelale ışıldar. · Water theme gets a waterfall: with Moving theme the water falls and foam swells at its foot; with Glow it shines.
