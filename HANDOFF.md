@@ -361,3 +361,5 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 **Sıradakiler:** `build.mjs` (P2-16, önce sor), `versions/` büyümesi (P2-21, konuş), `gunayQ`/`ejderQ` çevirisi, zor dillerin (am, ha, so, yo, zu, ku, ckb, hy) anadili konuşan biri tarafından kontrolü.
 
 - 2026.12.16za: Ayarlar/Ekstra bölümleri varsayılan kapalı (Alihan: "şu anlık gizli olsun"). `SEC_OPEN`'da yalnız Ölçer bölümleri kaldı. Üstteki simgeye basınca bölüm açılıyor. `.fb` 48 px. **Sorulacak:** hangi bölümler varsayılan açık olsun (öneri: Molalar ve Görünüm).
+
+- 2026.12.16zb: Rehber konuları (`GTOP`, `guideT()`, `S.settings.guideT`, varsayılan eşitleme+gizlilik; metinler `gt*`, 23 dilde). Ayarlar'da Molalar ve Görünüm varsayılan açık (Alihan onayladı). Büyü kazanı. **Hata bulundu ve düzeltildi:** `DECO` içinde ejder satırının sonunda eski `buyu` ikinci kez duruyordu ve yenisini eziyordu. Hilal parıltısı `.moon` + `--mc`.

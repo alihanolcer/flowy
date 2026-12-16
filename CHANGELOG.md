@@ -2,6 +2,13 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16zb
+- Rehberin başında konu seçimi: Molalar, Plan, Ölçer, aklınıza gelenler, eşitleme, görünüm, erişilebilirlik, kısayollar, ücret ve gizlilik. Her seçeneğin altında ne ekleyeceği yazar; işaretlenenler rehbere eklenir, kaldırılanlar çıkar. Seçim hatırlanır. 23 dile çevrili. · The guide starts with topics to pick: breaks, Plan, Progress, stray thoughts, sync, look, accessibility, shortcuts, cost and privacy. Each says what it adds; ticked ones are added to the guide, unticked ones removed. The choice is remembered. Translated into all 23 languages.
+- Ayarlar'da Molalar ve Görünüm açık başlar, diğer bölümler kapalı. · In Settings, Breaks and Look start open; the other sections start closed.
+- Büyü teması: sağ alttaki yeşil alevler artık altında ateş yanan, köpüren bir kazan. Eski çizimin ikinci bir kopyası yeni çizimi eziyordu, düzeltildi. · Magic theme: the green flames at the bottom right are now a bubbling cauldron over a fire. A second copy of the old drawing was overriding the new one; fixed.
+- Hilaller (Gece, Güneş-ay, Büyü) Parıltı açıkken dolunay gibi yuvarlak değil, kendi biçimleri boyunca parlar. · With Glow, crescents (Night, Sun-moon, Magic) glow along their own shape instead of as a round full-moon halo.
+- Mac kurulum adımlarına Brave eklendi. · Brave is added to the Mac install steps.
+
 ## 2026.12.16za
 - Ayarlar ve Ekstra'daki bölümler kapalı başlar. Başlığa ya da üstteki simgeye dokununca açılır, açık kalanı Flowy hatırlar. Aç/kapat düğmesi büyüdü (48 px). · Sections in Settings and Extras start closed. Tap the heading or the icon at the top to open one; Flowy remembers what you left open. The open/close button is bigger (48 px).
 
