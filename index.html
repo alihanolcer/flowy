@@ -302,7 +302,7 @@ header{position:sticky;top:0;z-index:6;background:var(--bg);transition:transform
 <div class="sec" id="s-tasks" style="margin-top:22px"><h2 class="mh" style="margin:0 0 12px"><i data-ico="tasks"></i><span data-l10n="secTasks">Görevler</span></h2>
 <div class="panel">
 <div class="scroll"><table class="stack"><thead><tr><th data-l10n="color">Renk</th><th data-l10n="name">Ad</th><th data-l10n="visible">Görünür</th><th></th></tr></thead><tbody id="taskrows"></tbody></table></div>
-<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="newtask" maxlength="80" data-l10n-ph="newTaskPh"><button data-act="addtask" data-l10n="addTask">Görev ekle</button></div>
+<div class="row" style="justify-content:flex-start;margin-top:12px"><input id="newtask" maxlength="200" data-l10n-ph="newTaskPh"><button data-act="addtask" data-l10n="addTask">Görev ekle</button></div>
 </div></div>
 </div>
 </section>
@@ -381,7 +381,7 @@ h2 .qi,h3 .qi{margin-inline-start:6px;vertical-align:middle}
 .skin[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
 .set{display:grid;gap:12px}
 .set label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.set input[type=checkbox],.set input[type=radio]{width:22px;height:22px;min-height:0}
+.set input[type=checkbox],.set input[type=radio]{width:24px;height:24px;min-height:0}
 .set h3{font-size:17px;margin-top:6px}
 .ev{font-size:15px}.ev li{margin:6px 0}
 kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 7px;background:var(--card)}
@@ -417,8 +417,8 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <div class="wbar">
 <label><span data-l10n="wStart">Başlangıç</span><input type="time" id="w-start"></label>
 <label><span data-l10n="wEnd">Bitiş</span><input type="time" id="w-end"></label>
-<label><span data-l10n="wLunch">Öğle (dk)</span><input type="number" id="w-lunch" min="0" max="180"></label>
-<label><span data-l10n="wAdmin">İdari işler (dk)</span><input type="number" id="w-admin" min="0" max="180"></label>
+<label><span data-l10n="wLunch">Öğle (dk)</span><input type="number" id="w-lunch" min="0" max="600"></label>
+<label><span data-l10n="wAdmin">İdari işler (dk)</span><input type="number" id="w-admin" min="0" max="600"></label>
 </div>
 <div class="wgrid">
 <div class="panel"><svg class="donut" id="donut" viewBox="0 0 200 200" role="img"></svg><div class="leg" id="wleg"></div><p class="small" id="wwarn"></p></div>
@@ -428,7 +428,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <p class="small mut" style="margin:0 0 12px" data-l10n="wtNote2"></p><div id="wtot" class="wtl"></div></div>
 <details class="panel" style="margin-top:24px" id="cdet"><summary><b data-l10n="courses">Dersler</b> <span class="mut small" data-l10n="coursesHint2"></span></summary>
 <p class="small mut" style="margin:10px 0 0" data-l10n="crsNote2"></p><div id="crows" class="ccards"></div>
-<div class="row" style="justify-content:flex-start;margin-top:14px"><input id="newcourse" maxlength="80" data-l10n-ph="newCoursePh"><button data-act="addcourse" data-l10n="addCourse">Ders ekle</button></div>
+<div class="row" style="justify-content:flex-start;margin-top:14px"><input id="newcourse" maxlength="200" data-l10n-ph="newCoursePh"><button data-act="addcourse" data-l10n="addCourse">Ders ekle</button></div>
 <div class="row" style="justify-content:flex-start;margin-top:8px" id="mkcrs"><select id="mkcrs-s" data-l10n-aria="mkCrsL"></select><button data-act="mkcourse" data-l10n="mkCrs">Bu görevi ders yap</button></div>
 </details>
 </section>
@@ -476,11 +476,11 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <div class="sec" id="s-brk"><h2><i data-ico="brk"></i><span data-l10n="secBreaks">Molalar</span></h2>
 <div class="panel set">
 <h3 data-l10n="brkLen">Mola süresi</h3>
-<label><input type="radio" name="rule" value="ratio"> <span data-l10n="ruleRatio">Orana göre: odak süresi ÷</span> <input type="number" id="ratio" min="2" max="10" class="num"></label>
+<label><input type="radio" name="rule" value="ratio"> <span data-l10n="ruleRatio">Orana göre: odak süresi ÷</span> <input type="number" id="ratio" min="1" max="30" step="0.5" class="num"></label>
 <label><input type="radio" name="rule" value="table"> <span><span data-l10n="ruleTable">Kademeli tablo</span><br><span class="small mut" data-l10n="ruleTableSrc"></span></span></label>
 <label><input type="radio" name="rule" value="manual"> <span data-l10n="ruleManual">Hep aynı:</span> <input type="number" id="manual" min="1" max="60" class="num"> <span data-l10n="min">dk</span></label>
 <h3 data-l10n="longTitle">Uzun blok hatırlatması</h3>
-<label><span data-l10n="longAfter">Aralıksız</span> <input type="number" id="longmin" min="30" max="300" step="10" class="num"> <span data-l10n="longAfter2">dk çalışınca</span>
+<label><span data-l10n="longAfter">Aralıksız</span> <input type="number" id="longmin" min="5" max="720" step="5" class="num"> <span data-l10n="longAfter2">dk çalışınca</span>
 <select id="longmode"><option value="off" data-l10n="longOff">hiçbir şey yapma</option><option value="quiet" data-l10n="longQuiet">sayacın altına sessizce not düş</option><option value="alert" data-l10n="longAlert">uyarı ver</option></select><button type="button" class="qi" data-l10n-tip="longTip" aria-label="i">i</button></label>
 <h3 data-l10n="startTitle">Başlarken</h3>
 <label><input type="checkbox" id="askstep"> <span data-l10n="askStep">"İlk somut adımım" alanını göster</span><button type="button" class="qi" data-l10n-tip="askStepTip" aria-label="i">i</button></label>
@@ -507,7 +507,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <label><span data-l10n="cMotif">Motif</span><select id="c-motif"><option value="ruzgar" data-l10n="sk_ruzgar">Rüzgâr ve bulutlar</option><option value="gokkusagi" data-l10n="sk_gokkusagi">Gökkuşağı</option><option value="gece" data-l10n="sk_gece">Gece</option><option value="orman" data-l10n="sk_orman">Orman</option><option value="sevgi" data-l10n="sk_sevgi">sevgi</option><option value="gunay" data-l10n="sk_gunay">gunay</option><option value="bilim" data-l10n="sk_bilim">bilim</option><option value="buyu" data-l10n="sk_buyu">buyu</option><option value="ejder" data-l10n="sk_ejder">ejder</option><option value="ates" data-l10n="sk_ates">ates</option><option value="su" data-l10n="sk_su">su</option><option value="toprak" data-l10n="sk_toprak">toprak</option><option value="hava" data-l10n="sk_hava">hava</option><option value="yok" data-l10n="mNone">Yok</option></select></label>
 </div>
 </div>
-<label style="margin-top:10px"><span data-l10n="parkLblL">Park düğmesinin yazısı</span> <input id="parklbl" maxlength="30" style="width:14em"></label>
+<label style="margin-top:10px"><span data-l10n="parkLblL">Park düğmesinin yazısı</span> <input id="parklbl" maxlength="60" style="width:14em"></label>
 </div></div>
 <div class="sec" id="s-a11y"><h2><i data-ico="a11y"></i><span data-l10n="secA11y">Erişilebilirlik</span></h2>
 <div class="panel set">
@@ -1114,7 +1114,7 @@ async function safeAct(a,el){
  else if(a==='dir-off'){try{await idb('kv','readwrite',st=>st.delete('dir'))}catch(e){}renderSnaps()}}
 
 /* ---------- updates: never without asking (web version) ---------- */
-const APP_VER='2026.12.16zi';let UPD=null;
+const APP_VER='2026.12.16zj';let UPD=null;
 const updOn=()=>location.protocol==='https:'&&!HASCLAUDE()&&'serviceWorker' in navigator&&!/\/versions\//.test(location.pathname);
 async function updCheck(){if(!updOn())return;try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(!v||!v.v||v.v===APP_VER)return;UPD=v;if(S.settings.upd==='auto')updApply();else renderUpd()}catch(e){}}
 function renderUpd(){const b=$('#updbar');if(!b)return;if(!UPD){b.hidden=true;return}const n=UPD.notes?(UPD.notes[lang]||UPD.notes.en||''):'';
@@ -1147,7 +1147,7 @@ function showEnd(){
  ${nvEndHTML(s)}
  <input id="enddid" placeholder="${esc(t('didWent'))}" style="width:100%" aria-label="${esc(t('didWent'))}">
  <input id="endnext" placeholder="${esc(t('nextTry'))}" style="width:100%;margin-top:8px" aria-label="${esc(t('nextTry'))}">
- <div class="row" style="justify-content:flex-start;margin-top:10px"><label class="small mut" for="endmin">${esc(t('endMin'))}</label><input type="number" id="endmin" class="num" min="1" max="900"><button type="button" class="qi" data-tip="${esc(t('endMinTip'))}" aria-label="${esc(t('endMinTip'))}">?</button></div>
+ <div class="row" style="justify-content:flex-start;margin-top:10px"><label class="small mut" for="endmin">${esc(t('endMin'))}</label><input type="number" id="endmin" class="num" min="0" max="1440" step="any"><button type="button" class="qi" data-tip="${esc(t('endMinTip'))}" aria-label="${esc(t('endMinTip'))}">?</button></div>
 `;
  $('#enddid').value=keep.dd??(s.did||'');if(keep.w!=null&&$('#nvwhy'))$('#nvwhy').value=keep.w;$('#endnext').value=keep.x??(s.next||'');$('#endmin').value=keep.m??Math.round(s.focus/60000);
  p.hidden=false;
@@ -1157,7 +1157,7 @@ function closeEnd(){const s=lastSess;if(s){const nw=$('#nvwhy');if(nw&&nw.value.
 /* --- Plan --- */
 function renderPlan(){
  const d=today();let tot=0;
- $('#planrows').innerHTML=visTasks().map(x=>{const g=targetOn(x.id,d);tot+=g;return`<tr><td data-l="${esc(t('task'))}"><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</td><td data-l="${esc(t('todayMin'))}"><input type="number" class="num" min="0" max="600" step="5" value="${g}" data-plan="${esc(x.id)}" aria-label="${esc(x.name)}"></td><td data-l="${esc(t('done'))}">${mins(Math.max(0,focusOn(x.id,d)))} ${t('min')}</td></tr>`}).join('');
+ $('#planrows').innerHTML=visTasks().map(x=>{const g=targetOn(x.id,d);tot+=g;return`<tr><td data-l="${esc(t('task'))}"><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</td><td data-l="${esc(t('todayMin'))}"><input type="number" class="num" min="0" max="1440" step="5" value="${g}" data-plan="${esc(x.id)}" aria-label="${esc(x.name)}"></td><td data-l="${esc(t('done'))}">${mins(Math.max(0,focusOn(x.id,d)))} ${t('min')}</td></tr>`}).join('');
  $('#plantotal').textContent=fmtHM(tot*60000);
 }
 function renderPark(){{const pp=$('#parklist')?.closest('.panel');if(pp)pp.hidden=!S.parked.length}
@@ -1233,7 +1233,7 @@ function renderInsights(){
 }
 
 /* --- Ayarlar --- */
-function renderTasks(){const tb=$('#taskrows');if(!tb)return;$('#taskrows').innerHTML=S.tasks.map(x=>`<tr><td data-l="${esc(t('color'))}"><input type="color" value="${esc(x.color)}" data-tc="${esc(x.id)}" aria-label="${esc(t('color'))}" style="width:52px;padding:2px"></td><td data-l="${esc(t('name'))}"><input value="${esc(x.name)}" maxlength="80" data-tn="${esc(x.id)}" aria-label="${esc(t('name'))}"></td><td data-l="${esc(t('visible'))}"><input type="checkbox" data-to="${esc(x.id)}"${x.off?'':' checked'} style="width:22px;height:22px;min-height:0" aria-label="${esc(t('visible'))}"></td><td><button class="x" data-tdel="${esc(x.id)}">${t('del')}</button></td></tr>`).join('');}
+function renderTasks(){const tb=$('#taskrows');if(!tb)return;$('#taskrows').innerHTML=S.tasks.map(x=>`<tr><td data-l="${esc(t('color'))}"><input type="color" value="${esc(x.color)}" data-tc="${esc(x.id)}" aria-label="${esc(t('color'))}" style="width:52px;padding:2px"></td><td data-l="${esc(t('name'))}"><input value="${esc(x.name)}" maxlength="200" data-tn="${esc(x.id)}" aria-label="${esc(t('name'))}"></td><td data-l="${esc(t('visible'))}"><input type="checkbox" data-to="${esc(x.id)}"${x.off?'':' checked'} style="width:22px;height:22px;min-height:0" aria-label="${esc(t('visible'))}"></td><td><button class="x" data-tdel="${esc(x.id)}">${t('del')}</button></td></tr>`).join('');}
 // after adding or deleting a task, refresh whichever screen is open (tasks now live in Plan)
 function rTasks(){renderTasks();if(!$('#v-plan').hidden)renderPlan();else renderSet()}
 function renderSet(){
@@ -1314,17 +1314,17 @@ function renderWeek(){
  {const dn=$('#donut'),v0=fmtHM(c.f*60000),n0=t('lFocus')+(c.ev?' + '+fmtHM(c.ev*60000):''),set=(n,v)=>{$('#dnv').textContent=v;$('#dnn').textContent=n};dn.onpointerover=dn.onclick=e=>{const g=e.target.closest('[data-dn]');if(g)set(g.dataset.dn,g.dataset.dv);else set(n0,v0)};dn.onpointerleave=()=>set(n0,v0)}
  $('#wleg').innerHTML=`<p class="small mut" style="margin:0 0 8px">${esc(t('donutP'))}</p>`+[...visTasks().filter(x=>+(c.d.p[x.id]||0)>0).map(x=>[x.name,+(c.d.p[x.id]||0),1,x.color]),[t('lClass'),c.cls,.55],[t('lLunch'),W.lunch,.38],[t('lAdmin'),W.admin,.26],[t('lBreaks'),c.brk,.16],[t('lFree'),Math.max(0,c.free),.07]].map(([n,v,o,col])=>`<div><span><i style="background:${col?esc(col):'var(--ink)'};opacity:${o}"></i>${esc(n)}</span><span>${fmtHM(v*60000)}</span></div>`).join('');
  $('#wwarn').innerHTML=!on?esc(t('dayOff')):c.free<-K('wOver')?`<span class="bad">${esc(t('wOver',fmtHM(-c.free*60000)))}</span>`:c.ev>K('wEve')?`<span class="bad">${esc(t('wEve'))}</span>`:'';
- $('#wrows').innerHTML=visTasks().map(x=>`<tr><td><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</td><td><input type="number" min="0" max="480" step="5" value="${+(c.d.p[x.id]||0)}" data-wp="${esc(x.id)}" aria-label="${esc(x.name)}"></td><td><input type="number" min="0" max="240" step="5" value="${+(c.d.e[x.id]||0)}" data-we="${esc(x.id)}" aria-label="${esc(x.name)} ${esc(t('evening'))}"></td><td><button class="mini" data-act="wall" data-id="${esc(x.id)}" aria-label="${esc(t('wAllA',x.name))}" title="${esc(t('wAllA',x.name))}">${esc(t('wAll'))}</button></td></tr>`).join('');
+ $('#wrows').innerHTML=visTasks().map(x=>`<tr><td><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</td><td><input type="number" min="0" max="1440" step="5" value="${+(c.d.p[x.id]||0)}" data-wp="${esc(x.id)}" aria-label="${esc(x.name)}"></td><td><input type="number" min="0" max="1440" step="5" value="${+(c.d.e[x.id]||0)}" data-we="${esc(x.id)}" aria-label="${esc(x.name)} ${esc(t('evening'))}"></td><td><button class="mini" data-act="wall" data-id="${esc(x.id)}" aria-label="${esc(t('wAllA',x.name))}" title="${esc(t('wAllA',x.name))}">${esc(t('wAll'))}</button></td></tr>`).join('');
  {const rows=visTasks().map(x=>{let m=0;for(const k of wds){const d=W.days[k];if(d)m+=(+(d.p[x.id]||0))+(+(d.e[x.id]||0))}return{x,m,e:x.course?expW(x):null}});const mx=Math.max(60,...rows.map(r=>Math.max(r.m,r.e||0)));
  $('#wtot').innerHTML=rows.map(({x,m,e})=>{const low=e!=null&&e>0&&m<e*.65;return`<div class="wtr"><span class="wtn"><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</span><span class="wtb" aria-hidden="true"><i style="width:${100*m/mx}%;background:${esc(x.color)}"></i>${e?`<b style="left:${100*e/mx}%"></b>`:''}</span><span class="wtv small">${fmtHM(m*60000)}${e!=null?` <span class="mut">/ ~${fmtHM(e*60000)} ${esc(t('expShort'))}</span>`:''}${low?` <button class="mini" data-act="wfill" data-id="${esc(x.id)}">${esc(t('wFill'))}</button>`:''}</span></div>`}).join('')}
  const dd=[1,2,3,4,5,6,0].filter(i=>wds.includes(i)),cs=courses();
  $('#crows').innerHTML=cs.length?cs.map(x=>{const cw=Object.values(x.cls||{}).reduce((a,b)=>a+(+b||0),0),raw=x.ects!=null&&x.ects!==''?+x.ects*27.5/16:null,e=expW(x),own=x.expH!=null&&x.expH!=='';
   const how=own?t('crsOwnUsed',nf1(+x.expH)):raw==null?t('crsNoEcts'):t('crsHow',x.ects,nf1(raw),fmtHM(cw*60000),fmtHM((e||0)*60000));
   return`<div class="ccard"><div class="row" style="justify-content:space-between;margin:0"><b><span class="dot" style="background:${esc(x.color)}"></span>${esc(x.name)}</b><button class="mini" data-act="uncourse" data-id="${esc(x.id)}">${esc(t('unCrs'))}</button></div>
-  <div class="cf"><label class="small"><span>ECTS</span><input type="number" min="0" max="30" value="${x.ects??''}" data-ce="${esc(x.id)}" class="num"></label>
-  <div class="cdays"><span class="small mut">${esc(t('classMinL'))}</span><div>${dd.map(i=>`<label class="small"><span>${DN()[i]}</span><input type="number" min="0" max="480" step="5" value="${(x.cls||{})[i]||''}" placeholder="0" data-cc="${esc(x.id)}:${i}" aria-label="${DN()[i]} ${esc(t('classMin'))}" class="num"></label>`).join('')}</div></div></div>
+  <div class="cf"><label class="small"><span>ECTS</span><input type="number" min="0" max="100" value="${x.ects??''}" data-ce="${esc(x.id)}" class="num"></label>
+  <div class="cdays"><span class="small mut">${esc(t('classMinL'))}</span><div>${dd.map(i=>`<label class="small"><span>${DN()[i]}</span><input type="number" min="0" max="1440" step="5" value="${(x.cls||{})[i]||''}" placeholder="0" data-cc="${esc(x.id)}:${i}" aria-label="${DN()[i]} ${esc(t('classMin'))}" class="num"></label>`).join('')}</div></div></div>
   <p class="small" style="margin:8px 0 0">${esc(how)}</p>
-  <details${own?' open':''}><summary class="small mut">${esc(t('crsOwnQ'))}</summary><label class="small">${esc(t('crsOwnL'))} <input type="number" min="0" max="40" step="0.5" value="${x.expH??''}" data-ch="${esc(x.id)}" class="num"> ${esc(t('hrsWeek'))}</label></details></div>`}).join(''):`<p class="small mut" style="margin:12px 0 0">${esc(t('crsNone'))}</p>`;
+  <details${own?' open':''}><summary class="small mut">${esc(t('crsOwnQ'))}</summary><label class="small">${esc(t('crsOwnL'))} <input type="number" min="0" max="200" step="0.5" value="${x.expH??''}" data-ch="${esc(x.id)}" class="num"> ${esc(t('hrsWeek'))}</label></details></div>`}).join(''):`<p class="small mut" style="margin:12px 0 0">${esc(t('crsNone'))}</p>`;
  {const nc=visTasks().filter(x=>!x.course);$('#mkcrs').hidden=!nc.length;$('#mkcrs-s').innerHTML=nc.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}
  if(cs.length&&!$('#cdet').dataset.auto){$('#cdet').dataset.auto=1;$('#cdet').open=true}
 }
@@ -1904,10 +1904,10 @@ document.addEventListener('change',e=>{
  else if(el.id==='mode'){st.mode=el.value;save(true);applySkin()}
  else if(['c-bg','c-acc','c-sup','c-motif'].includes(el.id)){st.custom[el.id.slice(2)==='motif'?'motif':el.id.slice(2)]=el.value;st.skin='ozel';save(true);applySkin();renderSet()}
  else if(el.name==='rule'){st.rule=el.value;save(true)}
- else if(el.id==='ratio'){st.ratio=Math.min(10,Math.max(2,+el.value||5));save(true)}
+ else if(el.id==='ratio'){st.ratio=Math.min(30,Math.max(1,+el.value||5));save(true)}
  else if(el.id==='manual'){st.manual=Math.min(K('brkMax'),Math.max(1,+el.value||10));save(true)}
  else if(el.id==='longmode'){st.longMode=el.value;save(true)}
- else if(el.id==='longmin'){st.longMin=Math.min(300,Math.max(30,+el.value||90));save(true)}
+ else if(el.id==='longmin'){st.longMin=Math.min(720,Math.max(5,+el.value||90));save(true)}
  else if(el.id==='askstep'){st.askStep=el.checked;save(true);renderNow()}
  else if(el.id==='askrate'){st.askRate=el.checked;save(true)}
  else if(el.id==='wakeon'){st.wake=el.checked;save(true)}

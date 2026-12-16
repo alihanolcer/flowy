@@ -381,3 +381,13 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - **Çeviri eksik:** yeni metinler (`tc*`, `wAll*`, `secs*`, `secU`, `rmAsk*`, `npCur*`, `rcNewGo`, `wzC4`, `sbOpenW`) yalnızca Türkçe ve İngilizce. Diğer diller İngilizceye düşüyor: `node tools/l10n.mjs todo <kodlar>`.
 - **Bilinen, eskiden kalma test hatası:** `tests/regression.py` telefonda `#ayar` için `target-size` (Molalar → `input[name=rule][value=ratio]`). 2026.12.16zh'de de var.
 - **Sırada:** Alihan bilimsel araştırma istedi (odak, motivasyon, sayaçlar, planlama, en iyi araçlar) ve bulguların Flowy'ye eklenmesini.
+
+## Güncelleme: 16 Aralık, onuncu tur (sürüm 2026.12.16zj)
+
+- **Kural:** sabit sayı ya da kural koyma; `KDEF`/`KLIM`'e ekle (İnanılmaz detaylı ayarlar'da görünür) ya da Alihan'a sor. Sık değiştirilecekse kuralın anlatıldığı yere de koy (ör. Molalar'daki `#crcap`). Ama ayarları kalabalıklaştırma.
+- **Yeni `KDEF` anahtarları:** `brkMax`, `tipN`, `logRows`, `wOver`, `wEve`, `bkMin`, `bkDays`, `bkSnz`, `snaps`. `minBlock` varsayılanı 1 sn.
+- **Oda şifrelemesi:** yeni odalarda link `#oda=<kod>&s=<sır>&u=..&k=..`. Sır (`RM.sec`) sunucuya gitmez. Mesajlar `event:'e'` olarak AES-GCM ile gider. Şifreli odada şifresiz mesajlar yok sayılır. Eski linkler (sırsız) eskisi gibi çalışır.
+- **AAD:** `decO(r,k,path)` artık `r.a` olan kayıtları okuyabiliyor. Yazma `AADW=false` ile kapalı. Bütün cihazlar bu sürüme geçince bir sonraki sürümde `AADW=true` yap.
+- **Şifreli kayıtlarda** açık `updated`/`at` alanı artık yazılmıyor. Yeni kilitlerde `nf:1` (parola NFC'ye çevrilir). Eski kilitlerde `keyFromPw` olduğu gibi, NFC ve NFD biçimlerini dener.
+- **Test:** `regression.py`'deki telefon `#ayar` `target-size` hatası, test akışında ekranda kalan bir öğenin Molalar'daki ilk radyo düğmesini kısmen örtmesinden geliyor ("partially obscured"). Eskiden de vardı.
+- **Çeviri eksik:** bu ve önceki turun yeni metinleri yalnızca Türkçe ve İngilizce.
