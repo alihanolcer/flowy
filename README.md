@@ -26,7 +26,7 @@ Flowy ileri sayan bir çalışma sayacı. Durdurduğunuzda, ne kadar çalıştı
 - Haftanızı gün gün planlayabilir, ders saatlerini ve ECTS'den tahmini çalışma süresini ekleyebilirsiniz.
 - Her bloğun sonunda ne yaptığınızı bir cümleyle yazabilir, istediğiniz tarih aralığı için metin, Markdown ya da CSV rapor alabilirsiniz.
 - Arkadaşlarınızla aynı odada çalışabilirsiniz. Odakta mı, molada mı, hangi görevde, kaç dakikadır: neyi paylaşacağını herkes kendisi seçer. Oda hiçbir şeyi kaydetmez.
-- 12 tema arasından seçebilirsiniz: rüzgâr, gökkuşağı, gece, orman, sevgi, bilim, büyü, güneş-ay-gerçek ve dört element.
+- 13 tema arasından seçebilirsiniz: rüzgâr, gökkuşağı, gece, orman, sevgi, bilim, büyü, ejderhalar, güneş-ay-gerçek ve dört element. Her temanın altında kısa bir açıklaması var.
 
 ### Erişilebilirlik
 
@@ -68,6 +68,8 @@ Flowy tek bir dosya. `index.html` ve `AI-GUIDE.md` dosyalarını bir yapay zekâ
 
 Flowy özgür ve açık kaynak, lisansı [GPL-3.0](LICENSE). Kendiniz için istediğiniz gibi kullanabilir ve değiştirebilirsiniz. Başkalarına dağıtırsanız açık kaynak kalmasını ve emeği geçenlerin adlarının durmasını rica ediyorum. Lisans da bunu istiyor. Hata, fikir, çeviri ya da erişilebilirlik sorunu için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakabilirsiniz. Katkınız kabul edilirse adınız [CONTRIBUTORS.md](CONTRIBUTORS.md) dosyasına eklenir.
 
+Ejderhalar temasındaki görseller kamu malı eski eserlerden alındı: Chen Rong, *Dokuz Ejderha* (1244); Ogata Gekkō, *Ryū shō ten* (1897); Aberdeen bestiyeri (12.–13. yy); Codex Telleriano-Remensis (16. yy); Theodoros Pelekanos, Ouroboros (1478).
+
 ---
 
 ## English
@@ -82,7 +84,7 @@ Flowy is a study timer that counts up. When you stop, it suggests a break based 
 - Plan your week day by day. Add class hours and estimated study time from ECTS.
 - Write one sentence about what you did after each block. Export a text, Markdown or CSV report for any date range.
 - Study with friends in the same room. Focusing or on a break, which task, how many minutes: everyone chooses what they share. The room stores nothing.
-- Pick from 12 themes: wind, rainbow, night, forest, love, science, magic, sun-moon-truth and the four elements.
+- Pick from 13 themes: wind, rainbow, night, forest, love, science, magic, dragons, sun-moon-truth and the four elements. Each has a short description.
 
 ### Accessibility
 
@@ -123,6 +125,8 @@ Flowy is one file. Give `index.html` and `AI-GUIDE.md` to an AI assistant and sa
 ### License and contributing
 
 Flowy is free and open source under [GPL-3.0](LICENSE). Use and change it however you like for yourself. If you share it with others, please keep it open source and keep the names of everyone who worked on it. The license asks for this too. For bugs, ideas, translations or accessibility problems, see [CONTRIBUTING.md](CONTRIBUTING.md). If your contribution is merged, your name goes into [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+The images in the Dragons theme come from public-domain artworks: Chen Rong, *Nine Dragons* (1244); Ogata Gekkō, *Ryū shō ten* (1897); the Aberdeen Bestiary (12th–13th c.); Codex Telleriano-Remensis (16th c.); Theodoros Pelekanos, Ouroboros (1478).
 
 ---
 

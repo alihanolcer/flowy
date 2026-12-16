@@ -280,3 +280,27 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 4. P2-16: Kaynağı modüllere bölüp tek dosyaya birleştiren `build.mjs` (önce Alihan'a sor, büyük değişiklik).
 5. P2-21: `versions/` klasörü büyüyor (her sürüm ~370 KB). Etiket push'u engelli olduğu için Releases şimdilik zor; Alihan'la konuş.
 6. Telefonda Almanca gibi uzun dillerde üst menü yazıları "…" ile kısalıyor (tek satır uğruna). Alihan şimdilik yalnız simgeli menü istemiyor. İleride örnek olarak gösterilebilir, ama sormadan yapma.
+
+## Güncelleme: 16 Aralık, dördüncü tur (sürüm 2026.12.16t)
+
+**Biten:**
+- Öbür hesabın yaması uygulandı. Yanlışlıkla gelen `.pyc` dosyası çıkarıldı, `.gitignore` eklendi.
+- Tıklama, ayar, dil (TR/EN/AR/DE) ve tema turları yapıldı. Bulunanlar düzeltildi, ayrıntılar CHANGELOG'da (2026.12.16t).
+- Ejderhalar teması eklendi. Görseller `art/ejder/*.webp` altında: kamu malı eserlerden üretilmiş mürekkep katmanları.
+- Her temanın altına kısa bir açıklama eklendi (`skD_*`).
+- Sade sayaç ekranı.
+- Ölçer'de son 10 oturum gösteriliyor.
+- Çeviri taraması yapıldı. Emin olunamayan diller: am, ha, so, yo, zu, ku, ckb, hy. Bunları anadili konuşan biri kontrol etmeli. Hausa ve Yoruba tutarlılık için oldukları gibi bırakıldı.
+
+**Alihan'ın kararları:**
+- Mola tablosundaki 15 dk kademesi kalıyor (etiketli).
+- "Bulaşık dağı" kalıyor.
+- Adlar: "Sonra bakarız", "Beraber çalış", "Ölçer".
+- Kendi sunucusunu kullanan başka kimse yok, eski yol kaldırıldı.
+
+**Sıradakiler:**
+- Yeni metinlerin diğer dillere çevrilmesi: `rc*`, `skD_*`, kurs ve grafik metinleri.
+- Testlerin GitHub Actions'ta çalışması (P2-18).
+- Ayarlar'da arama (P1-9).
+- `build.mjs` (P2-16, önce Alihan'a sor).
+- `versions/` klasörünün büyümesi (P2-21).

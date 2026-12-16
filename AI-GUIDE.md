@@ -90,6 +90,15 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 - **Ring**: `ringCap(kind, percent)` writes the line under the ring and the ring's `aria-label` (`goal`, `hour`, `brk`, `none`).
 - **Release steps**: change `APP_VER` and `version.json` once at the end, copy `index.html` to `versions/<APP_VER>.html`, add a section to `CHANGELOG.md`. Group many commits into one release.
 
+## 5c. Added in 2026.12.16t
+
+- **Progress blocks.** `renderCrsProg()` (Courses: this week vs expected, and total) and `renderTime()` (last 12 weeks + month calendar, `MONO` = month offset) run at the start of `renderLog()`. Sessions list shows `SLIM` rows (10, +20 per "show more").
+- **Plan / courses.** `#wtot` is a grid list (plan bar, expected line from `expW(x)`, `wfill` action spreads the missing minutes over workdays, undoable). Course cards in `#crows` reuse the `data-ce` / `data-cc` / `data-ch` change handlers. `uncourse` only clears `x.course`, it never deletes the task.
+- **Folding.** `SEC_OPEN` lists sections that start open; the person's choice is kept in `S.settings.secOpen`. Progress headings are `.mh[data-mh]` and fold the block right after them.
+- **Themes.** Each skin can have a one-line description `skD_<skin>` shown in `#skq` (`gunayQ` and `ejderQ` for the two with quotes/credits). The Dragons skin (`ejder`) loads ink layers from `art/ejder/*.webp` through SVG masks filled with `var(--ink)`, `var(--acc)` or `var(--sup)`, so they follow light/dark. The service worker caches them on first use. Keep new art public domain and credit it in the caption and README.
+- **Quieter timer.** The idle tip shows only for the first 3 blocks; the ring caption is visible only when the ring is not a goal ring (it is always in the SVG `aria-label`); the Later panel hides while empty.
+- **Tests.** `tests/regression.py` (20 checks) — run it before every release.
+
 ## 6. Compatibility and size
 
 - A generated block between `/*compat:light-dark*/` and `/*/compat*/` gives older browsers (before 2024) the same colors without `light-dark()`. If you change theme colors, update that block too (or regenerate it from the `light-dark()` rules).

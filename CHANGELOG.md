@@ -2,6 +2,22 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16t
+
+**Yeni · New**
+- Ejderhalar teması: Çin, Japonya, Avrupa, Mezoamerika ve Bizans'tan kamu malı eski eserlerden ejderhalar, mürekkep baskısı gibi; Lao Tzu, Delfi ve rün yazıtları. · Dragons theme: dragons from public-domain artworks from China, Japan, Europe, Mesoamerica and Byzantium, as ink prints; inscriptions from Lao Tzu, Delphi and runes.
+- Her temanın altında kısa bir açıklama. · A short description under every theme.
+
+**Daha sade · Simpler**
+- Sayaç ekranı: ipucu yazısı yalnızca ilk birkaç blokta, halkanın açıklaması yalnızca halkada yazmayan bir şey gösterdiğinde, boş "Sonra bakarız" listesi gizli. · Timer screen: the tip shows only for the first few blocks, the ring caption only when the ring shows something not already written, the empty Later list is hidden.
+- Ölçer: son 10 oturum ve "Daha eski oturumları göster"; Oturumlar başta kapalı. · Progress: the last 10 sessions and "Show older sessions"; Sessions starts folded.
+
+**Düzeltmeler · Fixes**
+- Ay takviminde gelecek günler dolu görünüyordu. · Future days looked filled in the month calendar.
+- Hedefi aşınca çıkan yazı (yüksek kontrastta da) okunur. · The over-target text is readable (also in high contrast).
+- Tema çiziminin üstündeki yazıların arkasında hafif bir hale var. · A soft halo behind text over theme art.
+- Çeviriler: "Sonra" düğmelerinde kalan tırnaklar, İbranice, Amharca ve Portekizce düzeltmeler. · Translations: leftover quotes on "Later" buttons, Hebrew, Amharic and Portuguese fixes.
+
 ## 2026.12.16s
 
 **Düzeltmeler · Fixes**
