@@ -309,7 +309,7 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 
 **Biten (sürüm numarası verilmedi):**
 - P1-9 Ayarlar'da arama: Ayarlar başlığının altında arama kutusu (`#setq`). Ayarlar ve Ekstra'daki bölüm başlıkları, `h3`, `label`, bildirim tablosu ve tema kartları taranır; "i" ipuçlarının metni de aranır. Türkçe harfler ve aksanlar fark etmez ("yazi" = "yazı"). En çok 12 sonuç. Sonuca dokununca gerekirse Ekstra'ya geçer, kapalı bölümü açar, öğeyi vurgular ve odağı ayara verir. Enter ilk sonuca gider, Esc temizler, oklarla sonuçlarda gezilir.
-- Yeni metinler: `setQPh`, `setQN`, `setQ0`, `setQGo` (yalnız TR/EN, diğer diller İngilizceye düşer).
+- Yeni metinler: `setQPh`, `setQCnt`, `setQ0`, `setQGo` (yalnız TR/EN, diğer diller İngilizceye düşer).
 - "Gelişmiş" gruplaması yapılmadı: `fix()` herkes için `adv=true` yaptığı için şu an anlamsız.
 - `tests/regression.py` 20/20 geçti.
 
@@ -334,3 +334,15 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 **Alihan'ın yapacağı:** hosted.weblate.org'da projeyi açmak ve Libre planı istemek (adımlar `TRANSLATING.md`'de). Bunu Claude yapamaz, hesap gerekiyor.
 
 **Sorulacak:** `L` sözlüğü `index.html`'in ~80 KB'ı. İleride `build.mjs` ile (P2-16) Türkçe/İngilizce metinler de ayrı dosyaya taşınabilir. Önce Alihan'a sor.
+
+## Güncelleme: 16 Aralık, yedinci tur (sürüm 2026.12.16v)
+
+**Biten:**
+- Beşinci ve altıncı turun yaması uygulandı, şu düzeltmelerle: `l10n.mjs` yolu `fileURLToPath` ile (boşluklu/Türkçe klasör adları), `lang/tr.json` artık üretilmiyor (Weblate'te düzenlenebilir sahte bir Türkçe görünüyordu), fonksiyonlu metinlerde `undefined` çıkmıyor, `hr` anahtarı `en.json`'da, dil dosyaları 4 boşluk girintili (Weblate biçimi). `setQN` → `setQCnt` (tekil/çoğul, `N` son eki "hedefsiz" anlamına geldiği için). Arama 120 ms gecikmeli, Ekstra'ya geçişte görünümü bekliyor.
+- Rehbere iki satır: eşitleme (`obG5`) ve ücretsiz/reklamsız/açık kaynak/veri toplamaz (`obG6`, yeni `free` simgesi). 23 dile çevrildi; am, ha, so, yo, zu, ku, ckb, hy anadili konuşan biri kontrol etmeli.
+- Tutarlılık: Motif listesi tema adlarıyla; `mClouds/mRainbow/mStars/mLeaves` silindi. "Ekstra → Bloklar" → "Bloklar ve düzen". Kullanılmayan `advOn`, `advTip`, `secBlocks` silindi. Yeni metinlerde "Ekstra"nın adı her dilde `navExtra` ile aynı.
+- `tests/regression.py` 20/20.
+
+**Bulunan, yapılmayan:** Tema adları (`sk_*`) ve açıklamaları (`skD_*`) hiçbir dilde çevrili değil, 23 dilde İngilizce görünüyor.
+
+**Sorulacak:** Alihan'ın "00:00 olan kısımda da … gözüksün tema ve üstte de" isteği net değil, ne kastettiği sorulacak.

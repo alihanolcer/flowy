@@ -2,6 +2,12 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16v
+- Ayarlar'da arama kutusu. Ayarlar ve Ekstra'daki başlıkları, ayarları ve ipuçlarını bulur; Türkçe harfler fark etmez. Enter ilk sonuca gider. · A search box in Settings. It finds headings, settings and tips in Settings and Extras, ignoring accents. Enter opens the first result.
+- Rehbere iki satır: cihazlar arası eşitleme, ve Flowy'nin ücretsiz, reklamsız, açık kaynak olduğu, veri toplamadığı. · Two new guide lines: syncing across devices, and that Flowy is free, ad-free, open source and collects no data.
+- Kendi temam → Motif listesinde ilk dört seçenek artık tema adlarıyla (Rüzgâr ve bulutlar, Gökkuşağı, Gece, Orman), diğerleri gibi. "Ekstra → Bloklar" geçen metinler bölümün gerçek adına (Bloklar ve düzen) çevrildi. · In My own theme → Motif, the first four options now use theme names like the rest. Texts that said "Extras → Blocks" now use the section's real name (Blocks and layout).
+- Çeviri araçları: `tools/l10n.mjs`, Weblate için `lang/en.json`, `TRANSLATING.md`. Boş çeviriler İngilizceye düşer. · Translation tools: `tools/l10n.mjs`, `lang/en.json` for Weblate, `TRANSLATING.md`. Empty translations fall back to English.
+
 ## 2026.12.16u
 - Rehberde karışık emojiler yerine uygulamanın kendi simgeleri, hizalı satırlar. · The guide uses the app's own icons instead of mixed emoji, in aligned rows.
 - Halka açıklaması ve kurtarma kodu metinleri 23 dilde çevrili. · Ring caption and recovery code texts translated into all 23 languages.

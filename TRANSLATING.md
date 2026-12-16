@@ -7,7 +7,7 @@ Flowy'nin metinleri `index.html` içindeki `L` sözlüğünde Türkçe ve İngil
 `lang/en.json` çevirmenler için kaynaktır. Elle değiştirmeyin, `L`'den üretilir:
 
 ```sh
-node tools/l10n.mjs export    # L değişince lang/en.json ve lang/tr.json'u yeniler
+node tools/l10n.mjs export    # L değişince lang/en.json'u yeniler
 node tools/l10n.mjs status    # hangi dil yüzde kaç çevrilmiş
 ```
 
@@ -26,7 +26,7 @@ Proje sahibinin kurulum adımları:
 3. Weblate'in değişiklikleri depoya geri yazması için ya Weblate'e yazma izni verin ya da "push" ayarını çekme isteği (GitHub pull request) olarak seçin. İkincisi daha güvenli.
 4. Projeyi kurduktan sonra ücretsiz **Libre** planını isteyin.
 
-Türkçe `index.html` içinde yaşar. Weblate'teki `lang/tr.json` yalnızca bilgi içindir, uygulama onu okumaz.
+Türkçe yalnız `index.html` içinde yaşar, `lang/` klasöründe Türkçe dosya yoktur. Weblate'te Türkçe çeviri eklenmemeli.
 
 ### Yapay zekâ ile çeviri (az token)
 
