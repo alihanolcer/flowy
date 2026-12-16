@@ -27,7 +27,10 @@ for lang, vals in g.T.items():
     j = json.loads(open(p, encoding='utf8').read())
     for k, v in zip(keys, vals):
         en = L[k][1]
-        if isinstance(en, list) and all(isinstance(x, str) for x in en):
+        if isinstance(en, list) and v.startswith('['):
+            v = json.loads(v)  # a list may also be given as JSON (needed for nested lists such as resX)
+            assert json.dumps(v).count('{') == json.dumps(en).count('{') and len(v) == len(en), (lang, k)
+        elif isinstance(en, list) and all(isinstance(x, str) for x in en):
             v = [x.strip() for x in v.split('||')]; assert len(v) == len(en), (lang, k)
             assert all(a.count('{') == b.count('{') for a, b in zip(v, en)), (lang, k)
         elif isinstance(en, list):
