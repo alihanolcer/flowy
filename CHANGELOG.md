@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16zf
+- Gökkuşağı: düz bulutların yerine pembe-şeftali, lila-gök mavisi ve nane yeşili geçişli, kabarık, parlak kenarlı bulutlar. Gökkuşağının iki ucundaki bulutların uyuyan yüzleri var. · Rainbow: the plain clouds are replaced by fluffy clouds in pink-peach, lilac-sky and mint gradients with bright highlights. The two clouds at the rainbow's ends have sleeping faces.
+
 ## 2026.12.16ze
 - Ayarlar'daki “Cihazlar” bölümünün adı “Uygulama olarak kur” oldu (23 dilde). · The “Devices” section in Settings is renamed “Install as an app” (in all 23 languages).
 
