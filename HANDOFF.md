@@ -346,3 +346,16 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 **Bulunan, yapılmayan:** Tema adları (`sk_*`) ve açıklamaları (`skD_*`) hiçbir dilde çevrili değil, 23 dilde İngilizce görünüyor.
 
 **Sorulacak:** Alihan'ın "00:00 olan kısımda da … gözüksün tema ve üstte de" isteği net değil, ne kastettiği sorulacak.
+
+## Güncelleme: 16 Aralık, sekizinci tur (sürümler 2026.12.16w–z)
+
+**Biten:**
+- Temalar baştan çizildi (`DECO` + `MID`, ayrıntı AI-GUIDE "Theme art"). Telefonda tüm ekran, her temanın kendi hareketi (`a-*` sınıfları, yalnız Hareketli tema açıkken) ve kendi parıltısı (`.gl`, yalnız Parıltı açıkken). Hareketleri azalt açıkken hiçbiri oynamaz. 13 tema telefon/bilgisayar, açık/koyu ekran görüntüsüyle kontrol edildi; hareket açıkken her tema kare kare değişiyor, kapalıyken değişmiyor (ölçüldü).
+- Alihan'ın "00:00 kısmında ve üstte de görünsün" isteği: süsler telefonda üstte de görünsün demekmiş, yapıldı.
+- P1-7: süs üstündeki yazılara arka plan renginde hale, ipucu satırına yarı saydam zemin.
+- Tema adları ve açıklamaları (`sk_*`, `skD_*`) 23 dilde. `gunayQ` ve `ejderQ` (uzun alıntılar) hâlâ yalnız TR/EN.
+- Görevler bölümü Ayarlar'dan Plan'a taşındı (Alihan istedi). `renderTasks()`, `rTasks()`. `obG3` buna göre değişti ve 23 dile çevrildi.
+- P2-18: `.github/workflows/tests.yml`.
+- `tests/regression.py` 20/20.
+
+**Sıradakiler:** `build.mjs` (P2-16, önce sor), `versions/` büyümesi (P2-21, konuş), `gunayQ`/`ejderQ` çevirisi, zor dillerin (am, ha, so, yo, zu, ku, ckb, hy) anadili konuşan biri tarafından kontrolü.

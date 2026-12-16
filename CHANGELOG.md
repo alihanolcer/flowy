@@ -2,6 +2,21 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16z
+
+**Temalar · Themes**
+- Telefonda temalar tüm ekranı kaplıyor: üst kısım başlığın altında, alt kısım en altta, arası temaya uygun küçük süslerle dolu. · On phones the themes fill the whole screen: the top part under the header, the bottom part at the bottom, and theme-fitting details in between.
+- Her temaya yeni süsler ve kendi hareketleri: Ateş'te boy boy alevler (heybetli olanlar ve yüzlü minik alevler), yükselen kıvılcımlar, duman; Gece'de kayan yıldızlar, çamlar; Orman'da düşen yapraklar, ateş böcekleri, mantar; Rüzgâr'da sürüklenen bulutlar, akan rüzgâr, uçurtma, karahindiba tohumları; Gökkuşağı'nda ışıldayan şeritler; Sevgi'de atan kalpler, yürüyen patiler, çiçekler; Güneş-ay'da dönen ışınlar, terazi; Bilim'de flaskta kabarcıklar, benzen halkası; Büyü'de dönen rün çemberi, titreşen yeşil alevler; Su'ya balıklar; Toprak'ta büyüyen filizler, kelebekler, salyangoz; Hava'da kuşlar, süzülen tüyler. · New details and their own motion for every theme: flames of many sizes in Fire (grand ones and tiny ones with faces), rising sparks and smoke; shooting stars and pines at Night; falling leaves, fireflies and a mushroom in Forest; drifting clouds, flowing wind, a kite and dandelion seeds in Wind; shimmering bands in Rainbow; beating hearts, walking paw prints and flowers in Love; turning rays and scales in Sun, moon, truth; bubbles in the flask and a benzene ring in Science; a turning rune circle and flickering green flames in Magic; fish in Water; growing sprouts, butterflies and a snail in Earth; birds and floating feathers in Air.
+- Parıltı açıkken her temada kendi ışıltıları: ay ve güneş haleleri, ateş böcekleri, kıvılcım ışığı, yıldız parıltıları. · With Glow, each theme has its own glints: moon and sun halos, fireflies, fire light, star sparkles.
+- Tema adları ve açıklamaları 23 dile çevrildi. · Theme names and descriptions are translated into all 23 languages.
+- Süslerin üstündeki yazılar (ipucu satırı, halka açıklaması, başlıklar) arka plan renginde hafif bir halayla okunaklı. · Text on top of the art (tip line, ring caption, headings) keeps a soft halo so it stays readable.
+
+**Plan**
+- Görevler Ayarlar'dan Plan'a taşındı: görev ekleme, ad, renk, gizleme ve silme orada. Enter ile de eklenir. · Tasks moved from Settings to Plan: adding, renaming, colors, hiding and deleting are there. Enter adds a task too.
+
+**Geliştirme · Development**
+- Testler GitHub Actions'ta her push ve çekme isteğinde çalışıyor. · Tests run on GitHub Actions on every push and pull request.
+
 ## 2026.12.16y
 - Telefonda üstteki süs başlığın tam altında sabit durur, başlık kaydırırken gizlenince zıplamaz. Bölme çizgisi temaya göre seçilir; gökkuşağı yayları ve ejderha panoları ikiye bölünmez. · On phones the top art stays fixed just under the full header and no longer jumps when the header hides while scrolling. The split line depends on the theme, so rainbow arcs and dragon panels are not cut in two.
 
