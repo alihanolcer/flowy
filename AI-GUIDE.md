@@ -80,7 +80,7 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 
 - **Blocks** (`BLX`): items the person can add to the main screen from Extra → Blocks. A block is either a layout id hidden or shown through `S.settings.layout.hid`, or a setting (`set:`). New users start with only the timer and today's list. `suggPick()` offers one hidden block now and then after a session; `S.settings.sugg` remembers what was declined.
 - **Accessibility** (`applyA11y()`): `fs` (text size %), `font` (`lexend` | `atk` | `sys`), `lh`, `hc`, `rm`, `noGoal`. Screen reader announcements go through `say()` into the `#sr` live region. Goal-free mode routes every target shown on screen through `tView()` / `eView()`.
-- **Languages**: `L` holds Turkish and English. Other languages live in `lang/<code>.json` with the keys from `L`; missing keys fall back to English. Placeholders are `{0}`, `{1}`; a key ending in `N` is the variant without a target. Right-to-left codes are in `RTL`.
+- **Languages**: `L` holds Turkish and English. Other languages live in `lang/<code>.json` (one line of compact JSON, `ensure_ascii=False`) with the keys from `L`; missing keys fall back to English. Placeholders are `{0}`, `{1}`: when the English entry in `L` is a function, the language file holds a string with placeholders instead. A `[title, text]` pair in `L` stays a two-item array in the file. A key ending in `N` is the variant without a target. Right-to-left codes are in `RTL`. Tools: `node tools/i18n-missing.mjs` lists what is missing, `tools/i18n-apply.py` adds translations without overwriting, `tests/i18n.py` checks all languages (see HANDOFF.md → "Çeviri iş akışı").
 - **Safety net**: `snap()` writes a daily snapshot to IndexedDB (`flowy` → `snaps`, last 14 days). Restoring goes through `importJson()`, which only adds and never deletes. If `localStorage` can't be parsed, the raw text is kept under `akis.broken.<time>` and the newest snapshot is loaded.
 - **Updates**: `APP_VER` in `index.html` and `version.json` in the repo. `sw.js` serves from its cache and only refreshes when the page sends `update`. Each release also goes into `versions/<APP_VER>.html`.
 - **Needs and feelings** (`NV`): optional; stored on a session as `nvc: {need, feel, met, unmet, why}`.
@@ -88,7 +88,7 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 - **Default task names**: `defNames()` / `renameDefaults()` switch untouched default task names (ids `t0`…`t4`, or setup names from `obN_*`) when the language changes. Renamed tasks are never touched.
 - **Numbers**: use `pct(x)` for percentages (it writes "%25" in Turkish, "25%" in English), `fmtHM()` for durations, `nf1()` for one decimal.
 - **Ring**: `ringCap(kind, percent)` writes the line under the ring and the ring's `aria-label` (`goal`, `hour`, `brk`, `none`).
-- **Release steps**: change `APP_VER` and `version.json` once at the end, copy `index.html` to `versions/<APP_VER>.html`, add a section to `CHANGELOG.md`. Group many commits into one release.
+- **Release steps**: only after the author says so. Work happens on the `dev` branch (`main` is live on GitHub Pages). When the author approves a preview, merge into `main`, then change `APP_VER` and `version.json` once, copy `index.html` to `versions/<APP_VER>.html`, add a section to `CHANGELOG.md`. Group many commits into one release.
 
 ## 5c. Added in 2026.12.16t
 
@@ -97,7 +97,7 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 - **Folding.** `SEC_OPEN` lists sections that start open; the person's choice is kept in `S.settings.secOpen`. Progress headings are `.mh[data-mh]` and fold the block right after them.
 - **Themes.** Each skin can have a one-line description `skD_<skin>` shown in `#skq` (`gunayQ` and `ejderQ` for the two with quotes/credits). The Dragons skin (`ejder`) loads ink layers from `art/ejder/*.webp` through SVG masks filled with `var(--ink)`, `var(--acc)` or `var(--sup)`, so they follow light/dark. The service worker caches them on first use. Keep new art public domain and credit it in the caption and README.
 - **Quieter timer.** The idle tip shows only for the first 3 blocks; the ring caption is visible only when the ring is not a goal ring (it is always in the SVG `aria-label`); the Later panel hides while empty.
-- **Tests.** `tests/regression.py` (20 checks) — run it before every release.
+- **Tests.** `tests/regression.py` (20 checks) and `tests/i18n.py` (every language file) — run both before every release.
 
 ## 6. Compatibility and size
 

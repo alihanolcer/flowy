@@ -1,13 +1,52 @@
 # Flowy: ortak çalışma ve devir dosyası
 
-Bu dosya iki Claude hesabının sırayla Flowy üzerinde çalışması için hazırlandı. Repoda `HANDOFF.md` olarak da duruyor. Her oturum bitince güncellenir.
+Bu dosya, Flowy üzerinde sırayla çalışan Claude oturumları (ve başka yapay zekâlar) için. **Önce "Buradan başla" bölümünü oku.** Altındaki "Geçmiş" bölümleri yalnızca bağlam içindir; oradaki "sıradakiler" listeleri eskimiş olabilir.
+
+## Buradan başla (her oturum sonunda güncellenir)
+
+**Son güncelleme:** 16 Aralık 2026, beşinci tur. Yayındaki sürüm: `2026.12.16u`.
+
+### Kesin kurallar (önce bunlar)
+1. **Dal düzeni:** İş `dev` dalında yapılır ve `dev`'e push edilir. `main` GitHub Pages'te yayında; siteyi ilk kez açan biri `main`'i görür. `main`'e yalnızca Alihan önizlemeye bakıp "tamam" deyince birleştirilir.
+2. **Önizleme:** Alihan yeni hâli başkaları görmeden görmek istiyor. `dev`'deki `index.html`, `lang/`, `art/` ve ikonları yalnızca ona açık özel bir Claude artifact'ı olarak yayınla, linki ver. (Önizlemenin verisi gerçek Flowy verisinden ayrıdır.)
+3. **Sürüm çıkarmadan önce Alihan'a sor.** `APP_VER`, `version.json`, `versions/<sürüm>.html` ve CHANGELOG ancak o "çıkar" deyince değişir. Commit'ler tek başına kimseye güncelleme çubuğu göstermez.
+4. Kullanıcı verisi asla silinmez (`akis.v1`). Gizli/service_role anahtarı (`sb_secret_…`) asla istenmez. E-postayla parola sıfırlama yok. Varsayılan sunucu yok.
+5. Görünür her metin `L={key:[tr,en]}` sözlüğünden geçer. Uygulama metinleri "siz" ile yazılır.
+6. Alihan kısa, adım adım cevap ister; Türkçe yazar.
+
+### Komutlar
+- Commit: `git -c user.name="Alihan Ölçer" -c user.email="alihanolcer@users.noreply.github.com" commit -m "..."`
+- Push: `git -c push.negotiate=true push -u origin dev` (etiket push'u engelli)
+- Testler (`tests/README.md`): `python -m http.server 8765` repo kökünde, sonra `tests/` içinde `python regression.py` (20 kontrol) ve `python i18n.py` (23 dil). Chrome yolu: `CHROME=/usr/bin/google-chrome`.
+
+### Çeviri iş akışı
+- Eksikleri gör: `node tools/i18n-missing.mjs` (özet) veya `node tools/i18n-missing.mjs --lang de` (bir dilin eksikleri ve İngilizceleri).
+- Ekle: `node tools/i18n-missing.mjs --dump /tmp/flowy-L.json`, sonra bir anahtar listesi (JSON) ve bir grup dosyası (`T={'de': '''satır başına bir değer'''}`) hazırla, repo kökünde `python3 tools/i18n-apply.py KEYS.json GRUP.py`. Var olan çeviriyi ezmez, `{0}` sayısını denetler. `[başlık, metin]` çiftleri `başlık || metin` diye yazılır.
+- Dilleri gruplar halinde ekle, her grubu ayrı commit'le: (de es fr pt ru), (ar fa he az hy), (hi id ja ko zh), (am ha so sw yo zu), (ku ckb).
+- Terimleri o dilin dosyasındaki mevcut çevirilere uydur (ör. `navExtra`, `secBlocks`, `aRm`, `rcHave`, `theme`). Her dil kendi hitap biçimini korur (çoğu "siz"; ha, yo, zu dosyaları "sen" ile başlamış).
+- Bitince `tests/i18n.py`'yi çalıştır.
+- Anadili konuşan birinin kontrol etmesi gereken diller: am, ha, so, yo, zu, ku, ckb, hy.
+
+### Bu turda biten (`dev` dalında, henüz `main`'de değil)
+- 23 dile eklendi: Plan, Ölçer, Ayarlar başlıkları; tema adları (`sk_*`) ve açıklamaları (`skD_*`, `gunayQ`, `ejderQ`); yeni eklenen ders/grafik, kurtarma kodu, parola değiştirme, düzen odaları, Görsel kokoşluk, tanıtım blokları metinleri (toplam 122 anahtar, dil başına ~224 anahtar).
+- Ekstra girişi (`extraIntro`) değişti: "Hiçbirine dokunmasanız da Flowy aynı çalışır" yerine "Flowy'nin olasılıklarını keşfetmek isterseniz!" (Alihan istedi, TR+EN ve 23 dil).
+- `tools/i18n-missing.mjs`, `tools/i18n-apply.py`, `tests/i18n.py` eklendi.
+
+### Sıradakiler
+1. Alihan önizlemeye bakınca `dev` → `main`, sonra ona sorup sürüm (öneri `2026.12.17`). Sürüm notu kısa: "Başlıklar, temalar ve yeni bölümler 23 dilde."
+2. Kalan çeviriler: her dilde ~569 anahtar hâlâ İngilizce görünüyor (bildirim/toast metinleri, sihirbaz `wz*`, seviyeler `lv*`, odalar `rm*`, ayar ayrıntıları, "Neden böyle?" kartları `res`/`resX`). `res`/`resX` bilimsel metin; kaynaklardaki ifadeyi bozmadan çevirmek gerek, önce Alihan'a sor.
+3. Eski listeden açık kalanlar: testleri GitHub Actions'ta çalıştırmak (P2-18), Ayarlar'da arama (P1-9), `build.mjs` (P2-16, önce sor), `versions/` klasörünün büyümesi (P2-21).
+
+---
+
+# Geçmiş
 
 ## Çalışma düzeni (Alihan için)
 
 1. Bir hesapta çalışırken kullanım sınırı yaklaşınca Claude'a "dur, devir notunu güncelle" yazın.
 2. O Claude üç şey yapar:
-   - bitmiş işleri GitHub'a gönderir
-   - repodaki `HANDOFF.md` dosyasını güncel duruma getirir (bitenler, yarım kalanlar, sıradakiler)
+   - bitmiş işleri GitHub'da `dev` dalına gönderir
+   - repodaki `HANDOFF.md` dosyasının "Buradan başla" bölümünü güncel duruma getirir (bitenler, yarım kalanlar, sıradakiler)
    - size kısa bir özet verir
 3. Öbür hesapta yeni sohbet açıp şunu yazın: "Flowy'de çalışıyoruz. github.com/alihanolcer/flowy reposunu ekle, önce HANDOFF.md, AI-GUIDE.md ve son commit'lere bak, sonra kaldığın yerden devam et."
 4. İlk seferde bu dosyayı ve inceleme talimat dosyasını da sohbete yükleyebilirsiniz. Sonrasında gerek yok, çünkü güncel not hep repoda duracak.
@@ -49,9 +88,7 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
   - Alihan Türkçe yazar. Kısa, adım adım cevap ister.
   - Uygulama ve herkese açık metinler "siz" ile yazılır.
   - Her görünür metin `L={key:[tr,en]}` sözlüğünden geçer.
-- **Push:** GitHub'a sormadan push edebilirsin. Commit komutu:
-  `git -c user.name="Alihan Ölçer" -c user.email="alihanolcer@users.noreply.github.com" commit -m "..."`
-  ardından `git -c push.negotiate=true push origin main`. Etiket (tag) push'u engelli.
+- **Push:** (Eskidi, güncel kural yukarıda: `dev` dalı, `main`'e ve sürüme Alihan'ın onayıyla.)
 - **Sürüm çıkarma:**
   - `index.html` içindeki `APP_VER` değişir.
   - `version.json` değişir (`{"v":..., "notes":{"tr":..., "en":...}}`).
