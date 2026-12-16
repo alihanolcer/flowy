@@ -15,8 +15,9 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 3. **Never delete user data.** Data lives in `localStorage` under the key `akis.v1` (historical name, do not rename it). If you change the data shape, add a migration in `fix()` or `migrate()` so old data still loads.
 4. **Every visible text goes through the dictionary** `L` (see section 4). Add both Turkish and English.
 5. **No tracking, no analytics, no network calls** unless the user explicitly asks.
-6. Keep the UI minimal. The author prefers icons with small "i" tooltips over long on-screen text.
-7. After editing, tell the user in 2–3 plain sentences what changed and how to test it.
+6. Write steps for people who are not good with computers: say where a button is and what it looks like ("a small laptop icon with an arrow pointing down, at the right end of the address bar"), not just its name ("the install icon").
+7. Keep the UI minimal. The author prefers icons with small "i" tooltips over long on-screen text.
+8. After editing, tell the user in 2–3 plain sentences what changed and how to test it.
 
 ## 3. File map
 

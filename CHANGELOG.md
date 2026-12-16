@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16zd
+- Kurulum adımları (iPhone, Android, Mac, Windows) bilgisayarla arası iyi olmayanlar için yeniden yazıldı: her düğmenin nerede olduğu ve neye benzediği yazıyor (örneğin adres çubuğunun sağındaki, içinde aşağı ok olan küçük dizüstü bilgisayar simgesi). Mac'te Brave de anlatılıyor. · Install steps (iPhone, Android, Mac, Windows) are rewritten for people who aren't comfortable with computers: each button is described by where it is and what it looks like (for example the small laptop icon with a down arrow at the right of the address bar). Brave on Mac is covered.
+
 ## 2026.12.16zc
 - Hava: kuşlar artık kanat çırpıp süzülen, gövdesi ve kuyruğu olan kuşlar; ekranı yavaşça tek yönde geçiyorlar. Sağ altta yavaşça dolaşan, halkaları kıvrılan bir hortum. · Air: birds now have a body and tail, flap and glide, and cross the screen slowly in one direction. A slowly wandering tornado with twisting rings at the bottom right.
 - “Hareketli tema”nın adı “Dinamik görseller” oldu. Yanına hareket hızı ayarı geldi: çok yavaş, yavaş, normal, hızlı. · “Moving theme” is now “Dynamic visuals”, with a motion speed setting next to it: very slow, slow, normal, fast.
