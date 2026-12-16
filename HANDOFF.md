@@ -391,3 +391,15 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - **Şifreli kayıtlarda** açık `updated`/`at` alanı artık yazılmıyor. Yeni kilitlerde `nf:1` (parola NFC'ye çevrilir). Eski kilitlerde `keyFromPw` olduğu gibi, NFC ve NFD biçimlerini dener.
 - **Test:** `regression.py`'deki telefon `#ayar` `target-size` hatası, test akışında ekranda kalan bir öğenin Molalar'daki ilk radyo düğmesini kısmen örtmesinden geliyor ("partially obscured"). Eskiden de vardı.
 - **Çeviri eksik:** bu ve önceki turun yeni metinleri yalnızca Türkçe ve İngilizce.
+
+## Güncelleme: 17 Aralık (sürüm 2026.12.17a)
+
+- **AAD yazma açık** (`AADW=true`). Alihan cihazlarının güncel olduğunu söyledi. zj'den eski bir cihaz yeni kayıtları okuyamaz; açılınca güncellenmesi gerekir.
+- **Varsayılan tema `su`**, `reflect:true` varsayılan. Simgeler (`icon-192/512`, `apple-touch-icon`), `manifest` renkleri, `theme-color` ve `og-image.png` su temasında. Simge SVG'si: `viewBox="-7 -7 54 54"`, zemin `#eef7fc`, halka izi `#d0e6f2`, yay `#2a9be0`, dalga `#34c3c0`.
+- **Haftalık toplam** (`#wtot`): her `.wtr` kendi ızgarası (ad | süre, çubuk, `.wte` satırı). Beklenen süre 15 dakikaya yuvarlanıyor. `fmtHM` artık "4 sa 0 dk" yerine "4 sa" yazıyor.
+- **Eşitleme:** `syncHave()` kurulum ekranının başında, "zaten başka cihazda eşitliyorum" adımlarını veriyor. Girişte `sbInHint`, bağlı ekranda `devHint`.
+- **Ölçer başlığı** her dilde "Ölçer"; `#olcsub` çeviriyi gösterir (Türkçede gizli). `olcerTip` kilitli metin.
+- **Kapı** `lay-door-close` ile kapanıyor.
+- **Testler:** `tests/regression.py` axe'tan önce sayfanın başına dönüyor (Ayarlar'daki yapışkan simge çubuğu yüzünden yanlış "target-size" uyarısı çıkıyordu). 20/20 geçiyor.
+- **Çeviri durumu:** diğer 23 dilde metinlerin yalnızca ~%20'si çevrili (çekirdek arayüz). Bu turda görev kartı metinleri (`tc*`, `wAll`) eklendi. Kalanlar İngilizceye düşüyor. Almancada 360 px ekranda "Einstellungen" sekmesi kesiliyor.
+- **Sırada:** bilimsel araştırma (odak, motivasyon, sayaçlar, planlama, araçlar). Alihan kapsamı onayladı: önce sayaç türleri, sonra planlama, motivasyon, araçlar.

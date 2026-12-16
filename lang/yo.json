@@ -158,5 +158,17 @@
     "bkRemT": "Àsìkò láti ṣe ẹ̀dà ìpamọ́",
     "bkRemP": "Àkọsílẹ̀ rẹ wà lórí ẹ̀rọ yìí nìkan, ẹ̀dà tó kẹ́yìn sì ti ju oṣù kan lọ. Bí fóònù bá sọnù tàbí tí a pa dátà aṣàwákiri rẹ́, àkọsílẹ̀ á lọ. Ṣe ìgbàsílẹ̀ ẹ̀dà kan kí o sì fi pamọ́ síbi tó ní ààbò (bí í-meèlì rẹ tàbí fódà ìkùukùu), tàbí tan ìbáramu nínú Ètò ìṣàmúlò → Àkọsílẹ̀ mi.",
     "bkLater": "Rán mi létí lẹ́yìn ọ̀sẹ̀ kan",
-    "dlJson": "Ṣe ìgbàsílẹ̀ ẹ̀dà (JSON)"
+    "dlJson": "Ṣe ìgbàsílẹ̀ ẹ̀dà (JSON)",
+    "tcEdit": "Ṣàtúnṣe",
+    "tcDone": "Ó ti parí",
+    "tcEditP": "Fà á, tàbí gbé e pẹ̀lú àwọn ọfà. 📌 ń lẹ̀ ẹ́ mọ́ òkè, 👁 ń fi pamọ́ nínú aago.",
+    "tcUp": "Gbé sókè",
+    "tcDown": "Gbé sísàlẹ̀",
+    "tcPin": "Lẹ̀ mọ́ òkè",
+    "tcPinned": "a ti lẹ̀ ẹ́",
+    "tcHide": "Fi pamọ́ nínú aago",
+    "tcHidden": "ó pamọ́",
+    "tcHideHidden": "Tún fi pamọ́",
+    "tcOk": "a ti dé àfojúsùn òní",
+    "wAll": "Lójoojúmọ́"
 }

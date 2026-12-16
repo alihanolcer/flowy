@@ -159,5 +159,17 @@
     "bkRemT": "Zeit für eine Sicherung",
     "bkRemP": "Ihre Daten sind nur auf diesem Gerät, und die letzte Sicherung ist über einen Monat alt. Geht das Handy verloren oder werden die Browserdaten gelöscht, sind die Daten weg. Laden Sie eine Sicherung herunter und legen Sie sie an einen sicheren Ort (zum Beispiel in Ihre E-Mail oder einen Cloud-Ordner), oder schalten Sie unter Einstellungen → Meine Daten den Sync ein.",
     "bkLater": "In einer Woche erinnern",
-    "dlJson": "Sicherung herunterladen (JSON)"
+    "dlJson": "Sicherung herunterladen (JSON)",
+    "tcEdit": "Bearbeiten",
+    "tcDone": "Fertig",
+    "tcEditP": "Ziehen oder mit den Pfeilen verschieben. 📌 heftet an, 👁 blendet im Timer aus.",
+    "tcUp": "Nach oben",
+    "tcDown": "Nach unten",
+    "tcPin": "Anheften",
+    "tcPinned": "angeheftet",
+    "tcHide": "Im Timer ausblenden",
+    "tcHidden": "ausgeblendet",
+    "tcHideHidden": "Wieder ausblenden",
+    "tcOk": "Tagesziel erreicht",
+    "wAll": "Jeden Tag"
 }

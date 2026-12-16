@@ -159,5 +159,17 @@
     "bkRemT": "Saatnya mencadangkan",
     "bkRemP": "Datamu hanya ada di perangkat ini dan cadangan terakhir sudah lebih dari sebulan. Kalau ponsel hilang atau data peramban dihapus, datamu hilang. Unduh cadangan dan simpan di tempat aman (misalnya di email atau folder awan), atau nyalakan sinkron di Pengaturan → Dataku.",
     "bkLater": "Ingatkan seminggu lagi",
-    "dlJson": "Unduh cadangan (JSON)"
+    "dlJson": "Unduh cadangan (JSON)",
+    "tcEdit": "Ubah",
+    "tcDone": "Selesai",
+    "tcEditP": "Seret, atau pindahkan dengan panah. 📌 menyematkan, 👁 menyembunyikan di pengatur waktu.",
+    "tcUp": "Naikkan",
+    "tcDown": "Turunkan",
+    "tcPin": "Sematkan",
+    "tcPinned": "disematkan",
+    "tcHide": "Sembunyikan di pengatur waktu",
+    "tcHidden": "tersembunyi",
+    "tcHideHidden": "Sembunyikan lagi",
+    "tcOk": "target hari ini tercapai",
+    "wAll": "Setiap hari"
 }

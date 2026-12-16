@@ -159,5 +159,17 @@
     "bkRemT": "Dema paşekeftê ye",
     "bkRemP": "Tomarên we tenê li ser vê amûrê ne û paşekefta dawî ji mehekê kevntir e. Heke telefon winda bibe an daneyên gerokê bên jêbirin, tomar jî diçin. Paşekeftekê daxînin û li cihekî ewle bihêlin (wek e-nameya xwe an peldankeke ewrî), an di Mîheng → Tomarên min de hevdemkirinê vekin.",
     "bkLater": "Piştî hefteyekê bîne bîra min",
-    "dlJson": "Paşekeftê daxîne (JSON)"
+    "dlJson": "Paşekeftê daxîne (JSON)",
+    "tcEdit": "Biguherîne",
+    "tcDone": "Qediya",
+    "tcEditP": "Bikişîne an bi tîran bilivîne. 📌 dizeliqîne, 👁 di demjimêrê de vedişêre.",
+    "tcUp": "Bilind bike",
+    "tcDown": "Nizm bike",
+    "tcPin": "Bizeliqîne",
+    "tcPinned": "zeliqandî",
+    "tcHide": "Di demjimêrê de veşêre",
+    "tcHidden": "veşartî",
+    "tcHideHidden": "Dîsa veşêre",
+    "tcOk": "armanca îro hat bicihanîn",
+    "wAll": "Her roj"
 }

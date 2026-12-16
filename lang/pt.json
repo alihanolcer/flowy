@@ -158,5 +158,17 @@
     "bkRemT": "Hora de fazer um backup",
     "bkRemP": "Seus dados estão só neste dispositivo e o último backup tem mais de um mês. Se o celular se perder ou os dados do navegador forem apagados, os dados somem. Baixe um backup e guarde em lugar seguro (por exemplo no seu e-mail ou numa pasta na nuvem), ou ative a sincronização em Configurações → Meus dados.",
     "bkLater": "Lembrar daqui a uma semana",
-    "dlJson": "Baixar backup (JSON)"
+    "dlJson": "Baixar backup (JSON)",
+    "tcEdit": "Editar",
+    "tcDone": "Pronto",
+    "tcEditP": "Arraste ou mova com as setas. 📌 fixa, 👁 oculta no cronômetro.",
+    "tcUp": "Mover para cima",
+    "tcDown": "Mover para baixo",
+    "tcPin": "Fixar",
+    "tcPinned": "fixada",
+    "tcHide": "Ocultar no cronômetro",
+    "tcHidden": "oculta",
+    "tcHideHidden": "Ocultar de novo",
+    "tcOk": "meta de hoje alcançada",
+    "wAll": "Todos os dias"
 }

@@ -158,5 +158,17 @@
     "bkRemT": "Lokacin ajiyar madadi ya yi",
     "bkRemP": "Bayananka suna wannan na’urar kaɗai, kuma madadin ƙarshe ya wuce wata ɗaya. Idan waya ta ɓace ko aka goge bayanan burauza, bayanan za su tafi. Sauke madadi ka ajiye a wuri mai aminci (misali a imel ɗinka ko babban fayil na girgije), ko kunna daidaitawa a Saituna → Bayanana.",
     "bkLater": "Tunatar da ni bayan mako ɗaya",
-    "dlJson": "Sauke madadi (JSON)"
+    "dlJson": "Sauke madadi (JSON)",
+    "tcEdit": "Gyara",
+    "tcDone": "An gama",
+    "tcEditP": "Ja, ko motsa da kibiyoyi. 📌 yana makala, 👁 yana ɓoyewa a agogon lokaci.",
+    "tcUp": "Matsa sama",
+    "tcDown": "Matsa ƙasa",
+    "tcPin": "Makala",
+    "tcPinned": "an makala",
+    "tcHide": "Ɓoye a agogon lokaci",
+    "tcHidden": "a ɓoye",
+    "tcHideHidden": "Sake ɓoyewa",
+    "tcOk": "an cimma burin yau",
+    "wAll": "Kowace rana"
 }

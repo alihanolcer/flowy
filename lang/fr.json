@@ -159,5 +159,17 @@
     "bkRemT": "C’est l’heure d’une sauvegarde",
     "bkRemP": "Vos données ne sont que sur cet appareil et votre dernière sauvegarde date de plus d’un mois. Si le téléphone est perdu ou les données du navigateur effacées, elles disparaissent. Téléchargez une sauvegarde et gardez-la en lieu sûr (par exemple dans vos e-mails ou un dossier cloud), ou activez la synchronisation dans Réglages → Mes données.",
     "bkLater": "Me le rappeler dans une semaine",
-    "dlJson": "Télécharger une sauvegarde (JSON)"
+    "dlJson": "Télécharger une sauvegarde (JSON)",
+    "tcEdit": "Modifier",
+    "tcDone": "Terminé",
+    "tcEditP": "Faites glisser ou utilisez les flèches. 📌 épingle, 👁 masque dans le minuteur.",
+    "tcUp": "Monter",
+    "tcDown": "Descendre",
+    "tcPin": "Épingler",
+    "tcPinned": "épinglée",
+    "tcHide": "Masquer dans le minuteur",
+    "tcHidden": "masquée",
+    "tcHideHidden": "Masquer à nouveau",
+    "tcOk": "objectif du jour atteint",
+    "wAll": "Chaque jour"
 }

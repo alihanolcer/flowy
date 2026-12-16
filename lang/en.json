@@ -700,7 +700,7 @@
     "dirSaved": "Backup written to the folder",
     "brokenT": "Your data couldn’t be opened, so it was restored from a backup",
     "brokenNone": "Your data couldn’t be opened. The damaged copy was kept and nothing was deleted.",
-    "updT": "New version: {0}.",
+    "updT": "New version: {0}. Your data and settings stay as they are.",
     "updGo": "Update",
     "updLater": "Not now",
     "oldVers": "Older versions",

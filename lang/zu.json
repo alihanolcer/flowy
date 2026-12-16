@@ -158,5 +158,17 @@
     "bkRemT": "Isikhathi sesipele",
     "bkRemP": "Amarekhodi akho akule divayisi kuphela, futhi isipele sokugcina sesidlule inyanga. Uma ifoni ilahleka noma idatha yesiphequluli isuswa, amarekhodi ayahamba. Dawunilode isipele usigcine endaweni ephephile (isibonelo ku-imeyili yakho noma kufolda yefu), noma uvule ukuvumelanisa kuZilungiselelo → Amarekhodi ami.",
     "bkLater": "Ngikhumbuze ngemuva kwesonto",
-    "dlJson": "Dawunilode isipele (JSON)"
+    "dlJson": "Dawunilode isipele (JSON)",
+    "tcEdit": "Hlela",
+    "tcDone": "Kuqediwe",
+    "tcEditP": "Hudula, noma uhambise ngemicibisholo. 📌 iyaphina, 👁 ifihla kusibali-sikhathi.",
+    "tcUp": "Khuphula",
+    "tcDown": "Yehlisa",
+    "tcPin": "Phina",
+    "tcPinned": "kuphiniwe",
+    "tcHide": "Fihla kusibali-sikhathi",
+    "tcHidden": "kufihliwe",
+    "tcHideHidden": "Fihla futhi",
+    "tcOk": "umgomo wanamuhla ufinyelelwe",
+    "wAll": "Nsuku zonke"
 }

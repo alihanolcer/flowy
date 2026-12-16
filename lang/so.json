@@ -158,5 +158,17 @@
     "bkRemT": "Waa waqtigii kaydka",
     "bkRemP": "Xogtaadu waxay ku jirtaa qalabkan oo keliya, kaydkii ugu dambeeyayna wuxuu dhaafay bil. Haddii taleefanku lumo ama xogta biraawsarka la tirtiro, xogtu way baxaysaa. Soo deji kayd oo meel ammaan ah dhig (tusaale ahaan iimaylkaaga ama gal daruur), ama ka daar isku waafajinta Dejinta → Diiwaannadayda.",
     "bkLater": "I xusuusi toddobaad kadib",
-    "dlJson": "Soo deji kaydka (JSON)"
+    "dlJson": "Soo deji kaydka (JSON)",
+    "tcEdit": "Wax ka beddel",
+    "tcDone": "Dhammaad",
+    "tcEditP": "Jiid, ama ku dhaqaaji falaarta. 📌 waa dhejin, 👁 waxay ku qarisaa saacadda.",
+    "tcUp": "Kor u qaad",
+    "tcDown": "Hoos u dhig",
+    "tcPin": "Dheji",
+    "tcPinned": "la dhejiyay",
+    "tcHide": "Ku qari saacadda",
+    "tcHidden": "qarsoon",
+    "tcHideHidden": "Mar kale qari",
+    "tcOk": "yoolka maanta waa la gaaray",
+    "wAll": "Maalin kasta"
 }

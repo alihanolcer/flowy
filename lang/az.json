@@ -159,5 +159,17 @@
     "bkRemT": "Ehtiyat nüsxə vaxtıdır",
     "bkRemP": "Qeydləriniz yalnız bu cihazdadır və son ehtiyat nüsxədən bir aydan çox keçib. Telefon itsə və ya brauzer məlumatı silinsə, qeydlər də gedir. Ehtiyat nüsxə yükləyib təhlükəsiz yerdə saxlayın (məsələn e-poçtunuzda və ya bulud qovluğunda) və ya Ayarlar → Qeydlərim bölməsində sinxronizasiyanı açın.",
     "bkLater": "Bir həftə sonra xatırlat",
-    "dlJson": "Ehtiyat nüsxəni yüklə (JSON)"
+    "dlJson": "Ehtiyat nüsxəni yüklə (JSON)",
+    "tcEdit": "Redaktə et",
+    "tcDone": "Hazır",
+    "tcEditP": "Sürüşdürün və ya oxlarla yerini dəyişin. 📌 sabitləyir, 👁 taymerdə gizlədir.",
+    "tcUp": "Yuxarı",
+    "tcDown": "Aşağı",
+    "tcPin": "Sabitlə",
+    "tcPinned": "sabitlənib",
+    "tcHide": "Taymerdə gizlət",
+    "tcHidden": "gizli",
+    "tcHideHidden": "Yenidən gizlət",
+    "tcOk": "bugünkü hədəfə çatıldı",
+    "wAll": "Hər gün"
 }

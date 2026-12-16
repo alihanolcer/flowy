@@ -158,5 +158,17 @@
     "bkRemT": "Wakati wa kuhifadhi nakala",
     "bkRemP": "Rekodi zako ziko kwenye kifaa hiki pekee na nakala ya mwisho ina zaidi ya mwezi. Simu ikipotea au data ya kivinjari ikifutwa, rekodi zinapotea. Pakua nakala na uiweke mahali salama (kwa mfano kwenye barua pepe au folda ya wingu), au washa usawazishaji kwenye Mipangilio → Rekodi zangu.",
     "bkLater": "Nikumbushe baada ya wiki",
-    "dlJson": "Pakua nakala (JSON)"
+    "dlJson": "Pakua nakala (JSON)",
+    "tcEdit": "Hariri",
+    "tcDone": "Imekamilika",
+    "tcEditP": "Buruta, au sogeza kwa mishale. 📌 inabandika, 👁 inaficha kwenye kipima muda.",
+    "tcUp": "Sogeza juu",
+    "tcDown": "Sogeza chini",
+    "tcPin": "Bandika",
+    "tcPinned": "imebandikwa",
+    "tcHide": "Ficha kwenye kipima muda",
+    "tcHidden": "imefichwa",
+    "tcHideHidden": "Ficha tena",
+    "tcOk": "lengo la leo limefikiwa",
+    "wAll": "Kila siku"
 }

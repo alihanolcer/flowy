@@ -159,5 +159,17 @@
     "bkRemT": "Hora de hacer una copia",
     "bkRemP": "Sus datos solo están en este dispositivo y su última copia tiene más de un mes. Si pierde el móvil o borra los datos del navegador, se pierden. Descargue una copia y guárdela en un lugar seguro (por ejemplo en su correo o en una carpeta en la nube), o active la sincronización en Ajustes → Mis datos.",
     "bkLater": "Recordármelo en una semana",
-    "dlJson": "Descargar copia (JSON)"
+    "dlJson": "Descargar copia (JSON)",
+    "tcEdit": "Editar",
+    "tcDone": "Listo",
+    "tcEditP": "Arrastra o muévelas con las flechas. 📌 fija, 👁 oculta en el temporizador.",
+    "tcUp": "Subir",
+    "tcDown": "Bajar",
+    "tcPin": "Fijar",
+    "tcPinned": "fijada",
+    "tcHide": "Ocultar en el temporizador",
+    "tcHidden": "oculta",
+    "tcHideHidden": "Volver a ocultar",
+    "tcOk": "objetivo de hoy cumplido",
+    "wAll": "Todos los días"
 }
