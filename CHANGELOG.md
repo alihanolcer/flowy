@@ -2,6 +2,11 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.16zc
+- Hava: kuşlar artık kanat çırpıp süzülen, gövdesi ve kuyruğu olan kuşlar; ekranı yavaşça tek yönde geçiyorlar. Sağ altta yavaşça dolaşan, halkaları kıvrılan bir hortum. · Air: birds now have a body and tail, flap and glide, and cross the screen slowly in one direction. A slowly wandering tornado with twisting rings at the bottom right.
+- “Hareketli tema”nın adı “Dinamik görseller” oldu. Yanına hareket hızı ayarı geldi: çok yavaş, yavaş, normal, hızlı. · “Moving theme” is now “Dynamic visuals”, with a motion speed setting next to it: very slow, slow, normal, fast.
+- Düzeltme: hareket açıkken bazı bulutlar, yapraklar ve dönen şekiller ekranın köşesine kayıyordu (CSS hareketi SVG konumunu siliyordu). · Fix: with motion on, some clouds, leaves and spinning shapes jumped to the corner of the screen (the CSS motion replaced their SVG position).
+
 ## 2026.12.16zb
 - Rehberin başında konu seçimi: Molalar, Plan, Ölçer, aklınıza gelenler, eşitleme, görünüm, erişilebilirlik, kısayollar, ücret ve gizlilik. Her seçeneğin altında ne ekleyeceği yazar; işaretlenenler rehbere eklenir, kaldırılanlar çıkar. Seçim hatırlanır. 23 dile çevrili. · The guide starts with topics to pick: breaks, Plan, Progress, stray thoughts, sync, look, accessibility, shortcuts, cost and privacy. Each says what it adds; ticked ones are added to the guide, unticked ones removed. The choice is remembered. Translated into all 23 languages.
 - Ayarlar'da Molalar ve Görünüm açık başlar, diğer bölümler kapalı. · In Settings, Breaks and Look start open; the other sections start closed.

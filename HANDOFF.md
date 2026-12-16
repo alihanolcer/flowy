@@ -363,3 +363,5 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - 2026.12.16za: Ayarlar/Ekstra bölümleri varsayılan kapalı (Alihan: "şu anlık gizli olsun"). `SEC_OPEN`'da yalnız Ölçer bölümleri kaldı. Üstteki simgeye basınca bölüm açılıyor. `.fb` 48 px. **Sorulacak:** hangi bölümler varsayılan açık olsun (öneri: Molalar ve Görünüm).
 
 - 2026.12.16zb: Rehber konuları (`GTOP`, `guideT()`, `S.settings.guideT`, varsayılan eşitleme+gizlilik; metinler `gt*`, 23 dilde). Ayarlar'da Molalar ve Görünüm varsayılan açık (Alihan onayladı). Büyü kazanı. **Hata bulundu ve düzeltildi:** `DECO` içinde ejder satırının sonunda eski `buyu` ikinci kez duruyordu ve yenisini eziyordu. Hilal parıltısı `.moon` + `--mc`.
+
+- 2026.12.16zc: Hava kuşları (`dBird`, `a-fy` tek yönlü uçuş, `a-wg` kanat), hortum (`a-tz`). `animL` → "Dinamik görseller"; hız `S.settings.animSpd` (0.4/0.7/1/1.5), `applySpd()` Web Animations API ile `#deco` içindeki tüm animasyonların `playbackRate`'ini ayarlıyor. **Kural:** `a-*` sınıfı ile SVG `transform` özniteliği aynı öğede olmasın (CSS animasyonu özniteliği eziyor); sınıfı dış `<g>`'ye, transform'u içe koy. `animSpd`, `spdVS/S/N/F` yalnız TR/EN.
