@@ -127,7 +127,7 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 .view{padding-top:12px;padding-bottom:48px}
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}.stage>.timer{grid-row:span 2}.stage>.panel:has(#parklist){grid-column:2}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.stage>.timer{grid-row:auto}.stage>.panel:has(#parklist){grid-column:auto}}
-.deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}@media (max-width:640px){.deco .x{}}#v-simdi .stage>*:not(.deco){position:relative;z-index:1}
+.deco{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden}@media (max-width:640px){.deco .x{}}#v-simdi .stage>*:not(.deco){position:relative;z-index:1}
 .deco svg{position:absolute;inset:0;width:100%;height:100%}.deco.tall svg{top:auto;height:auto;aspect-ratio:800/520}
 .timer{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0}
 .ringbox{position:relative;width:min(380px,82vw);aspect-ratio:1}
@@ -738,7 +738,7 @@ let SRK=null;function say(m){const e=$('#sr');if(!e)return;e.textContent='';setT
 function srState(){const k=S.run?(S.run.ps?'p':'r'+S.run.task):S.brk?'b':'i';if(SRK!==null&&k!==SRK)say(k[0]==='r'?t('inFocus')+' · '+tname(S.run.task):k==='p'?t('paused'):k==='b'?t('brk')+' · '+t('brkOf',S.brk.len):t('ready'));SRK=k}
 /* the theme art sits in the four corners of the screen, so it shows on any screen size */
 function fitDeco(){const d=$('#deco');if(!d)return;let v=d.querySelector(':scope>svg');if(!v){const xs=d.querySelectorAll('svg.dc');if(!xs.length)return;v=xs[0];d.innerHTML='';d.appendChild(v)}v.setAttribute('viewBox','0 0 800 520');v.removeAttribute('class');const tall=innerHeight>innerWidth*1.05;v.setAttribute('preserveAspectRatio',tall?'xMidYMax meet':'xMidYMid slice');d.classList.toggle('tall',tall)}
-addEventListener('resize',()=>fitDeco());
+let dW=0;addEventListener('resize',()=>{if(innerWidth!==dW){dW=innerWidth;fitDeco()}});
 function applySkin(){
  const st=S.settings,root=document.documentElement,c=st.custom;
  root.style.colorScheme=st.mode==='system'?'':st.mode;if(st.mode==='system')delete root.dataset.theme;else root.dataset.theme=st.mode;
@@ -897,7 +897,7 @@ async function safeAct(a,el){
  else if(a==='dir-off'){try{await idb('kv','readwrite',st=>st.delete('dir'))}catch(e){}renderSnaps()}}
 
 /* ---------- updates: never without asking (web version) ---------- */
-const APP_VER='2026.12.16n';let UPD=null;
+const APP_VER='2026.12.16o';let UPD=null;
 const updOn=()=>location.protocol==='https:'&&!HASCLAUDE()&&'serviceWorker' in navigator&&!/\/versions\//.test(location.pathname);
 async function updCheck(){if(!updOn())return;try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(!v||!v.v||v.v===APP_VER)return;UPD=v;if(S.settings.upd==='auto')updApply();else renderUpd()}catch(e){}}
 function renderUpd(){const b=$('#updbar');if(!b)return;if(!UPD){b.hidden=true;return}const n=UPD.notes?(UPD.notes[lang]||UPD.notes.en||''):'';
