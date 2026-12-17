@@ -2,6 +2,11 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.17d
+- Ekstra’da yeni “Çalışma araçları” bölümü: ilk adım, “Bir engel çıkarsa…”, yorgunluk, odak puanı, mini WOOP ve son 4 haftanın oranı tek yerde, her biri ayrı açılıp kapanıyor. Kısayollar Ayarlar’a taşındı. · A new “Study tools” section in Extras: first step, “If something gets in the way…”, tiredness, focus rating, mini WOOP and the last 4 weeks’ share in one place, each with its own switch. Shortcuts moved to Settings.
+- Arama kutusu yenilendi ve Ekstra’da da var: gündelik kelimeleri anlıyor (ör. “karanlık mod”, “yedek”, “senkron”), yazım hatalarını tahmin ediyor. Görünüm’den kapatılabiliyor. · The search box is redesigned and also in Extras: it understands everyday words (e.g. “dark mode”, “backup”, “sync”) and guesses typos. It can be turned off in Look.
+- Kurmancî çevirisi tamamlandı. · The Kurmanji translation is complete.
+
 ## 2026.12.17c
 - Güvenlik: Flowy yalnızca kendi betiğini çalıştırıyor. Yedekten, eşitleme sunucusundan, odadan ve çeviri dosyalarından gelen veri içeri alınmadan temizleniyor. · Security: Flowy runs only its own script. Data from backups, the sync server, rooms and translation files is cleaned before it comes in.
 - “Başka bir cihazı bağla” bağlantısı ve e-posta bağlantısıyla giriş, bağlanmadan önce sunucuyu ya da hesabı gösterip soruyor. Çıkış yapınca oturum sunucuda da kapanıyor. · The “Connect another device” link and email-link sign-in show the server or account and ask before connecting. Signing out also ends the session on the server.
