@@ -2,6 +2,16 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.17g
+- Yeni rehber, her ekranda tek soru: önce dil (sonradan değiştirilebileceği yazıyor), sonra Flowy'nin amacı, öne çıkanları ve dayandığı çalışmalar; ne için kullanacağınız, dersleriniz (AKTS ve ders saatiyle), haftada neye kaç saat, mola, görünüm, cihazlar arası aktarma ve ayarlar hakkında bilgi isteyip istemediğiniz. · New guide, one question per screen: language first (with a note that it can be changed), then what Flowy is for, what stands out and the studies behind it; what you'll use it for, your courses (with ECTS and class hours), hours per week for each, breaks, look, moving records between devices, and whether you want to hear more about the settings.
+- Rehberi geçenlere hazır görev listesi verilmiyor, yalnızca “Çalışma” adında tek bir görev. · Skipping the guide no longer adds a ready-made task list, only one task called “Focus”.
+- Ayarları şimdi öğrenmek istemeyenlere sayaç dururken günde en fazla bir kısa ipucu; kapatılabilir. · If you don't want the settings explained now, you get at most one short tip a day while the timer isn't running; you can turn it off.
+- Ayarlar → Kayıtlarım'da “Aktarma bağlantısı oluştur”: sunucu olmadan kayıtları başka bir cihaza taşır. · Settings → My data has “Make a transfer link”: moves your records to another device without a server.
+- Blok sonu ekranı: önce odak puanı, notlar katlanmış, mola düğmesi en altta. · End-of-block screen: focus rating first, notes folded, break button at the bottom.
+- “(isteğe bağlı)” etiketleri kalktı; rehberin başında bir kez her şeyin isteğe bağlı olduğu yazıyor. · The “(optional)” labels are gone; the guide says once at the start that everything is optional.
+- Türkçe dışındaki dillerde Ölçer sayfasının başlığı o dildeki ad, yanında küçük “Ölçer”. Rehberde 5 tema, gerisi Ayarlar'da. · Outside Turkish the Progress page heading is the translated name with a small “Ölçer” beside it. The guide shows 5 themes, the rest are in Settings.
+- Pomodoro düzeni Ekstra → Çalışma araçları'na taşındı. Mola seçeneklerinde makale künyesi yerine sade adlar. “1 blocks” düzeltildi. · The Pomodoro setup moved to Extra → Study tools. Break options have plain names instead of citations. Fixed “1 blocks”.
+
 ## 2026.12.17f
 - Telefonda Başla düğmesi halkanın hemen altında; kısa ekranlarda halka küçülüyor, düğme kaydırmadan görünüyor. “İlk somut adımım” alanı düğmenin altına geçti. · On phones the Start button sits right under the ring; on short screens the ring shrinks so the button shows without scrolling. The “first concrete step” field moved below it.
 - Rehber, Geç ya da Bitir denmeden kapanırsa Flowy açılınca yeniden geliyor. · The guide comes back when Flowy opens if it was closed without Skip or Done.

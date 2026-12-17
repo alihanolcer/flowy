@@ -73,6 +73,9 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- **2026.12.17g yayınlandı**: rehber yeniden yazıldı (`obSteps()`: lang, hi, what, crs [Dersler seçiliyse], week, brk, look, dev, tips; Hakkında'dan açılınca hi, dev, gt). Haftalık saatler `OB.wh`, dersler `OB.crs` → görevde `course:true, ects, expH`. Geç → tek görev `tw` (`obN_gen`). İpuçları: `S.settings.tips` (1/0), `tipSeen`, `tipNow`, `tipDay`; `#sugg` kartında, blok sonu paneli açıkken gösterilmez. Aktarma bağlantısı `#al=g…` (gzip + base64url; `xferMake`/`xferIn` `window`'a bağlı çünkü blok içindeki async fonksiyonlar yukarı taşınmıyor). Blok sonu: puan üstte, notlar `#endnotes`, düğmeler altta. Pomodoro `#s-tools`'ta. “(isteğe bağlı)” etiketleri kaldırıldı, rehberde `obOpt`. Ölçer başlığı `#olcmain` (navLog), `#olcsub` Türkçe dışında “Ölçer”.
+  - Bilinçli bırakılan: Ölçer'de 1 dakikanın altı saniyeyle gösteriliyor (0 dk görünmesin diye), Plan'da dakikayla.
+  - GitHub depo ayarları (Website alanı, dal koruması) bu oturumdan değiştirilemiyor; Alihan'ın yapması gerekiyor.
 - **2026.12.17f yayınlandı** (Alihan istedi): çok günlük kullanım simülasyonu (Playwright, saat ileri sarılarak 10 gün), her sekmede bütün güvenli düğmeler ve ayarlar denendi, metinler yapay zekâ kalıpları için tarandı (temiz), güvenlik testleri geçti. Düzeltilenler CHANGELOG'da. Dikkat: `index.html` değişince `node tools/csp.mjs` şart; bugün iki commit bunu atlayıp siteyi açılmaz hale getirdi. `git config core.hooksPath tools/hooks` artık bu klonda açık.
   - Başla düğmesi (`#ctl`) artık `#stepbox`'tan önce; `.ringbox` genişliği ekran yüksekliğine göre (`100svh - 490px`, en az 210px).
   - `useStart()`: ilk oturumun günü; `planHist` bundan önceki günleri saymıyor.

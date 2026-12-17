@@ -10,12 +10,12 @@ async def main():
     # onboarding
     h=await H().start(phone=True)
     lab=await h.js("document.querySelector('#onb').getAttribute('aria-labelledby')+'|'+(document.querySelector('#onbh')||{}).textContent")
-    ok('Flowy' in lab, 'onboarding labelled: '+lab)
+    ok(lab.startswith('onbh|') and len(lab)>6, 'onboarding labelled: '+lab)
     dots=[]
-    for i in range(6):
+    for i in range(8):
         dots.append(await h.js("document.querySelectorAll('#onbbox .dots i').length"))
         await h.js("[...document.querySelectorAll('#onbbox button.pri')].pop().click()"); await h.pg.wait_for_timeout(200)
-    ok(dots==[0,4,4,4,4,0],'dots per step '+str(dots))
+    ok(dots==[8]*8 and await h.js("document.querySelector('#onb').hidden"),'guide: 8 steps, then closes '+str(dots))
     # core flow
     await h.act('start'); await h.ff(10*60000); await h.act('pause'); await h.ff(3*60000); await h.act('resume'); await h.ff(30*60000)
     await h.pg.reload(); await h.pg.wait_for_timeout(500)
@@ -40,7 +40,7 @@ async def main():
     await A.bring_to_front(); await A.evaluate("location.hash='#simdi'"); await A.wait_for_timeout(300)
     await A.evaluate("document.querySelector('[data-act=start]').click()"); await A.wait_for_timeout(800)
     await B.bring_to_front(); await B.evaluate("location.hash='#simdi'"); await B.wait_for_timeout(300)
-    await B.evaluate("(()=>{const b=[...document.querySelectorAll('#v-simdi button')].filter(b=>b.innerText.trim()==='+5');b[1].click()})()"); await B.wait_for_timeout(800)
+    await B.evaluate("(()=>{const b=[...document.querySelectorAll('#v-simdi button')].filter(b=>b.innerText.trim()==='+5');b[0].click()})()"); await B.wait_for_timeout(800)
     await A.reload(); await A.wait_for_timeout(700)
     s=await A.evaluate("JSON.parse(localStorage.getItem('akis.v1'))")
     ok(bool(s['run']) and any(x.get('adj') for x in s['sessions']),'two tabs: run and +5 both kept')
@@ -56,9 +56,9 @@ async def main():
     ok(await c.js("document.querySelectorAll('#onbbox button').length")>0 and not [e for e in c.errs if 'Content Security Policy' in e],'app runs under its CSP '+str([e[:80] for e in c.errs if 'Content Security' in e]))
     await c.close()
     h=await H().start(phone=True,clock=False); await h.act('ob-skip')
-    await h.js("(()=>{const S=JSON.parse(localStorage.getItem('akis.v1'));S.tasks[4].name='Moleküler Biyoloji ve Genetik Yüksek Lisans Tezi Literatür Taraması';localStorage.setItem('akis.v1',JSON.stringify(S))})()")
+    await h.js("(()=>{const S=JSON.parse(localStorage.getItem('akis.v1'));S.tasks[0].name='Moleküler Biyoloji ve Genetik Yüksek Lisans Tezi Literatür Taraması';localStorage.setItem('akis.v1',JSON.stringify(S))})()")
     await h.pg.reload(); await h.pg.wait_for_timeout(500)
-    await h.js("const s=document.querySelector('#task');s.value='t4';s.dispatchEvent(new Event('change',{bubbles:true}))")
+    await h.js("const s=document.querySelector('#task');s.value=JSON.parse(localStorage.getItem('akis.v1')).tasks[0].id;s.dispatchEvent(new Event('change',{bubbles:true}))")
     w=await h.js("Math.round(document.querySelector('#task').getBoundingClientRect().right)")
     ok(w<=390,'long name select right edge '+str(w))
     await h.close()
