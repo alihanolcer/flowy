@@ -109,6 +109,15 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 - **Task cards** (`#tcards`, `renderCards()`, `cardOrder()`): pinned (`x.pin`) first, then tasks with a goal today (`tView>0`, highlighted until reached), then the rest. `x.hideNow` hides a task in the timer only. Order is the order of `S.tasks` (`tcOrder()`). The hidden `<select id="task">` is still the source of the chosen task.
 - **Security:** a `<meta>` Content-Security-Policy allows network requests only to `*.supabase.co`; add any new host there. The encryption key lives in IndexedDB (`flowy-key`) as a non-extractable CryptoKey; never write it to `localStorage`. Data from study rooms is untrusted: whitelist and escape every field.
 
+## 5e. Research-based features (after 2026.12.17a)
+
+Background and sources: `docs/arastirma-odak-mola-planlama.md` (feature table, items 1–10). Items 2, 4, 6 and 7 are built:
+
+- **If-then line** (`#ifthen`, under `#firststep`, only when `askStep` is on): saved as `S.run.ift` and then `s.ift`, shown in `#runstep` and in the log.
+- **Long break suggestion:** `sinceRest()` adds up today's focus since the last gap of `K('longGap')` minutes. At `K('longAfter')` or more, `stopRun` raises `brkMin` to `K('longBrk')` (capped by `brkMax`), and the end panel shows `longSug`.
+- **Reflection and result:** `#endlearn` and `#endres` in the end panel, saved as `s.learn` and `s.res` (keys removed when empty). They show in the log row, the report (with "what I did") and the CSV notes.
+- **Own history in Plan → Today:** `planHist(id)` = done ÷ planned over the 28 days before today, only with 3 or more planned days. Shown under the task name with `histPct`/`histTip`.
+
 ## 6. Compatibility and size
 
 - A generated block between `/*compat:light-dark*/` and `/*/compat*/` gives older browsers (before 2024) the same colors without `light-dark()`. If you change theme colors, update that block too (or regenerate it from the `light-dark()` rules).

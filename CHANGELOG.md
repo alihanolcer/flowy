@@ -2,6 +2,12 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## Sıradaki sürüm · Next release
+- “İlk somut adımım”ın altında isteğe bağlı “Bir engel çıkarsa…” satırı. Yazdığınız plan sayaç çalışırken görünür. · An optional “If something gets in the way…” line under “My first concrete step”. Your plan shows while the timer runs.
+- Gün içinde uzun bir ara vermeden yaklaşık 2,5 saat odaklandıysanız, blok sonunda 25 dakikalık bir mola önerilir. Eşikler İnanılmaz detaylı ayarlar’dan değiştirilebilir. · After about 2.5 hours of focus without a long rest, the end of a block suggests a 25-minute break. The thresholds can be changed in Very detailed settings.
+- Blok sonunda isteğe bağlı “Ne öğrendim, neyi anlamadım?” ve “Sonuç” alanları. Kayıtta, raporda ve CSV’de görünür. · Optional “What did I learn, what’s unclear?” and “Result” fields at the end of a block. They show in the log, the report and the CSV.
+- Plan → Bugün: en az 3 günü planlanmış görevlerde son 4 haftada yapılanın planlanana oranı görünür. · Plan → Today: for tasks planned on at least 3 days, the share of planned time you actually did over the last 4 weeks.
+
 ## 2026.12.17a
 - Varsayılan tema artık Su. Flowy’nin simgesi de su temasının renklerinde (mavi halka, turkuaz dalga). Kendi temasını seçmiş olanlarda bir şey değişmez. · Water is now the default theme, and Flowy’s icon uses its colours (blue ring, turquoise wave). Nothing changes for people who already picked a theme.
 - İhtiyaç ve duygu notu yeni kullanıcılarda ve bu ayara hiç dokunmamış olanlarda açık geliyor. Ekstra → Bloklar ve düzen’den kapatılabilir. · The needs and feelings note is on for new people and for anyone who never touched that setting. It can be turned off in Extras → Blocks and layout.

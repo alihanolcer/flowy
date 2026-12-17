@@ -403,3 +403,15 @@ Tam kelimesi kelimesine döküm yok. Konuşma çok uzadığı için önceki kıs
 - **Testler:** `tests/regression.py` axe'tan önce sayfanın başına dönüyor (Ayarlar'daki yapışkan simge çubuğu yüzünden yanlış "target-size" uyarısı çıkıyordu). 20/20 geçiyor.
 - **Çeviri durumu:** diğer 23 dilde metinlerin yalnızca ~%20'si çevrili (çekirdek arayüz). Bu turda görev kartı metinleri (`tc*`, `wAll`) eklendi. Kalanlar İngilizceye düşüyor. Almancada 360 px ekranda "Einstellungen" sekmesi kesiliyor.
 - **Sırada:** bilimsel araştırma (odak, motivasyon, sayaçlar, planlama, araçlar). Alihan kapsamı onayladı: önce sayaç türleri, sonra planlama, motivasyon, araçlar.
+
+## Güncelleme: 17 Aralık, araştırmadan gelen özellikler (sürüm yok, yalnızca push)
+
+Alihan, `docs/arastirma-odak-mola-planlama.md` tablosundaki 7, 2, 4 ve 6'yı onayladı. Hepsi yapıldı ve push'landı (`ef2c5d6`). Sürüm (`version.json`) henüz atlanmadı; Alihan'a sorulacak.
+
+- **4:** "Bir engel çıkarsa…" satırı (`#ifthen`), sayaç çalışırken bir kez görünüyor.
+- **2:** günün toplam odağı uzun bir ara vermeden `longAfter` (150 dk) dakikayı geçince önerilen mola `longBrk` (25 dk) oluyor; bitiş panelinde açıklama var. Üç sayı da İnanılmaz detaylı ayarlar'da.
+- **7:** bitiş panelinde "Ne öğrendim, neyi anlamadım?" ve "Sonuç" alanları; kayıt, rapor ve CSV'de görünüyor.
+- **6:** Plan → Bugün'de görev adının altında son 4 haftanın yapılan/planlanan oranı (en az 3 planlı gün).
+- **Test:** Playwright ile telefon boyutunda dördü denendi, taşma ve hata yok; `regression.py` 20/20.
+- **Çeviri:** yeni metinler yalnızca Türkçe ve İngilizce.
+- **Sırada (onay bekliyor):** tablodaki 1, 3, 5, 8, 9, 10.
