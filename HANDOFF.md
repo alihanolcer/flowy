@@ -73,6 +73,9 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- 17 Aralık, sürümsüz (sonraki sürüme girecek):
+  - Görünüm simgesi suluboya paleti ve fırçası oldu (`ICO.look`).
+  - Tanıtım Geç ya da Bitir denmeden kapatılırsa uygulama açılınca yeniden gelir. İşaret senkronlanmaz, cihazda `localStorage['flowy.obOpen']` olarak durur.
 - 2026.12.16n–r:
   - tek parça tema çizimi (bilgisayarda tam ekran, telefonda altta)
   - Ölçer'de simgeli ve açılır kapanır başlıklar
