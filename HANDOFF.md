@@ -466,3 +466,10 @@ Testler: `regression.py` 21/21, güvenlik (t19, t20), oda (t17), şifreleme (t5,
 - **Arama:** tek `.sfind` kutusu, açık olan sayfaya taşınıyor (`placeFind`), Görünüm'deki `findOn` ile kapanıyor. Eşleşme: kelime başı, gündelik kelimeler (`SYN`: kelime → bölüm ve bazen tam ayar), Türkçe ek yumuşaması (son harfsiz deneme), yazım hatası tahmini (komşu harf değişimi 1 sayılır; 6+ harfte 2 hata) ve "“x” için sonuçlar" notu. Yeni gündelik kelime eklemek için `SYN` listesine yazın.
 - **Kurmancî %100** (Claude taslağı, anadili konuşan birinin bakması iyi olur). Soranî hâlâ %19.
 - **Başka oturumun güvenlik çalışması** (Alihan yapıştırdı: exploit.py, delivery.py, room_xss.py, yama). Yamanın içeriği 17c'de zaten vardı (`_config.yml`, sürüm atlama, logout, e-posta linki onayı, çeviri temizliği, parola 12). Haklı olduğu bir nokta: t5/t17/t19/t20 testleri depoda değildi. Şimdi `tests/security.py` var (oda saldırısı şifreli odaya uyarlandı, kötü yedek, sahte cihaz/e-posta/oda linkleri, çeviri, çerçeve); CI'da çalışıyor. Güncelde 13/13; 2026.12.16'ya karşı 7'si kırmızı, yani test boşuna geçmiyor.
+
+## Güncelleme: 17 Aralık, sürümler 2026.12.17d ve 17e
+
+- **17d:** Çalışma araçları bölümü, kısayollar Ayarlar'da, yeni arama, Kurmancî tam.
+- **17e:** Soranî tam (927 metin, Claude taslağı). Kurmancî ve Soranî'ye arama metinleri de eklendi. Dar ekranda sağdan sola düzen denendi, taşma yok.
+- Alihan "sormana gerek yok, devam et" dedi: kalan işler sırayla yapılıp sürüm çıkarılabilir.
+- **Sırada olabilecekler:** diğer dillerin çevirisi (her biri ~%20, en kalabalık kullanıcı kitlesine göre: Arapça, Farsça, İspanyolca…), Dependabot'un action güncellemelerini (v4 → v7) birleştirmek (testleri geçti).
