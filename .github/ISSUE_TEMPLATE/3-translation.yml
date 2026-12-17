@@ -10,5 +10,5 @@ body:
       required: true
   - type: textarea
     attributes:
-      label: Ne değişmeli? · What should change?
-      description: "Yanlış metin → doğrusu. Ya da yeni dil dosyasını buraya ekleyin. · Wrong text → right text. Or attach a new language file."
+      label: Ne önerirsiniz? · What would you suggest?
+      description: "Şu anki metin → önerdiğiniz metin. Ya da yeni dil dosyasını buraya ekleyin. · Current text → your suggestion. Or attach a new language file."

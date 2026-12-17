@@ -19,7 +19,7 @@ Ayrıntılar ve Weblate için `TRANSLATING.md` dosyasına bakın.
 3. Yeni bir dil eklediyseniz `index.html` içinde `LANGS` listesine dilin kodunu ve kendi dilindeki adını ekleyin. Sağdan sola yazılan bir dilse `RTL` listesine de ekleyin.
 4. Pull Request gönderin ya da dosyayı bir Issue'ya ekleyin.
 
-Kod yazmak zorunda değilsiniz. Sadece "şu kelime yanlış, doğrusu bu" demeniz de çok işe yarar.
+Kod yazmak zorunda değilsiniz. Sadece "şu kelimenin yerine bunu öneriyorum" yazmanız da çok işe yarar.
 
 ### Kod
 
@@ -27,7 +27,7 @@ Flowy tek bir `index.html` dosyası. Yapısı `AI-GUIDE.md` dosyasında anlatıl
 
 ### Birlikte
 
-Burada herkesin rahat hissetmesini istiyorum. Bir şey sizi rahatsız ederse bana yazın, birlikte konuşalım.
+Burada herkesin rahat ve güvende hissetmesini istiyorum. Bir şey size zor geldiyse ya da rahat hissetmediyseniz bana yazın, birlikte konuşalım.
 
 ## English
 
@@ -46,7 +46,7 @@ See `TRANSLATING.md` for details and Weblate.
 3. If you added a new language, add its code and its name in your language to the `LANGS` list in `index.html`. If it's written right to left, add it to the `RTL` list too.
 4. Send a pull request or attach the file to an issue.
 
-You don't have to write code. Just saying "this word is wrong, the right one is this" helps a lot.
+You don't have to write code. Just writing "I'd suggest this word instead of that one" helps a lot.
 
 ### Code
 
@@ -54,4 +54,4 @@ Flowy is a single `index.html` file. Its structure is explained in `AI-GUIDE.md`
 
 ### Together
 
-I want everyone to feel at ease here. If something bothers you, write to me and we'll talk it through.
+I want everyone to feel at ease and safe here. If something was hard for you or you didn't feel at ease, write to me and we'll talk it through.

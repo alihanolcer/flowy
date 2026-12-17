@@ -4,7 +4,7 @@
 
 Flowy'nin metinleri `index.html` içindeki `L` sözlüğünde Türkçe ve İngilizce olarak durur. Diğer diller `lang/<kod>.json` dosyalarındadır. Eksik bir metin İngilizce görünür.
 
-`lang/en.json` çevirmenler için kaynaktır. Elle değiştirmeyin, `L`'den üretilir:
+`lang/en.json` çevirmenler için kaynaktır. `L`'den üretildiği için elle yapılan değişiklikler bir sonraki üretimde kaybolur:
 
 ```sh
 node tools/l10n.mjs export    # L değişince lang/en.json'u yeniler
@@ -26,7 +26,7 @@ Proje sahibinin kurulum adımları:
 3. Weblate'in değişiklikleri depoya geri yazması için ya Weblate'e yazma izni verin ya da "push" ayarını çekme isteği (GitHub pull request) olarak seçin. İkincisi daha güvenli.
 4. Projeyi kurduktan sonra ücretsiz **Libre** planını isteyin.
 
-Türkçe yalnız `index.html` içinde yaşar, `lang/` klasöründe Türkçe dosya yoktur. Weblate'te Türkçe çeviri eklenmemeli.
+Türkçe yalnız `index.html` içinde yaşar, `lang/` klasöründe Türkçe dosya yoktur. Weblate'te Türkçe çeviri eklenirse uygulamaya ulaşmaz, o yüzden eklemenize gerek yok.
 
 ### Yapay zekâ ile çeviri (az token)
 
@@ -42,13 +42,13 @@ Yapay zekâdan aynı biçimde (`{"de":{"anahtar":"çeviri"}}`) dönmesini isteyi
 node tools/l10n.mjs merge ceviri.json    # {0} yer tutucularını kontrol ederek ekler
 ```
 
-Zor diller (am, ha, so, yo, zu, ku, ckb, hy gibi) için daha güçlü bir model kullanın, diğerleri için daha hafif bir model yeter. Emin olunmayan çevirileri anadili konuşan biri kontrol etmeli.
+Zor diller (am, ha, so, yo, zu, ku, ckb, hy gibi) için daha güçlü bir model kullanın, diğerleri için daha hafif bir model yeter. Emin olunmayan çevirilere anadili konuşan biri bakarsa çok iyi olur.
 
 ## English
 
 Flowy's texts live in the `L` dictionary in `index.html` (Turkish and English). Other languages are in `lang/<code>.json`; anything missing shows in English.
 
-`lang/en.json` is the source for translators. Don't edit it by hand; it is generated from `L` with `node tools/l10n.mjs export`. `node tools/l10n.mjs status` shows how much of each language is done.
+`lang/en.json` is the source for translators. It is generated from `L` with `node tools/l10n.mjs export`, so changes made by hand are lost the next time it is generated. `node tools/l10n.mjs status` shows how much of each language is done.
 
 **Volunteers:** Flowy will be translated on Hosted Weblate (free for open-source projects). The link will be added here. Until then, edit the files in `lang/` and send a pull request.
 

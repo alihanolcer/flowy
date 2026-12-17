@@ -19,6 +19,8 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 7. Keep the UI minimal. The author prefers icons with small "i" tooltips over long on-screen text.
 8. After editing, tell the user in 2–3 plain sentences what changed and how to test it.
 9. **No fixed rules without asking.** If you need a number or rule (a limit, a threshold, a cap, a default), make it adjustable: add it to `KDEF`/`KLIM` (it then appears under Very detailed settings) and, if it is something people often want to change, also next to where the rule is explained. Otherwise ask Alihan first.
+10. **Write texts in the spirit of Nonviolent Communication (Rosenberg).** Describe what happened instead of judging it ("That passphrase didn’t unlock it", not "Wrong passphrase"). Ask instead of ordering, and give the reason for a warning ("Please don’t paste the secret key: whoever has it can reach everything on your server"). No praise or blame, no streaks or pressure. Don’t tell people what they feel. In Turkish always use the formal “siz”.
+11. **Run `node tools/csp.mjs` after every change to `index.html`** (see 5d), then `node tools/l10n.mjs export` if you changed texts.
 
 ## 3. File map
 

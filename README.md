@@ -26,6 +26,7 @@ Flowy ileri sayan bir çalışma sayacı. Durdurduğunuzda, ne kadar çalıştı
 - Haftanızı gün gün planlayabilir, ders saatlerini ve ECTS'den tahmini çalışma süresini ekleyebilirsiniz.
 - Her bloğun sonunda ne yaptığınızı bir cümleyle yazabilir, istediğiniz tarih aralığı için metin, Markdown ya da CSV rapor alabilirsiniz.
 - Arkadaşlarınızla aynı odada çalışabilirsiniz. Odakta mı, molada mı, hangi görevde, kaç dakikadır: neyi paylaşacağını herkes kendisi seçer. Oda hiçbir şeyi kaydetmez.
+- İsterseniz araştırmalara dayanan küçük araçları açabilirsiniz: bir engel çıkarsa ne yapacağınız, Plan'da mini WOOP, blok sonunda ne öğrendiğiniz ve ne kadar yorgun olduğunuz, uzun çalışınca uzun mola önerisi, Pomodoro düzeni. Hangi kanıta dayandıkları [docs/arastirma-odak-mola-planlama.md](docs/arastirma-odak-mola-planlama.md) dosyasında.
 - 13 tema arasından seçebilirsiniz: rüzgâr, gökkuşağı, gece, orman, sevgi, bilim, büyü, ejderhalar, güneş-ay-gerçek ve dört element. Her temanın altında kısa bir açıklaması var.
 
 ### Erişilebilirlik
@@ -84,6 +85,7 @@ Flowy is a study timer that counts up. When you stop, it suggests a break based 
 - Plan your week day by day. Add class hours and estimated study time from ECTS.
 - Write one sentence about what you did after each block. Export a text, Markdown or CSV report for any date range.
 - Study with friends in the same room. Focusing or on a break, which task, how many minutes: everyone chooses what they share. The room stores nothing.
+- If you like, turn on small research-based tools: what you'll do if something gets in the way, a mini WOOP in Plan, what you learned and how tired you are after a block, a long-break suggestion after long stretches, and a Pomodoro preset. The evidence behind them is in [docs/arastirma-odak-mola-planlama.md](docs/arastirma-odak-mola-planlama.md) (Turkish).
 - Pick from 13 themes: wind, rainbow, night, forest, love, science, magic, dragons, sun-moon-truth and the four elements. Each has a short description.
 
 ### Accessibility

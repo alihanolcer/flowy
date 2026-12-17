@@ -21,6 +21,6 @@ revoke all on public.flowy_docs from anon;
 grant select, insert, update, delete on public.flowy_docs to authenticated;
 ```
 
-Also set **Authentication → URL Configuration → Site URL** to where you host Flowy. After you create your own account, turn off **Authentication → Sign In / Providers → Allow new users to sign up**, so nobody else can open an account on your project. Never put a secret / service_role key in the page.
+Also set **Authentication → URL Configuration → Site URL** to where you host Flowy. After you create your own account, turn off **Authentication → Sign In / Providers → Allow new users to sign up**, so nobody else can open an account on your project. Please keep the secret / service_role key out of the page: whoever has it can read and change everything on your server.
 
 Study rooms use Supabase Realtime broadcast on the host's project. Nothing in a room is stored. Someone who joins from a link connects to the host's project for that room only.
