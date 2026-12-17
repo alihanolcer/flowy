@@ -73,6 +73,10 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- **2026.12.17f yayınlandı** (Alihan istedi): çok günlük kullanım simülasyonu (Playwright, saat ileri sarılarak 10 gün), her sekmede bütün güvenli düğmeler ve ayarlar denendi, metinler yapay zekâ kalıpları için tarandı (temiz), güvenlik testleri geçti. Düzeltilenler CHANGELOG'da. Dikkat: `index.html` değişince `node tools/csp.mjs` şart; bugün iki commit bunu atlayıp siteyi açılmaz hale getirdi. `git config core.hooksPath tools/hooks` artık bu klonda açık.
+  - Başla düğmesi (`#ctl`) artık `#stepbox`'tan önce; `.ringbox` genişliği ekran yüksekliğine göre (`100svh - 490px`, en az 210px).
+  - `useStart()`: ilk oturumun günü; `planHist` bundan önceki günleri saymıyor.
+  - `route()` sekme değişince `scrollTo(0,0)`.
 - 17 Aralık, sürümsüz (sonraki sürüme girecek):
   - Görünüm simgesi suluboya paleti ve fırçası oldu (`ICO.look`).
   - Tanıtım Geç ya da Bitir denmeden kapatılırsa uygulama açılınca yeniden gelir. İşaret senkronlanmaz, cihazda `localStorage['flowy.obOpen']` olarak durur.

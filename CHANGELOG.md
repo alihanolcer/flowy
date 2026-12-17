@@ -2,6 +2,13 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.17f
+- Telefonda Başla düğmesi halkanın hemen altında; kısa ekranlarda halka küçülüyor, düğme kaydırmadan görünüyor. “İlk somut adımım” alanı düğmenin altına geçti. · On phones the Start button sits right under the ring; on short screens the ring shrinks so the button shows without scrolling. The “first concrete step” field moved below it.
+- Rehber, Geç ya da Bitir denmeden kapanırsa Flowy açılınca yeniden geliyor. · The guide comes back when Flowy opens if it was closed without Skip or Done.
+- Görünüm’ün simgesi suluboya paleti ve fırçası. “İnanılmaz detaylı ayarlar”ın adı “Yaratıcı mod: inanılmaz detaylı ayarlar”. Ölçer açıklamasında soyadı cümlesi yalnızca Türkçede. · The Look icon is a watercolour palette and brush. “Very detailed settings” is now “Creative mode: ridiculously detailed settings”. The surname sentence in the Ölçer note is Turkish-only.
+- Düzeltmeler: blok sürerken öneri kartı görünmüyor; “Son 4 hafta” oranı Flowy’yi kullanmaya başlamadan önceki günleri saymıyor; “En sık bölünme nedeni” işaretlenmemiş bölünmeleri saymıyor; sekme değişince sayfa en üstten açılıyor; Molalar’daki seçenekler telefonda düzgün diziliyor; uzun bölüm başlıklarında simge kaymıyor. · Fixes: the suggestion card stays hidden while a block runs; the “last 4 weeks” share no longer counts days before you started using Flowy; “most common interruption” ignores unmarked ones; switching tabs opens the page at the top; break options line up properly on phones; icons no longer shift on long section headings.
+- Bugün yapılan iki değişiklik sayfanın açılmasını engelliyordu (betik özeti güncellenmemişti); düzeltildi. · Two of today's earlier changes kept the page from opening (the script hash wasn't refreshed); fixed.
+
 ## 2026.12.17e
 - Soranî çevirisi tamamlandı; Kurmancî ve Soranî’de arama kutusu metinleri de çevrili. Arapça, Farsça ve diğer dillerde eksik metinler İngilizce görünür. · The Sorani translation is complete; the search box texts are translated in Kurmanji and Sorani too. Missing texts in Arabic, Persian and other languages show in English.
 
