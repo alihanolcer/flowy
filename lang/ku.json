@@ -101,7 +101,7 @@
     "rcOk": "Min kod li cihekî ewle tomar kir",
     "rcHave": "Koda min a vegerandinê heye",
     "rcBad": "Ev kod li hev nehat. Hûn dikarin tîp û hejmaran dîsa kontrol bikin?",
-    "setQPh": "Di Mîheng û Zêde de bigerin",
+    "setQPh": "Bigere: mînak moda tarî, paşekeft, şîfre",
     "setQCnt": "{0} encam",
     "setQ0": "Tiştek nehat dîtin. Peyveke din biceribînin.",
     "setQGo": "Ji bo vekirinê yekê hilbijêrin",
@@ -923,5 +923,8 @@
     "deskFail": "Nehat sazkirin",
     "trayOpen": "Pencereyê veke",
     "trayStart": "Dest pê bike: ",
-    "trayTip": "Flowy"
+    "trayTip": "Flowy",
+    "setQFix": "Encamên ji bo “{0}”",
+    "setQClr": "Lêgerînê paqij bike",
+    "findOn": "Qutiya lêgerînê di Mîheng û Zêde de nîşan bide"
 }

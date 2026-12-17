@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="tr" data-skin="gokkusagi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wdwNIMIHTaCu/CcqzUxMu0GZxY9ASunBplk8Xwl0d2s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-np0V2MmwCN+fNdgSxEy4hCSMutdA9s3vyxJGAEqOJMQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowy</title>
@@ -1159,7 +1159,7 @@ async function safeAct(a,el){
  else if(a==='dir-off'){try{await idb('kv','readwrite',st=>st.delete('dir'))}catch(e){}renderSnaps()}}
 
 /* ---------- updates: never without asking (web version) ---------- */
-const APP_VER='2026.12.17d';let UPD=null;
+const APP_VER='2026.12.17e';let UPD=null;
 const updOn=()=>location.protocol==='https:'&&!HASCLAUDE()&&'serviceWorker' in navigator&&!/\/versions\//.test(location.pathname);
 async function updCheck(){if(!updOn())return;try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(!v||!v.v||v.v===APP_VER)return;UPD=v;if(S.settings.upd==='auto')updApply();else renderUpd()}catch(e){}}
 function renderUpd(){const b=$('#updbar');if(!b)return;if(!UPD){b.hidden=true;return}const n=UPD.notes?(UPD.notes[lang]||UPD.notes.en||''):'';

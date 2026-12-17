@@ -35,7 +35,7 @@ Yazı boyutu, okuması kolay bir yazı tipi (Atkinson Hyperlegible), geniş sat�
 
 ### Diller
 
-Türkçe ve İngilizce tam. Kurmancî, Soranî, Arapça, Farsça, Azerbaycanca, Ermenice, İbranice, Svahili, Hausa, Amharca, Yoruba, Somalice, Zuluca, İspanyolca, Fransızca, Almanca, Portekizce, Rusça, Çince, Japonca, Korece, Hintçe ve Endonezce'de ana ekran, kurulum ve ayar başlıkları çevrili. Eksik kalan yerler İngilizce görünür. Bu çeviriler Claude ile yapılmış taslaklar, düzeltmeye çok açığız. Zazaca, Lazca, Çerkesçe, Igbo, Oromo ya da başka bir dili ekleyebilecek biri varsa çok sevinirim. Dosyalar `lang/` klasöründe, nasıl yapılacağı [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
+Türkçe, İngilizce, Kurmancî ve Soranî tam. Arapça, Farsça, Azerbaycanca, Ermenice, İbranice, Svahili, Hausa, Amharca, Yoruba, Somalice, Zuluca, İspanyolca, Fransızca, Almanca, Portekizce, Rusça, Çince, Japonca, Korece, Hintçe ve Endonezce'de ana ekran, kurulum ve ayar başlıkları çevrili. Eksik kalan yerler İngilizce görünür. Bu çeviriler Claude ile yapılmış taslaklar, düzeltmeye çok açığız. Zazaca, Lazca, Çerkesçe, Igbo, Oromo ya da başka bir dili ekleyebilecek biri varsa çok sevinirim. Dosyalar `lang/` klasöründe, nasıl yapılacağı [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
 
 ### Nasıl açılır
 
@@ -94,7 +94,7 @@ Text size, an easy-to-read font (Atkinson Hyperlegible), wider line spacing, hig
 
 ### Languages
 
-Turkish and English are complete. Kurmanji, Sorani, Arabic, Persian, Azerbaijani, Armenian, Hebrew, Swahili, Hausa, Amharic, Yoruba, Somali, Zulu, Spanish, French, German, Portuguese, Russian, Chinese, Japanese, Korean, Hindi and Indonesian have the main screen, setup and settings headings translated. Anything missing shows in English. These translations are drafts made with Claude, and we'd love corrections. If you can add Zazaki, Laz, Circassian, Igbo, Oromo or another language, that would mean a lot. The files are in the `lang/` folder, and how to do it is in [CONTRIBUTING.md](CONTRIBUTING.md).
+Turkish, English, Kurmanji and Sorani are complete. Arabic, Persian, Azerbaijani, Armenian, Hebrew, Swahili, Hausa, Amharic, Yoruba, Somali, Zulu, Spanish, French, German, Portuguese, Russian, Chinese, Japanese, Korean, Hindi and Indonesian have the main screen, setup and settings headings translated. Anything missing shows in English. These translations are drafts made with Claude, and we'd love corrections. If you can add Zazaki, Laz, Circassian, Igbo, Oromo or another language, that would mean a lot. The files are in the `lang/` folder, and how to do it is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### How to open it
 

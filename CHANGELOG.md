@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.17e
+- Soranî çevirisi tamamlandı; Kurmancî ve Soranî’de arama kutusu metinleri de çevrili. Arapça, Farsça ve diğer dillerde eksik metinler İngilizce görünür. · The Sorani translation is complete; the search box texts are translated in Kurmanji and Sorani too. Missing texts in Arabic, Persian and other languages show in English.
+
 ## 2026.12.17d
 - Ekstra’da yeni “Çalışma araçları” bölümü: ilk adım, “Bir engel çıkarsa…”, yorgunluk, odak puanı, mini WOOP ve son 4 haftanın oranı tek yerde, her biri ayrı açılıp kapanıyor. Kısayollar Ayarlar’a taşındı. · A new “Study tools” section in Extras: first step, “If something gets in the way…”, tiredness, focus rating, mini WOOP and the last 4 weeks’ share in one place, each with its own switch. Shortcuts moved to Settings.
 - Arama kutusu yenilendi ve Ekstra’da da var: gündelik kelimeleri anlıyor (ör. “karanlık mod”, “yedek”, “senkron”), yazım hatalarını tahmin ediyor. Görünüm’den kapatılabiliyor. · The search box is redesigned and also in Extras: it understands everyday words (e.g. “dark mode”, “backup”, “sync”) and guesses typos. It can be turned off in Look.
