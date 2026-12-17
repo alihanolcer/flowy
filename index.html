@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="tr" data-skin="gokkusagi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H7C9pN8puXo81f3baUBvzXA5N63Iy7t3QwliPmhz/ng='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gTDM+xn6jOo7yc7kmUHzDZ51CE3FUl4xgBWigCU5E1E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowy</title>
@@ -373,7 +373,7 @@ form.add label{display:grid;font-size:13px;color:var(--mut)}
 </section>
 
 <style>
-.sfind{margin:4px 0 6px}.sfind input{width:100%;min-height:44px;font-size:inherit}#setqn{margin:4px 0 0;min-height:0}#setqn:empty{display:none}#setres{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}#setres button{width:100%;min-height:44px;text-align:start;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 12px;border-radius:12px}#setres button b{font-weight:600}#setres button small{color:var(--mut)}.sfound{outline:3px solid var(--acc);outline-offset:4px;border-radius:8px;transition:outline-color 1.6s}.sfound.sfade{outline-color:transparent}@media (prefers-reduced-motion:reduce){.sfound{transition:none}}
+.sfind{margin:6px 0 14px;max-width:560px}.sbox{position:relative;display:flex;align-items:center}.sbox svg{position:absolute;inset-inline-start:14px;width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;pointer-events:none}.sfind input{width:100%;min-height:44px;font-size:inherit;border-radius:999px;padding-inline:42px 44px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line)}.sfind input:focus{border-color:var(--acc);outline:2px solid color-mix(in srgb,var(--acc) 35%,transparent);outline-offset:1px}.sfind input::-webkit-search-cancel-button{display:none}.sclr{position:absolute;inset-inline-end:4px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1}#setqn{margin:6px 4px 0;min-height:0}#setqn:empty{display:none}#setqn button{all:unset;cursor:pointer;color:var(--acc);text-decoration:underline}#setres{list-style:none;margin:8px 0 0;padding:6px;display:grid;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.12)}#setres button{width:100%;min-height:44px;text-align:start;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 12px;border-radius:10px;border:0;background:transparent}#setres button:hover,#setres button:focus-visible{background:color-mix(in srgb,var(--acc) 12%,transparent)}#setres button b{font-weight:600}#setres button small{color:var(--mut)}.sfound{outline:3px solid var(--acc);outline-offset:4px;border-radius:8px;transition:outline-color 1.6s}.sfound.sfade{outline-color:transparent}@media (prefers-reduced-motion:reduce){.sfound{transition:none}}
 .subnav{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin-bottom:8px}
 .subnav button{position:relative;flex:none;border-radius:12px;min-height:44px;width:48px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .subnav svg,.sec>h2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -481,7 +481,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 </section>
 <section class="view wrap" id="v-ayar" hidden>
 <h2 style="font-size:36px;margin:8px 0 4px" data-l10n="navSet">Ayarlar</h2>
-<div class="sfind" role="search"><input type="search" id="setq" autocomplete="off" spellcheck="false" maxlength="60" data-l10n-ph="setQPh" data-l10n-aria="setQPh" aria-controls="setres" aria-describedby="setqn"><p class="small mut" id="setqn" role="status" aria-live="polite"></p><ul id="setres" hidden></ul></div>
+<div class="sfind" role="search"><div class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="setq" autocomplete="off" spellcheck="false" maxlength="60" data-l10n-ph="setQPh" data-l10n-aria="setQPh" aria-controls="setres" aria-describedby="setqn"><button type="button" class="sclr" data-act="setq-clr" data-l10n-aria="setQClr" hidden>×</button></div><p class="small mut" id="setqn" role="status" aria-live="polite"></p><ul id="setres" hidden></ul></div>
 
 <div class="subnav" id="subnav">
 <button data-sec="s-brk" data-ico="brk" data-l10n-tip="secBreaks" data-l10n-aria="secBreaks"></button>
@@ -526,6 +526,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 </div>
 </div>
 <label style="margin-top:10px"><span data-l10n="parkLblL">Park düğmesinin yazısı</span> <input id="parklbl" maxlength="60" style="width:14em"></label>
+<label><input type="checkbox" id="findon"> <span data-l10n="findOn">Ayarlar ve Ekstra’da arama kutusunu göster</span></label>
 </div></div>
 <div class="sec" id="s-a11y"><h2><i data-ico="a11y"></i><span data-l10n="secA11y">Erişilebilirlik</span></h2>
 <div class="panel set">
@@ -615,7 +616,7 @@ todayMin:['Bugün (dk)','Today (min)'],done:['Yapılan','Done'],plannedFocus:['b
 parked:['Sonra bakarız listesi','Later list'],parkedNote:['Odaklanırken aklınıza gelip bıraktıklarınız.','Things that came to mind while you were focused.'],
 pToday:['Bugün','Today'],pWeek:['Bu hafta','This week'],p30:['Son 30 gün','Last 30 days'],byTask:['Görevlere göre','By task'],last14:['Son 14 gün','Last 14 days'],last14Note:['Her sütun bir gün, en sağdaki bugün. Renkler görevler, ince çizgi o günün planı. Boş sütun o gün kayıt olmadığını gösterir. Bir sütunun üzerine gelin ya da dokunun, altında o günün süresi yazar.','Each column is a day, the rightmost is today. Colors are tasks, the thin line is that day’s plan. An empty column means nothing was logged that day. Hover over or tap a column to see that day’s time below.'],
 sessions:['Oturumlar','Sessions'],date:['Tarih','Date'],start:['Başlangıç','Start'],startOpt:['Başlangıç (isteğe bağlı)','Start (optional)'],focusMin:['Odak (dk)','Focus (min)'],addManual:['Elle ekle','Add manually'],focus:['Odak','Focus'],ints:['Bölünme','Interruptions'],rating:['Puan','Rating'],note:['Not','Note'],
-secLook:['Görünüm','Look'],setQPh:['Ayarlarda ve Ekstra’da ara','Search Settings and Extras'],setQCnt:[n=>n+' sonuç',n=>n+(n===1?' result':' results')],setQ0:['Bulunamadı. Başka bir kelime deneyin.','Nothing found. Try another word.'],setQGo:['Açmak için seçin','Choose one to open it'],secBreaks:['Molalar','Breaks'],secAlerts:['Bildirimler','Notifications'],vibrate:['Titreşim','Vibration'],secDevices:['Uygulama olarak kur','Install as an app'],secTasks:['Görevler','Tasks'],secGod:['Tanrısal ayarlar','God mode'],secData:['Kayıtlarım','My data'],secKeys:['Kısayollar','Shortcuts'],secResearch:['Neden böyle?','Why it works this way'],
+secLook:['Görünüm','Look'],setQPh:['Ara: ör. karanlık mod, yedek, şifre','Search: e.g. dark mode, backup, password'],setQCnt:[n=>n+' sonuç',n=>n+(n===1?' result':' results')],setQFix:[w=>'“'+w+'” için sonuçlar',w=>'Results for “'+w+'”'],setQClr:['Aramayı temizle','Clear search'],findOn:['Ayarlar ve Ekstra’da arama kutusunu göster','Show the search box in Settings and Extras'],setQ0:['Bulunamadı. Başka bir kelime deneyin.','Nothing found. Try another word.'],setQGo:['Açmak için seçin','Choose one to open it'],secBreaks:['Molalar','Breaks'],secAlerts:['Bildirimler','Notifications'],vibrate:['Titreşim','Vibration'],secDevices:['Uygulama olarak kur','Install as an app'],secTasks:['Görevler','Tasks'],secGod:['Tanrısal ayarlar','God mode'],secData:['Kayıtlarım','My data'],secKeys:['Kısayollar','Shortcuts'],secResearch:['Neden böyle?','Why it works this way'],
 language:['Dil','Language'],mode:['Açık / koyu','Light / dark'],modeSystem:['Sistem','System'],modeLight:['Açık','Light'],modeDark:['Koyu','Dark'],modeTip:['"Sistem", Mac’in ya da telefonun açık/koyu ayarını izler. Kendi temanızda renkler sabittir.','"System" follows your Mac’s or phone’s light/dark setting. Your own theme keeps its colors fixed.'],
 theme:['Tema','Theme'],customTheme:['Kendi temam','My own theme'],cBg:['Zemin','Background'],cAcc:['Vurgu','Accent'],cSup:['İkinci renk','Second color'],cMotif:['Motif','Motif'],mNone:['Yok','None'],
 customNote:['Renkleri değiştirince tema otomatik olarak "Kendi temam"a geçer. Yazı rengi zemine göre ayarlanır.','Changing a color switches to "My own theme". Text color adapts to the background.'],
@@ -1003,7 +1004,7 @@ function applyLang(){
 /* ---------- views ---------- */
 const VIEWS=['simdi','plan','kayit','duzen','ekstra','ayar'];
 function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'simdi';if(tabHidden(v))v=['simdi','plan','kayit','ekstra'].find(x=>!tabHidden(x))||'ayar';for(const x of VIEWS)$('#v-'+x).hidden=x!==v;document.documentElement.dataset.view=v;const nv=v==='duzen'?'plan':v;document.querySelectorAll('nav a').forEach(a=>a.dataset.v===nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render(v)}
-function render(v){if(v==='simdi'){renderNow();renderPark();renderRoom();renderSugg()}if(v==='plan'){renderPlan();renderTasks()}if(v==='kayit')renderLog();if(v==='ayar'||v==='ekstra')renderSet();if(v==='duzen')renderWeek()}
+function render(v){if(v==='simdi'){renderNow();renderPark();renderRoom();renderSugg()}if(v==='plan'){renderPlan();renderTasks()}if(v==='kayit')renderLog();if(v==='ayar'||v==='ekstra'){renderSet();if(window.placeFind)placeFind(v)}if(v==='duzen')renderWeek()}
 function renderAll(){applyA11y();applyLang();applyUltra();{const pb=$('#parkbtn'),v=(S.settings.parkLbl||'').trim();if(pb)pb.textContent=v||t('parkBtn');const pi=$('#parklbl');if(pi){pi.placeholder=t('parkBtn');if(document.activeElement!==pi)pi.value=S.settings.parkLbl||''}}applySkin();applyLayout();applyAdv();route()}
 const visTasks=()=>S.tasks.filter(x=>!x.off);
 function taskOptions(sel){return visTasks().map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(x.name)}</option>`).join('')}
@@ -1295,7 +1296,7 @@ function renderSet(){
  $('#skins').innerHTML=SKINS.map(([k,g,el],i)=>(el&&!SKINS[i-1][2]?`<p class="small mut skgrp">${esc(t('skEl'))}</p>`:'')+`<button class="skin" data-skin="${k}" aria-pressed="${st.skin===k}"><i style="background:${g}"></i><span>${t('sk_'+k)}</span></button>`).join('')+`<button class="skin" data-skin="ozel" aria-pressed="${st.skin==='ozel'}"><i style="background:linear-gradient(135deg,${esc(st.custom.bg)} 55%,${esc(st.custom.acc)} 55%,${esc(st.custom.acc)} 78%,${esc(st.custom.sup)} 78%)"></i><span>${t('sk_ozel')}</span></button>`;
  $('#c-bg').value=st.custom.bg;$('#c-acc').value=st.custom.acc;$('#c-sup').value=st.custom.sup;$('#c-motif').value=st.custom.motif;
  document.querySelectorAll('[name=rule]').forEach(r=>r.checked=r.value===st.rule);
- $('#ratio').value=st.ratio;$('#manual').value=st.manual;$('#longmode').value=st.longMode;$('#longmin').value=st.longMin;$('#askstep').checked=st.askStep;$('#woopon').checked=st.woopOn!==false;$('#histon').checked=st.histOn!==false;$('#askif').checked=!!st.askIf;$('#asktired').checked=st.askTired!==false;$('#askrate').checked=st.askRate!==false;$('#wakeon').checked=st.wake;$('#scon').checked=st.shortcutOn;$('#scname').value=st.shortcut;$('#wakest').textContent=wlState?t(wlState):t('wakeWait');
+ $('#ratio').value=st.ratio;$('#manual').value=st.manual;$('#longmode').value=st.longMode;$('#longmin').value=st.longMin;$('#askstep').checked=st.askStep;$('#findon').checked=st.findOn!==false;$('#woopon').checked=st.woopOn!==false;$('#histon').checked=st.histOn!==false;$('#askif').checked=!!st.askIf;$('#asktired').checked=st.askTired!==false;$('#askrate').checked=st.askRate!==false;$('#wakeon').checked=st.wake;$('#scon').checked=st.shortcutOn;$('#scname').value=st.shortcut;$('#wakest').textContent=wlState?t(wlState):t('wakeWait');
  const EV=[['target','evTarget'],['brk','evBrk'],['long','evLong'],['room','evRoom']];
  $('#sigrows').innerHTML=EV.map(([k,l])=>`<tr><td>${t(l)}</td>${['sound','visual','notify','vibrate'].map(f=>`<td><input type="checkbox" data-sig="${k}.${f}"${st.sig[k][f]?' checked':''} aria-label="${esc(t(l))}: ${esc(t(f==='visual'?'onScreen':f==='notify'?'notif':f))}" style="width:22px;height:22px;min-height:0"></td>`).join('')}<td><button class="x" data-test="${k}">${t('test')}</button></td></tr>`).join('');
  renderTasks();
@@ -1984,6 +1985,7 @@ document.addEventListener('change',e=>{
  else if(el.id==='askstep'){st.askStep=el.checked;save(true);renderNow()}
  else if(el.id==='woopon'){st.woopOn=el.checked;save(true);renderNow()}
  else if(el.id==='histon'){st.histOn=el.checked;save(true)}
+ else if(el.id==='findon'){st.findOn=el.checked;save(true);const f=$('.sfind');if(f)f.hidden=!el.checked}
  else if(el.id==='askif'){st.askIf=el.checked;save(true);renderNow()}
  else if(el.id==='asktired'){st.askTired=el.checked;save(true)}
  else if(el.id==='askrate'){st.askRate=el.checked;save(true)}
@@ -2071,32 +2073,71 @@ function renderOS(){const os=S.settings.os||detOS(),sec=$('#s-dev');if(!sec)retu
  addEventListener('scroll',()=>{const y=scrollY;if(y>ly+6&&y>h.offsetHeight){if(sh)setH(false)}else if(y<ly-6){if(!sh)setH(true)}ly=y},{passive:true});addEventListener('resize',()=>setH(sh))}
 
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='newtask'){e.preventDefault();const b=document.querySelector('[data-act=addtask]');if(b)b.click()}});
-/* settings search */
-{const N=x=>(x||'').toLocaleLowerCase(loc()).replace(/ı/g,'i').replace(/İ/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+/* settings search: words, synonyms and small typos; lives in Settings and Extras */
+{const N=x=>(x||'').toLocaleLowerCase(loc()).replace(/ı/g,'i').replace(/İ/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const TX=e=>{const c=e.cloneNode(true);c.querySelectorAll('option,select,.qi,.fb,input,textarea,svg,[hidden]').forEach(z=>z.remove());const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode.nodeValue);return a.join(' ').replace(/\s+/g,' ').trim()};
  const LB=e=>{if(e.matches('[data-skin]'))return (e.getAttribute('aria-label')||TX(e));const f=[...e.querySelectorAll('[data-l10n]')].find(z=>!z.closest('option,select,.qi'));const v=f?f.textContent.trim():TX(e);return v.replace(/\s*[:：]$/,'')};
  const shown=(el,view)=>{for(let e=el;e&&e!==view;e=e.parentElement){if(e.hidden)return false;const p=e.parentElement;if(p&&p.classList.contains('sec')&&p.classList.contains('fold')&&!p.classList.contains('open'))continue;if(getComputedStyle(e).display==='none')return false}return true};
+ // everyday words (Turkish and English, without accents) → the sections, and sometimes the exact setting, they usually mean
+ const SYN=[
+  [['karanlik','koyu','dark','gece modu','aydinlik','acik mod','light mode','tema','theme','renk','color','colour','gorunus','skin','arka plan','background','motif'],['s-look'],['mode','theme']],
+  [['dil','language','ingilizce','turkce','english','kurtce','arapca','ceviri','translat','lisan'],['s-look'],['language']],
+  [['ses','sound','bildirim','notif','uyari','alarm','alert','zil','titresim','vibrat'],['s-alert']],
+  [['mola','break','dinlen','rest','pomodoro','ara ver','flowtime','oran','ratio'],['s-brk']],
+  [['yazi','font','buyuk','kucuk','okuma','read','kontrast','contrast','erisil','access','gorme','disleksi','dyslex','satir','ekran okuyucu','screen reader'],['s-a11y']],
+  [['hareket','motion','animasyon','animat','parilti','glow','kokos','fancy','sus','decor','efekt','effect'],['s-fancy','s-a11y'],['aRm','animL','glowL']],
+  [['klavye','keyboard','kisayol','shortcut','tus','hotkey'],['s-keys']],
+  [['yedek','backup','export','disa aktar','indir','download','csv','json','import','ice aktar','yukle','restore','geri getir','veri','data','kayit','tasi','transfer'],['s-data']],
+  [['senkron','sync','esitle','hesap','account','giris','login','sign','supabase','sunucu','server','bulut','cloud','baska cihaz','other device'],['s-data','s-dev']],
+  [['sifre','parola','password','passphrase','encrypt','sifrele','guvenlik','security','gizlilik','privacy','kilit','lock'],['s-data']],
+  [['kur','install','uygulama','app','ana ekran','home screen','mac','iphone','android','windows','telefon','phone','cihaz','device','ekran acik','wake','uyku','kestirme'],['s-dev']],
+  [['guncelle','update','surum','version','hakkinda','about','lisans','license','yapimci','acik kaynak','open source','sifirla','reset','bastan'],['s-about']],
+  [['blok','block','duzen','layout','sekme','tab','gizle','hide','sira','order','kapi','door'],['s-blocks']],
+  [['ilk adim','first step','engel','obstacle','eger','if then','yorgun','tired','puan','rating','woop','gecmis','history','arac','tool','yansit','reflect','ogrendi','learn'],['s-tools']],
+  [['zorluk','difficulty','kredi','credit','hikaye','story','fazla','dagit','spread','oyun','game'],['s-diff']],
+  [['detay','detail','ultra','sayi','number','metin','text','yazilari','saniye','second','limit','esik','threshold'],['s-ultra']],
+  [['neden','why','arastirma','research','bilim','science','kanit','evidence','makale','paper','kaynak'],['s-res']],
+  [['hedef','target','goal'],['s-a11y','s-tools'],['aNoGoal']]];
+ // edit distance where swapping two neighbouring letters counts as one typo
+ const lev=(a,b,mx)=>{if(Math.abs(a.length-b.length)>mx)return mx+1;let pp=null,p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],pp[j-2]+1);if(c[j]<lo)lo=c[j]}if(lo>mx)return mx+1;pp=p;p=c}return p[b.length]};
  let HITS=[];
  function index(){const out=[];for(const vid of ['v-ayar','v-ekstra']){const view=document.getElementById(vid);if(!view)continue;
   view.querySelectorAll('.sec').forEach(sec=>{if(!shown(sec,view))return;const h=sec.querySelector(':scope>h2');const st=h?TX(h):'';const tip=z=>[...z.querySelectorAll('[data-l10n-tip]')].map(q=>t(q.dataset.l10nTip)).join(' ');
-   out.push({el:sec,sec,view:vid,lab:st,secT:'',key:N(st+' '+(h?tip(h):''))});
-   sec.querySelectorAll('h3,label,th,#sigrows td:first-child,#skins [data-skin]').forEach(el=>{if(el.closest('#ultrabox,#setres'))return;if(el.matches('label')&&el.parentElement.closest('label'))return;if(!shown(el,view))return;const lab=LB(el);if(!lab||lab.length<2)return;out.push({el,sec,view:vid,lab:lab.length>90?lab.slice(0,88)+'…':lab,secT:st,key:N(lab+' '+st+' '+TX(el)+' '+(el.getAttribute('aria-label')||'')+' '+tip(el))})})})}
-  return out}
- function find(){const inp=$('#setq'),ul=$('#setres'),n=$('#setqn');if(!inp||!ul)return;const q=N(inp.value);if(!q){HITS=[];ul.hidden=true;ul.innerHTML='';n.textContent='';return}
-  const w=q.split(' ');const all=index();const seen=new Set();HITS=[];
-  for(const x of all){if(!w.every(v=>x.key.includes(v)))continue;const k=x.lab+'|'+x.secT;if(seen.has(k))continue;seen.add(k);x.sc=(N(x.lab).startsWith(w[0])?0:N(x.lab).includes(w[0])?1:2)+(x.secT?0.5:0);HITS.push(x)}
-  HITS.sort((a,b)=>a.sc-b.sc);HITS=HITS.slice(0,12);
-  ul.innerHTML=HITS.map((x,i)=>'<li><button type="button" data-sg="'+i+'"><b>'+esc(x.lab)+'</b>'+(x.secT?'<small>'+esc(x.secT)+'</small>':'')+'</button></li>').join('');
-  ul.hidden=!HITS.length;n.textContent=HITS.length?t('setQCnt',HITS.length):t('setQ0')}
+   out.push({el:sec,sec,view:vid,lab:st,secT:'',head:1,lk:'',key:N(st+' '+(h?tip(h):''))});
+   sec.querySelectorAll('h3,label,th,#sigrows td:first-child,#skins [data-skin]').forEach(el=>{if(el.closest('#ultrabox,#setres'))return;if(el.matches('label')&&el.parentElement.closest('label'))return;if(!shown(el,view))return;const lab=LB(el);if(!lab||lab.length<2)return;const lk=(el.querySelector('[data-l10n]')||el).getAttribute('data-l10n')||'';out.push({el,sec,view:vid,lab:lab.length>90?lab.slice(0,88)+'…':lab,secT:st,lk,key:N(lab+' '+st+' '+TX(el)+' '+(el.getAttribute('aria-label')||'')+' '+tip(el))})})})}
+  for(const x of out){x.lb=N(x.lab);x.words=x.key.split(' ')}return out}
+ function synFor(w,q){const r=[];for(const [tr,secs,keys] of SYN)if(tr.some(z=>z.includes(' ')?q.includes(z):(w.length>=3&&z.startsWith(w))||(z.length>=3&&w.startsWith(z))))r.push([secs,keys||[]]);return r}
+ function find(){const inp=$('#setq'),ul=$('#setres'),n=$('#setqn');if(!inp||!ul)return;const clr=$('.sclr');if(clr)clr.hidden=!inp.value;const q=N(inp.value);if(!q){HITS=[];ul.hidden=true;ul.innerHTML='';n.textContent='';return}
+  const all=index(),ws=q.split(' ').filter(w=>w.length>1||q.length===1),vocab=new Set();for(const x of all)for(const v of x.words)if(v.length>=3)vocab.add(v);for(const [tr] of SYN)for(const z of tr)if(!z.includes(' ')&&z.length>=4)vocab.add(z);
+  // a word that appears nowhere may be a typo: use the closest known word
+  const fixed={};for(const w of ws){if(w.length<4||all.some(x=>x.words.some(v=>v.startsWith(w)))||synFor(w,q).length)continue;let best='',bd=9;const mx=w.length>=6?2:1;for(const v of vocab){const d=lev(w,v.slice(0,Math.max(w.length,Math.min(v.length,w.length+1))),mx);if(d<bd||(d===bd&&v.length<best.length)){bd=d;best=v}}if(bd<=mx)fixed[w]=best}
+  const scored=[];
+  for(const x of all){let m=0,sc=0;
+   for(const w0 of ws){const w=fixed[w0]||w0;let s1=0;
+    const lw=x.lb.split(' ');if(lw[0]&&lw[0].startsWith(w))s1=5;else if(lw.some(v=>v.startsWith(w)))s1=4;else if(x.words.some(v=>v.startsWith(w)))s1=3;else if(w.length>=5&&x.key.includes(w))s1=2.5;
+    // Turkish endings change the last letter (yorgunluk → yorgunluğu): also try the word without it
+    if(s1<3.8&&w.length>=6){const st=w.slice(0,-1);if(lw.some(v=>v.startsWith(st)))s1=3.8;else if(!s1&&x.words.some(v=>v.startsWith(st)))s1=2.8}
+    for(const [secs,keys] of synFor(w,q))if(secs.includes(x.sec.id)){s1=Math.max(s1,keys.includes(x.lk)?4.5:x.head?3.2:2)}
+    if(s1){m++;sc+=s1-(fixed[w0]?.5:0)}}
+   if(m)scored.push({x,m,sc:sc+(x.head?.3:0)})}
+  const top=Math.max(0,...scored.map(z=>z.m)),seen=new Set();HITS=[];
+  let pool=scored.filter(z=>z.m===top);const strong=pool.filter(z=>z.sc/ws.length>2.3);if(strong.length>=3)pool=strong; // loose section-wide matches only when little else fits
+  for(const z of pool.sort((a,b)=>b.sc-a.sc)){const k=z.x.lab+'|'+z.x.secT;if(seen.has(k))continue;seen.add(k);HITS.push(z.x);if(HITS.length>=12)break}
+  ul.innerHTML=HITS.map((x,i)=>'<li><button type="button" data-sg="'+i+'"><b>'+esc(x.lab)+'</b>'+(x.secT?'<small>'+esc(x.secT)+' · '+esc(t(x.view==='v-ekstra'?'navExtra':'navSet'))+'</small>':'<small>'+esc(t(x.view==='v-ekstra'?'navExtra':'navSet'))+'</small>')+'</button></li>').join('');
+  ul.hidden=!HITS.length;const fx=Object.values(fixed);
+  n.textContent=HITS.length?(fx.length?t('setQFix',fx.join(' '))+' · ':'')+t('setQCnt',HITS.length):t('setQ0')}
  function go(i){const x=HITS[i];if(!x)return;const run=()=>{const sec=x.sec;if(sec.classList.contains('fold')&&!sec.classList.contains('open')){sec.classList.add('open');secSet(sec.id,true);foldSecs()}
    const el=x.el;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;el.scrollIntoView({behavior:rm?'auto':'smooth',block:x.el===sec?'start':'center'});
    el.classList.remove('sfade');el.classList.add('sfound');setTimeout(()=>el.classList.add('sfade'),1400);setTimeout(()=>el.classList.remove('sfound','sfade'),3200);
    const f=el.matches('h3,.sec')?null:el.querySelector('input,select,textarea,button:not(.qi)');(f||(el.setAttribute('tabindex','-1'),el)).focus({preventScroll:true})};
   if(x.view==='v-ekstra'&&location.hash!=='#ekstra'){location.hash='#ekstra';const v=$('#v-ekstra'),t0=Date.now();const wait=()=>{if(!v.hidden||Date.now()-t0>1500)run();else requestAnimationFrame(wait)};requestAnimationFrame(wait)}else run()}
+
  let qT=0;document.addEventListener('input',e=>{if(e.target&&e.target.id==='setq'){clearTimeout(qT);qT=setTimeout(find,120)}});
  document.addEventListener('keydown',e=>{if(!e.target||e.target.id!=='setq')return;if(e.key==='Enter'){e.preventDefault();clearTimeout(qT);find();go(0)}else if(e.key==='Escape'&&e.target.value){e.preventDefault();e.stopPropagation();e.target.value='';find()}else if(e.key==='ArrowDown'){const b=document.querySelector('#setres button');if(b){e.preventDefault();b.focus()}}},true);
  document.addEventListener('keydown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#setres button');if(!b)return;const bs=[...document.querySelectorAll('#setres button')],i=bs.indexOf(b);if(e.key==='ArrowDown'&&bs[i+1]){e.preventDefault();bs[i+1].focus()}else if(e.key==='ArrowUp'){e.preventDefault();(bs[i-1]||$('#setq')).focus()}});
- document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#setres [data-sg]');if(b)go(+b.dataset.sg)});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#setres [data-sg]');if(b)go(+b.dataset.sg);const c=e.target.closest&&e.target.closest('[data-act=setq-clr]');if(c){const i=$('#setq');i.value='';find();i.focus()}});
+ // one search box, moved into whichever of Settings and Extras is open
+ window.placeFind=v=>{const f=$('.sfind'),view=$('#v-'+v);if(!f||!view)return;const nav=view.querySelector('.subnav');if(nav&&f.nextElementSibling!==nav)nav.before(f);f.hidden=S.settings.findOn===false};
  window.setFind=find}
 tagLayout();applyIcons();renderAll();watchSecs();
 if(BROKEN)(async()=>{let keys=[];try{keys=((await idb('snaps','readonly',st=>st.getAllKeys()))||[]).sort()}catch(e){}const k=keys[keys.length-1];if(k){try{const o=JSON.parse(await idb('snaps','readonly',st=>st.get(k)));if(o&&Array.isArray(o.tasks)){S=o;fix();BROKEN=false;save(true);renderAll();route();toast(t('brokenT'));return}}catch(e){}}BROKEN=false;toast(t('brokenNone'))})();
