@@ -1,0 +1,10 @@
+# GitHub Pages settings.
+# Old versions, tests and tools stay in the repository but are not published on the site:
+# an old version running on the same address would share this browser's Flowy data
+# (records, sign-in, encryption key) without today's security fixes.
+# To use an old version, download its file from GitHub and open it on your computer.
+exclude:
+  - versions
+  - tests
+  - tools
+  - package.json

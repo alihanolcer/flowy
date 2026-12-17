@@ -1,0 +1,13 @@
+{
+  "name": "flowy",
+  "private": true,
+  "description": "Flowy, a free and open source focus timer that counts up. No build step: index.html is the app.",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "fix": "node tools/csp.mjs && node tools/l10n.mjs export",
+    "release": "node tools/release.mjs",
+    "hooks": "git config core.hooksPath tools/hooks",
+    "serve": "python3 -m http.server 8765"
+  }
+}

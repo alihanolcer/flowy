@@ -444,3 +444,18 @@ Alihan "onay bekleme, karar kıldıklarımızın hepsini yap, sonra sürümü ç
 - **`#cihaz` eşitleme bağlantısı artık soruyor** ve sunucu adresini gösteriyor. Önceden giriş yapmamış birinin ayarlarını sessizce başka sunucuya çeviriyordu; biri ona sahte bir bağlantı gönderip hesap açtırsaydı kayıtları o sunucuya giderdi.
 - **Oda bildirimleri** en fazla 5 saniyede bir (biri mesaj yağdırırsa ses ve bildirim yağmuru olmasın).
 - Testler: `regression.py` 21/21, oda (t17), şifreleme (t5) ve eski kilit geçişi (t6) geçiyor.
+
+## Güncelleme: 17 Aralık, sürüm 2026.12.17c (güvenlik turu 4, NVC, verimlilik, geliştirici araçları)
+
+Alihan başka bir oturumun güvenlik incelemesini yapıştırdı; bulgular koda karşı doğrulandı ve düzeltildi:
+- **Eski sürümler sitede yayınlanmıyor** (`_config.yml` → Jekyll `exclude`). Eskiden `…/flowy/versions/*.html` aynı adreste, aynı depolamayla ve CSP'siz çalışıyordu. Dosyalar GitHub'da duruyor.
+- **Sürüm atlandı (17c)**, yoksa güvenlik düzeltmeleri önbellekteki 17b'yi kullananlara ulaşmıyordu.
+- **Çeviri dosyaları temizleniyor** (`cleanLx`), CI'da `check.mjs` kontrol ediyor.
+- **E-posta bağlantısıyla giriş** sormadan yalnızca bu cihaz o e-postayı istediyse; çıkışta sunucuda oturum kapanıyor.
+- **Şifreleme parolası** yeni kilitlerde en az 12 karakter (`pwMin`, 8–128). **Başka sitenin çerçevesinde** Flowy çalışmıyor. **Şifresiz eski oda bağlantıları** kabul edilmiyor. CI action'ları SHA ile, axe ve playwright sürümleri sabit.
+- **Kalan, Alihan'ın kararı:** GitHub'da *Private vulnerability reporting* kapalı (SECURITY.md onu anlatıyor; açılması önerildi). Ortak `alihanolcer.github.io` adresi yerine ayrı bir alan adı tüm Pages projelerinden yalıtır.
+
+NVC: uygulama ve GitHub metinleri gözden geçirildi (gözlem, gerekçeli rica, resmi "siz"); AI-GUIDE kural 10.
+Verimlilik: sayaç yalnızca değişen yazıyı yazıyor, i düğmesi etiketleri yalnızca yeni i düğmesi eklenince yenileniyor (boşta betik 29→16 ms/20 sn, çalışırken yerleşim 40→20).
+Geliştirici araçları: `tools/check.mjs`, `tools/release.mjs`, `tools/hooks/pre-commit`, `package.json` betikleri, `.editorconfig`, Dependabot (action'lar), `SECURITY.md`.
+Testler: `regression.py` 21/21, güvenlik (t19, t20), oda (t17), şifreleme (t5, t6).

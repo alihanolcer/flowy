@@ -1,0 +1,10 @@
+#!/bin/sh
+# Flowy pre-commit hook. Turn it on once with:  git config core.hooksPath tools/hooks
+# When index.html is part of the commit, it refreshes the CSP hash and lang/en.json
+# (forgetting the hash would leave the page blank) and stages them.
+if git diff --cached --name-only | grep -qx 'index.html'; then
+  node tools/csp.mjs >/dev/null || exit 1
+  node tools/l10n.mjs export >/dev/null || exit 1
+  git add index.html lang/en.json
+fi
+exit 0

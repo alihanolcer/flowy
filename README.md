@@ -47,11 +47,11 @@ Türkçe ve İngilizce tam. Kurmancî, Soranî, Arapça, Farsça, Azerbaycanca, 
 
 Kayıtlarınız varsayılan olarak yalnızca kendi cihazınızda durur. Flowy her gün cihazınıza bir yedek alır ve son 14 günü saklar. Yedekten geri getirmek eksik kayıtları ekler, hiçbir şeyi silmez. İsterseniz bilgisayarınızdaki bir klasöre de her gün yedek dosyası yazar (Chrome ve Edge'in masaüstü sürümlerinde).
 
-Flowy'de ortak bir sunucu yok. Senkron isterseniz uygulamadaki sihirbazla kendi ücretsiz Supabase sunucunuzu yaklaşık 5 dakikada kurarsınız. Böylece kayıtlarınızı sizden başka kimse, Flowy'yi yapan kişi de dahil, göremez. Uçtan uca şifrelemeyi açarsanız sunucuda sadece şifreli hali durur.
+Flowy'de ortak bir sunucu yok. Senkron isterseniz uygulamadaki sihirbazla kendi ücretsiz Supabase sunucunuzu yaklaşık 5 dakikada kurarsınız. Böylece kayıtlarınızı sizden başka kimse, Flowy'yi yapan kişi de dahil, göremez. Uçtan uca şifrelemeyi açarsanız sunucuda kayıtlarınızın yalnızca şifreli hali durur. Şifrelemenin göremediği birkaç şey var: sunucu kaç kayıt olduğunu, kayıtların ne zaman güncellendiğini ve kayıt türlerini (oturum, ayarlar gibi) yine görebilir. Cihazınızdaki kayıtlar da şifresizdir; cihazınızı kilitli tutmanız onları korur.
 
 ### Güncellemeler
 
-Flowy size sormadan değişmez. Yeni sürüm çıkınca neyin değiştiğini görürsünüz, isterseniz güncellersiniz. İsterseniz Ayarlar → Hakkında'dan güncellemelerin kendiliğinden yapılmasını da seçebilirsiniz. Eski sürümlerin hepsi [versions](versions/) klasöründe durur.
+Flowy size sormadan değişmez. Yeni sürüm çıkınca neyin değiştiğini görürsünüz, isterseniz güncellersiniz. İsterseniz Ayarlar → Hakkında'dan güncellemelerin kendiliğinden yapılmasını da seçebilirsiniz. Eski sürümlerin hepsi GitHub'daki [versions](versions/) klasöründe durur. Güvenlik için sitede yayınlanmıyorlar: eski bir sürümü kullanmak isterseniz dosyasını indirip bilgisayarınızda açabilirsiniz.
 
 ### Neden böyle
 
@@ -106,11 +106,11 @@ Turkish and English are complete. Kurmanji, Sorani, Arabic, Persian, Azerbaijani
 
 By default your data stays only on your own device. Flowy saves a backup on your device every day and keeps the last 14 days. Restoring a backup adds back anything missing and deletes nothing. If you like, it can also write a backup file to a folder on your computer every day (in the desktop versions of Chrome and Edge).
 
-Flowy has no shared server. If you want sync, the in-app wizard helps you set up your own free Supabase server in about 5 minutes. That way nobody but you can see your data, not even the person who made Flowy. Turn on end-to-end encryption and the server only holds the encrypted form.
+Flowy has no shared server. If you want sync, the in-app wizard helps you set up your own free Supabase server in about 5 minutes. That way nobody but you can see your data, not even the person who made Flowy. Turn on end-to-end encryption and the server only holds the encrypted form of your records. A few things encryption can't hide: the server can still see how many records there are, when they were updated, and their kind (sessions, settings). Records on your device are not encrypted; keeping your device locked protects them.
 
 ### Updates
 
-Flowy doesn't change without asking you. When a new version comes out, you see what changed and update if you want. You can also choose automatic updates in Settings → About. Every older version stays in the [versions](versions/) folder.
+Flowy doesn't change without asking you. When a new version comes out, you see what changed and update if you want. You can also choose automatic updates in Settings → About. Every older version stays in the [versions](versions/) folder on GitHub. For safety they aren't published on the site: to use an old version, download its file and open it on your computer.
 
 ### Why it works this way
 

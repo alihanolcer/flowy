@@ -23,7 +23,7 @@ Kod yazmak zorunda değilsiniz. Sadece "şu kelimenin yerine bunu öneriyorum" y
 
 ### Kod
 
-Flowy tek bir `index.html` dosyası. Yapısı `AI-GUIDE.md` dosyasında anlatılıyor. Değişiklik yaptıysanız açık ve koyu modda, telefonda ve bir de sağdan sola bir dilde (Arapça) dener misiniz?
+Flowy tek bir `index.html` dosyası. Yapısı `AI-GUIDE.md` dosyasında anlatılıyor. Değişiklik yaptıysanız açık ve koyu modda, telefonda ve bir de sağdan sola bir dilde (Arapça) dener misiniz? Bir kez `git config core.hooksPath tools/hooks` çalıştırırsanız her commit'te güvenlik özeti (CSP) ve çeviri kaynağı kendiliğinden güncellenir. `node tools/check.mjs` hızlı kontrolleri yapar. Güvenlik açığı bulduysanız lütfen [SECURITY.md](SECURITY.md) dosyasına bakın.
 
 ### Birlikte
 
@@ -50,7 +50,7 @@ You don't have to write code. Just writing "I'd suggest this word instead of tha
 
 ### Code
 
-Flowy is a single `index.html` file. Its structure is explained in `AI-GUIDE.md`. If you changed something, could you try it in light and dark mode, on a phone, and in one right-to-left language (Arabic)?
+Flowy is a single `index.html` file. Its structure is explained in `AI-GUIDE.md`. If you changed something, could you try it in light and dark mode, on a phone, and in one right-to-left language (Arabic)? Run `git config core.hooksPath tools/hooks` once and every commit refreshes the security hash (CSP) and the translation source by itself. `node tools/check.mjs` runs the quick checks. If you found a security problem, please see [SECURITY.md](SECURITY.md).
 
 ### Together
 

@@ -2,6 +2,15 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.17c
+- Güvenlik: Flowy yalnızca kendi betiğini çalıştırıyor. Yedekten, eşitleme sunucusundan, odadan ve çeviri dosyalarından gelen veri içeri alınmadan temizleniyor. · Security: Flowy runs only its own script. Data from backups, the sync server, rooms and translation files is cleaned before it comes in.
+- “Başka bir cihazı bağla” bağlantısı ve e-posta bağlantısıyla giriş, bağlanmadan önce sunucuyu ya da hesabı gösterip soruyor. Çıkış yapınca oturum sunucuda da kapanıyor. · The “Connect another device” link and email-link sign-in show the server or account and ask before connecting. Signing out also ends the session on the server.
+- Eski sürümler artık sitede açılmıyor; GitHub’dan indirilip bilgisayarda açılabiliyor. Başka bir sitenin içine gömülen Flowy çalışmıyor, kendi sekmesinde açmayı öneriyor. Çok eski, şifresiz oda bağlantıları kabul edilmiyor. · Old versions no longer open on the site; they can be downloaded from GitHub and opened on a computer. Flowy embedded inside another site doesn’t run and offers to open in its own tab. Very old, unencrypted room links are not accepted.
+- Yeni şifreleme parolaları en az 12 karakter (İnanılmaz detaylı ayarlar’dan değiştirilebilir). · New encryption passphrases need at least 12 characters (adjustable in Very detailed settings).
+- Telefon ipucu kaldırıldı. “Bir engel çıkarsa…” alanı varsayılan olarak kapalı, Ayarlar → Molalar → Başlarken’den açılıyor. Türkçede Ölçer başlığındaki açıklama gizli. · The phone tip was removed. The “If something gets in the way…” field is off by default and can be turned on in Settings → Breaks → When starting. The Ölçer heading note is hidden in Turkish.
+- Metinler Şiddetsiz İletişim’e göre gözden geçirildi: yargı yerine gözlem, gerekçesiyle rica. · Texts were reviewed with Nonviolent Communication in mind: observations instead of judgments, requests with their reasons.
+- Sayaç çalışırken daha az iş yapıyor (pil için). · The timer does less work while running (easier on the battery).
+
 ## 2026.12.17b
 - Molalar ayarında “Pomodoro düzenini kur” düğmesi: 25 dakikada nazik bir uyarı, 5 dakika mola. “Flowy düzenine dön” eski ayarlara döndürür. Sayaç yine kendi kendine durmaz. · A “Set up Pomodoro” button in break settings: a gentle nudge at 25 minutes and 5-minute breaks. “Back to Flowy’s defaults” undoes it. The timer still never stops by itself.
 - Orana göre molada 15 dakikalık ve daha uzun bloklardan sonra mola en az 5 dakika. İki sayı da İnanılmaz detaylı ayarlar’da. · With the ratio rule, blocks of 15 minutes or more get at least a 5-minute break. Both numbers are in Very detailed settings.
