@@ -51,6 +51,10 @@ async def main():
     ok(not F(h.errs),'no console errors '+str(F(h.errs)))
     await h.close()
     # long name
+    # the real Content-Security-Policy must let the app's own script run (the other checks bypass it to inject axe)
+    c=await H().start(phone=True,clock=False,csp=True)
+    ok(await c.js("document.querySelectorAll('#onbbox button').length")>0 and not [e for e in c.errs if 'Content Security Policy' in e],'app runs under its CSP '+str([e[:80] for e in c.errs if 'Content Security' in e]))
+    await c.close()
     h=await H().start(phone=True,clock=False); await h.act('ob-skip')
     await h.js("(()=>{const S=JSON.parse(localStorage.getItem('akis.v1'));S.tasks[4].name='Moleküler Biyoloji ve Genetik Yüksek Lisans Tezi Literatür Taraması';localStorage.setItem('akis.v1',JSON.stringify(S))})()")
     await h.pg.reload(); await h.pg.wait_for_timeout(500)

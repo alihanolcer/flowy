@@ -436,3 +436,11 @@ Alihan "onay bekleme, karar kıldıklarımızın hepsini yap, sonra sürümü ç
 - **Ölçer'in i düğmesi** (`#olctip`) Türkçede gizli; diğer dillerde duruyor.
 - **"Bir engel çıkarsa…"** varsayılan kapalı; Ayarlar → Molalar → Başlarken'deki `askif` ile açılıyor.
 - Testler: iki dilde denendi, `regression.py` 20/20.
+
+## Güncelleme: 17 Aralık, güvenlik turu 3 (push, sürüm yok)
+
+- **CSP artık betik hash'iyle:** `'unsafe-inline'` yok. Sayfaya bir yoldan HTML sızsa bile içindeki betik ve `onerror=` gibi işleyiciler çalışmıyor (test edildi). **index.html'i her değiştirdikten sonra `node tools/csp.mjs` çalıştırılmalı**, yoksa uygulama açılmaz. CI'da `--check` var; `regression.py` gerçek CSP ile bir kontrol yapıyor, diğerleri axe için CSP'yi atlıyor (`tests/h.py`, `csp=True` parametresi).
+- **Dışarıdan gelen veri temizleniyor:** yedek dosyası, eşitleme sunucusu, oda. `__proto__` anahtarları atılıyor, boyutlar sınırlı, oturum kimliğinde `/` olamıyor (sunucudaki yolları değiştirmesin), renkler yalnızca `#hex`. Kötü niyetli bir yedekle test edildi.
+- **`#cihaz` eşitleme bağlantısı artık soruyor** ve sunucu adresini gösteriyor. Önceden giriş yapmamış birinin ayarlarını sessizce başka sunucuya çeviriyordu; biri ona sahte bir bağlantı gönderip hesap açtırsaydı kayıtları o sunucuya giderdi.
+- **Oda bildirimleri** en fazla 5 saniyede bir (biri mesaj yağdırırsa ses ve bildirim yağmuru olmasın).
+- Testler: `regression.py` 21/21, oda (t17), şifreleme (t5) ve eski kilit geçişi (t6) geçiyor.

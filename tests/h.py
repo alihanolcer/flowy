@@ -5,11 +5,11 @@ URL=os.environ.get('FURL','http://localhost:8765/')
 OUT=os.environ.get('SHOTS','/tmp/')
 
 class H:
-    async def start(self, phone=False, clock=True, locale='tr-TR', storage=None, color='light'):
+    async def start(self, phone=False, clock=True, locale='tr-TR', storage=None, color='light', csp=False):
         self.p=await async_playwright().start()
         self.b=await self.p.chromium.launch(**({'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}),args=['--no-sandbox'])
         vp={'width':390,'height':844} if phone else {'width':1366,'height':850}
-        self.ctx=await self.b.new_context(viewport=vp,is_mobile=phone,has_touch=phone,locale=locale,color_scheme=color,storage_state=storage)
+        self.ctx=await self.b.new_context(bypass_csp=not csp,viewport=vp,is_mobile=phone,has_touch=phone,locale=locale,color_scheme=color,storage_state=storage)
         await self.ctx.grant_permissions(['notifications','clipboard-read','clipboard-write'],origin='http://localhost:8765')
         self.pg=await self.ctx.new_page()
         self.errs=[]; self.dialogs=[]

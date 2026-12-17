@@ -107,7 +107,9 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 ## 5d. Added in 2026.12.16zi
 
 - **Task cards** (`#tcards`, `renderCards()`, `cardOrder()`): pinned (`x.pin`) first, then tasks with a goal today (`tView>0`, highlighted until reached), then the rest. `x.hideNow` hides a task in the timer only. Order is the order of `S.tasks` (`tcOrder()`). The hidden `<select id="task">` is still the source of the chosen task.
-- **Security:** a `<meta>` Content-Security-Policy allows network requests only to `*.supabase.co`; add any new host there. The encryption key lives in IndexedDB (`flowy-key`) as a non-extractable CryptoKey; never write it to `localStorage`. Data from study rooms is untrusted: whitelist and escape every field.
+- **Security:** a `<meta>` Content-Security-Policy allows network requests only to `*.supabase.co`; add any new host there.
+- **CSP script hash (required after every edit of `index.html`):** `script-src` lists the SHA-256 of the inline script instead of `'unsafe-inline'`, so injected scripts and inline handlers (`onerror=`, `onclick=`) never run. After changing `index.html`, run `node tools/csp.mjs`; if you forget, the page shows nothing. CI runs `node tools/csp.mjs --check`, and `tests/regression.py` has one check under the real CSP. Never add inline event handlers or `javascript:` links; use `data-act` and the shared click handler.
+- **Untrusted data:** everything from a backup file, the sync server or another device goes through `safeJ()` and the `clean*()` helpers (`cleanSess`, `cleanTasks`, `cleanPlans`, `cleanRun`, `cleanSet`): no prototype keys, capped sizes, ids without `/`, colours only as `#hex`. Use them for any new input path. A `#cihaz` link only connects after the person confirms the server (`DJ`). The encryption key lives in IndexedDB (`flowy-key`) as a non-extractable CryptoKey; never write it to `localStorage`. Data from study rooms is untrusted: whitelist and escape every field.
 
 ## 5e. Research-based features (2026.12.17b)
 
