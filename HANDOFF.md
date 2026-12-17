@@ -415,3 +415,17 @@ Alihan, `docs/arastirma-odak-mola-planlama.md` tablosundaki 7, 2, 4 ve 6'yı ona
 - **Test:** Playwright ile telefon boyutunda dördü denendi, taşma ve hata yok; `regression.py` 20/20.
 - **Çeviri:** yeni metinler yalnızca Türkçe ve İngilizce.
 - **Sırada (onay bekliyor):** tablodaki 1, 3, 5, 8, 9, 10.
+
+## Güncelleme: 17 Aralık, sürüm 2026.12.17b (araştırma tablosunun tamamı)
+
+Alihan "onay bekleme, karar kıldıklarımızın hepsini yap, sonra sürümü çıkar" dedi. Tablodaki 10 önerinin hepsi artık uygulamada (2, 4, 6, 7 önceki turda). Ayrıntılar `AI-GUIDE.md` 5e'de.
+
+- **1:** Molalar'da Pomodoro düzeni / Flowy düzeni düğmeleri (yalnızca mevcut ayarları değiştirir).
+- **3:** Orana göre molada taban (`brkFloor` 5 dk, `brkFloorAt` 15 dk).
+- **5:** Plan → Bugün'de mini WOOP (`S.settings.woop`, yalnızca bugün).
+- **8:** Odada "Bugünkü hedefim" (şifreli odada sunucu görmüyor; test edildi) ve Rapor'da "Bu haftanın özetini paylaş".
+- **9:** `#phonetip` (Rahatsız Etme adımları dört sistem için). Metin, "telefon masada dursa da dikkati azaltır" iddiasını kullanmıyor; o iddia tekrarlanamadı.
+- **10:** Blok sonunda yorgunluk 1–5; 4–5 molayı `tiredUp` (%30) adımıyla uzatıyor.
+- **Testler:** telefon ve masaüstünde, Türkçe ve İngilizcede denendi, taşma ve hata yok; `regression.py` 20/20 (WOOP'un i düğmesi summary'nin dışına alındı, iç içe etkileşimli öğe hatası vardı).
+- **Çeviri:** bu iki turun ~80 yeni metni yalnızca Türkçe ve İngilizce; diğer 23 dil İngilizceye düşüyor.
+- **Sırada:** Alihan'dan geri bildirim. Telefon ipucu her gün çıkıyor; rahatsız ederse varsayılanı kapalı yapmak düşünülebilir.

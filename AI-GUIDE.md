@@ -109,13 +109,21 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 - **Task cards** (`#tcards`, `renderCards()`, `cardOrder()`): pinned (`x.pin`) first, then tasks with a goal today (`tView>0`, highlighted until reached), then the rest. `x.hideNow` hides a task in the timer only. Order is the order of `S.tasks` (`tcOrder()`). The hidden `<select id="task">` is still the source of the chosen task.
 - **Security:** a `<meta>` Content-Security-Policy allows network requests only to `*.supabase.co`; add any new host there. The encryption key lives in IndexedDB (`flowy-key`) as a non-extractable CryptoKey; never write it to `localStorage`. Data from study rooms is untrusted: whitelist and escape every field.
 
-## 5e. Research-based features (after 2026.12.17a)
+## 5e. Research-based features (2026.12.17b)
 
 Background and sources: `docs/arastirma-odak-mola-planlama.md` (feature table, items 1–10). Items 2, 4, 6 and 7 are built:
 
 - **If-then line** (`#ifthen`, under `#firststep`, only when `askStep` is on): saved as `S.run.ift` and then `s.ift`, shown in `#runstep` and in the log.
 - **Long break suggestion:** `sinceRest()` adds up today's focus since the last gap of `K('longGap')` minutes. At `K('longAfter')` or more, `stopRun` raises `brkMin` to `K('longBrk')` (capped by `brkMax`), and the end panel shows `longSug`.
 - **Reflection and result:** `#endlearn` and `#endres` in the end panel, saved as `s.learn` and `s.res` (keys removed when empty). They show in the log row, the report (with "what I did") and the CSV notes.
+- **Pomodoro preset** (`pomo-on`/`pomo-off` in Settings → Breaks): only rewrites `rule`, `manual`, `longMode`, `longMin`. No separate mode exists.
+- **Short-break floor:** in the ratio rule, blocks of `K('brkFloorAt')` minutes or more get at least `K('brkFloor')` minutes (0 turns it off).
+- **Tiredness** (`askTired`, default on): `[data-tired]` in the end panel saves `s.tired`; 4 or 5 raises the break from `BRK0` (the suggestion before tiredness) by `K('tiredUp')`% per step via `tiredBrk()`.
+- **Phone tip** (`#phonetip`, `phoneTip` default on, `phoneDay` hides it for one day): rebuilt only when the language changes so an open `<details>` stays open.
+- **Mini WOOP** (`#woop` in Plan → Today): `S.settings.woop={d,w,o,b,p}`, today only (`woopToday()`); the plan line shows in `#runstep`.
+- **Room goal:** `rOpt().goal` (80 chars) travels in `hi`, whitelisted and escaped like the other fields.
+- **Week share** (`wkshare`): `weekText()` builds a Monday-to-today report with only sum, tasks and plan, then restores the report options; uses `navigator.share`, else copies.
+- **CSV:** both exports have if-then, learned, result and tiredness columns; the import reads them back.
 - **Own history in Plan → Today:** `planHist(id)` = done ÷ planned over the 28 days before today, only with 3 or more planned days. Shown under the task name with `histPct`/`histTip`.
 
 ## 6. Compatibility and size

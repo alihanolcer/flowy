@@ -2,11 +2,19 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
-## Sıradaki sürüm · Next release
+## 2026.12.17b
+- Molalar ayarında “Pomodoro düzenini kur” düğmesi: 25 dakikada nazik bir uyarı, 5 dakika mola. “Flowy düzenine dön” eski ayarlara döndürür. Sayaç yine kendi kendine durmaz. · A “Set up Pomodoro” button in break settings: a gentle nudge at 25 minutes and 5-minute breaks. “Back to Flowy’s defaults” undoes it. The timer still never stops by itself.
+- Orana göre molada 15 dakikalık ve daha uzun bloklardan sonra mola en az 5 dakika. İki sayı da İnanılmaz detaylı ayarlar’da. · With the ratio rule, blocks of 15 minutes or more get at least a 5-minute break. Both numbers are in Very detailed settings.
+- Blok sonunda isteğe bağlı “Ne kadar yorgunsunuz?” (1–5). 4 ya da 5 seçerseniz önerilen mola uzar. Ayarlar → Molalar’dan kapatılabilir. · An optional “How tired are you?” (1–5) at the end of a block. Picking 4 or 5 lengthens the suggested break. It can be turned off in Settings → Breaks.
+- Başlamadan önce telefonu başka odaya bırakma ya da Rahatsız Etme’yi açma ipucu, iPhone, Android, Mac ve Windows için adım adım. “Bugün gösterme” ile o gün kapanır, Ayarlar’dan tamamen kapatılabilir. · Before starting, a tip to leave your phone in another room or turn on Do Not Disturb, with steps for iPhone, Android, Mac and Windows. “Hide for today” hides it for the day; it can be turned off in Settings.
+- Plan → Bugün’de isteğe bağlı mini WOOP (dilek, en iyi sonuç, engel, plan). Plan satırı o gün sayacın altında görünür. · Optional mini WOOP in Plan → Today (wish, outcome, obstacle, plan). The plan line shows under the timer that day.
+- Beraber çalış odasında isteğe bağlı “Bugünkü hedefim”. Ölçer → Rapor’da “Bu haftanın özetini paylaş” düğmesi (telefonda paylaşma penceresi, bilgisayarda kopyalama). · An optional “My goal for today” in study rooms. A “Share this week’s summary” button in Progress → Report (share sheet on phones, copy on computers).
 - “İlk somut adımım”ın altında isteğe bağlı “Bir engel çıkarsa…” satırı. Yazdığınız plan sayaç çalışırken görünür. · An optional “If something gets in the way…” line under “My first concrete step”. Your plan shows while the timer runs.
 - Gün içinde uzun bir ara vermeden yaklaşık 2,5 saat odaklandıysanız, blok sonunda 25 dakikalık bir mola önerilir. Eşikler İnanılmaz detaylı ayarlar’dan değiştirilebilir. · After about 2.5 hours of focus without a long rest, the end of a block suggests a 25-minute break. The thresholds can be changed in Very detailed settings.
 - Blok sonunda isteğe bağlı “Ne öğrendim, neyi anlamadım?” ve “Sonuç” alanları. Kayıtta, raporda ve CSV’de görünür. · Optional “What did I learn, what’s unclear?” and “Result” fields at the end of a block. They show in the log, the report and the CSV.
 - Plan → Bugün: en az 3 günü planlanmış görevlerde son 4 haftada yapılanın planlanana oranı görünür. · Plan → Today: for tasks planned on at least 3 days, the share of planned time you actually did over the last 4 weeks.
+- CSV’lerde engel planı, öğrendiklerim, sonuç ve yorgunluk sütunları var; yedekten yüklerken de okunuyor. · The CSVs have if-then plan, learned, result and tiredness columns, and importing reads them back.
+- Yeni metinler şimdilik Türkçe ve İngilizce. · New texts are in Turkish and English for now.
 
 ## 2026.12.17a
 - Varsayılan tema artık Su. Flowy’nin simgesi de su temasının renklerinde (mavi halka, turkuaz dalga). Kendi temasını seçmiş olanlarda bir şey değişmez. · Water is now the default theme, and Flowy’s icon uses its colours (blue ring, turquoise wave). Nothing changes for people who already picked a theme.
