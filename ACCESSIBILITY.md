@@ -11,7 +11,7 @@ Flowy'yi görme, okuma, dikkat ya da hareketle ilgili farklı ihtiyaçları olan
 - Ayarlar → Erişilebilirlik: yazı boyutu (%90 ile %150 arası), Atkinson Hyperlegible yazı tipi, cihazın kendi yazı tipi, geniş satır aralığı, yüksek kontrast, hareketleri azaltma, hedefleri gizleme.
 - Ekran okuyucular için: sayacın başlaması, duraklaması ve mola sesli bildirilir. Sayaç her saniye okunmaz.
 - Cihazın "hareketi azalt", "kontrastı artır" ve Windows yüksek kontrast ayarlarına uyar.
-- Klavyeyle kullanılabilmesine dikkat ediyoruz. Kısayollar Ekstra → Kısayollar'da.
+- Klavyeyle kullanılabilmesine dikkat ediyoruz. Kısayollar Ayarlar → Kısayollar'da.
 - Durumları sadece renkle değil, yazıyla da göstermeye çalışıyoruz.
 - Arapça, Farsça, İbranice ve Soranî'de sayfa sağdan sola akar.
 
@@ -43,7 +43,7 @@ We want Flowy to work well for people with different needs around seeing, readin
 - Settings → Accessibility: text size (90% to 150%), the Atkinson Hyperlegible font, your device's own font, wider line spacing, high contrast, reduced motion, hiding targets.
 - For screen readers: the timer starting, pausing and breaks are announced. The timer isn't read out every second.
 - Follows your device's "reduce motion", "increase contrast" and Windows high contrast settings.
-- We take care that it works with a keyboard. Shortcuts are in Extras → Shortcuts.
+- We take care that it works with a keyboard. Shortcuts are in Settings → Shortcuts.
 - We try to show states with text, not by color alone.
 - In Arabic, Persian, Hebrew and Sorani the page flows right to left.
 
