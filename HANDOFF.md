@@ -429,3 +429,10 @@ Alihan "onay bekleme, karar kıldıklarımızın hepsini yap, sonra sürümü ç
 - **Testler:** telefon ve masaüstünde, Türkçe ve İngilizcede denendi, taşma ve hata yok; `regression.py` 20/20 (WOOP'un i düğmesi summary'nin dışına alındı, iç içe etkileşimli öğe hatası vardı).
 - **Çeviri:** bu iki turun ~80 yeni metni yalnızca Türkçe ve İngilizce; diğer 23 dil İngilizceye düşüyor.
 - **Sırada:** Alihan'dan geri bildirim. Telefon ipucu her gün çıkıyor; rahatsız ederse varsayılanı kapalı yapmak düşünülebilir.
+
+## Güncelleme: 17 Aralık, sürüm sonrası düzeltmeler (push, sürüm yok)
+
+- **Telefon ipucu tamamen kaldırıldı** (Alihan gereksiz buldu): HTML, CSS, metinler, ayar. `fix()` eski `phoneTip`/`phoneDay` ayarlarını siliyor. Geri eklenmesin.
+- **Ölçer'in i düğmesi** (`#olctip`) Türkçede gizli; diğer dillerde duruyor.
+- **"Bir engel çıkarsa…"** varsayılan kapalı; Ayarlar → Molalar → Başlarken'deki `askif` ile açılıyor.
+- Testler: iki dilde denendi, `regression.py` 20/20.

@@ -113,13 +113,12 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 
 Background and sources: `docs/arastirma-odak-mola-planlama.md` (feature table, items 1–10). Items 2, 4, 6 and 7 are built:
 
-- **If-then line** (`#ifthen`, under `#firststep`, only when `askStep` is on): saved as `S.run.ift` and then `s.ift`, shown in `#runstep` and in the log.
+- **If-then line** (`#ifbox`/`#ifthen` in `#stepbox`, off by default, turned on with `askIf` in Settings → Breaks → When starting; `#stepbox` shows when `askStep` or `askIf` is on): saved as `S.run.ift` and then `s.ift`, shown in `#runstep` and in the log.
 - **Long break suggestion:** `sinceRest()` adds up today's focus since the last gap of `K('longGap')` minutes. At `K('longAfter')` or more, `stopRun` raises `brkMin` to `K('longBrk')` (capped by `brkMax`), and the end panel shows `longSug`.
 - **Reflection and result:** `#endlearn` and `#endres` in the end panel, saved as `s.learn` and `s.res` (keys removed when empty). They show in the log row, the report (with "what I did") and the CSV notes.
 - **Pomodoro preset** (`pomo-on`/`pomo-off` in Settings → Breaks): only rewrites `rule`, `manual`, `longMode`, `longMin`. No separate mode exists.
 - **Short-break floor:** in the ratio rule, blocks of `K('brkFloorAt')` minutes or more get at least `K('brkFloor')` minutes (0 turns it off).
 - **Tiredness** (`askTired`, default on): `[data-tired]` in the end panel saves `s.tired`; 4 or 5 raises the break from `BRK0` (the suggestion before tiredness) by `K('tiredUp')`% per step via `tiredBrk()`.
-- **Phone tip** (`#phonetip`, `phoneTip` default on, `phoneDay` hides it for one day): rebuilt only when the language changes so an open `<details>` stays open.
 - **Mini WOOP** (`#woop` in Plan → Today): `S.settings.woop={d,w,o,b,p}`, today only (`woopToday()`); the plan line shows in `#runstep`.
 - **Room goal:** `rOpt().goal` (80 chars) travels in `hi`, whitelisted and escaped like the other fields.
 - **Week share** (`wkshare`): `weekText()` builds a Monday-to-today report with only sum, tasks and plan, then restores the report options; uses `navigator.share`, else copies.
