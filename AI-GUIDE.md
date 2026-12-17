@@ -150,3 +150,7 @@ Background and sources: `docs/arastirma-odak-mola-planlama.md` (feature table, i
 - Try both light and dark mode.
 - Open it in two tabs, start a block in one and press +5 in the other, reload both: both changes should stay.
 - Phone width (390 px) with a very long task name and at 150% text size: nothing should be wider than the screen.
+
+## Dil (Türkçe metinler)
+- Emir kipi kullanmayın (“yazın”, “basın”, “seçin”). Yerine “yazabilirsiniz”, “basabilirsiniz” gibi seçenek sunan biçim. Düğme etiketleri kısa ve tekil kalır (“Görev ekle”, “Dene”).
+- Alan etiketlerine “(isteğe bağlı)” yazılmaz; Flowy'de her şey isteğe bağlıdır ve bu rehberin başında bir kez söylenir.
