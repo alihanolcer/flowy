@@ -33,3 +33,7 @@ jobs:
           cd tests
           AXE=../node_modules/axe-core/axe.min.js python regression.py | tee out.txt
           ! grep -q '^FAIL' out.txt
+      - name: Run security tests (real attacks against the page, all local)
+        run: |
+          cd tests
+          python security.py

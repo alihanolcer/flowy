@@ -459,3 +459,10 @@ NVC: uygulama ve GitHub metinleri gözden geçirildi (gözlem, gerekçeli rica, 
 Verimlilik: sayaç yalnızca değişen yazıyı yazıyor, i düğmesi etiketleri yalnızca yeni i düğmesi eklenince yenileniyor (boşta betik 29→16 ms/20 sn, çalışırken yerleşim 40→20).
 Geliştirici araçları: `tools/check.mjs`, `tools/release.mjs`, `tools/hooks/pre-commit`, `package.json` betikleri, `.editorconfig`, Dependabot (action'lar), `SECURITY.md`.
 Testler: `regression.py` 21/21, güvenlik (t19, t20), oda (t17), şifreleme (t5, t6).
+
+## Güncelleme: 17 Aralık, arama, Kurmancî, araçlar bölümü, güvenlik testleri (push, sürüm yok)
+
+- **Ekstra/Ayarlar:** Ekstra'da yeni "Çalışma araçları" bölümü (`s-tools`: ilk adım, engel, yorgunluk, odak puanı, mini WOOP `woopOn`, geçmiş oranı `histOn`). Kısayollar (`s-keys`) Ayarlar'a, Erişilebilirlik'in arkasına taşındı. Ekstra = "hiç açmasanız da Flowy aynı çalışır"; Ayarlar = Flowy'nin temel davranışı.
+- **Arama:** tek `.sfind` kutusu, açık olan sayfaya taşınıyor (`placeFind`), Görünüm'deki `findOn` ile kapanıyor. Eşleşme: kelime başı, gündelik kelimeler (`SYN`: kelime → bölüm ve bazen tam ayar), Türkçe ek yumuşaması (son harfsiz deneme), yazım hatası tahmini (komşu harf değişimi 1 sayılır; 6+ harfte 2 hata) ve "“x” için sonuçlar" notu. Yeni gündelik kelime eklemek için `SYN` listesine yazın.
+- **Kurmancî %100** (Claude taslağı, anadili konuşan birinin bakması iyi olur). Soranî hâlâ %19.
+- **Başka oturumun güvenlik çalışması** (Alihan yapıştırdı: exploit.py, delivery.py, room_xss.py, yama). Yamanın içeriği 17c'de zaten vardı (`_config.yml`, sürüm atlama, logout, e-posta linki onayı, çeviri temizliği, parola 12). Haklı olduğu bir nokta: t5/t17/t19/t20 testleri depoda değildi. Şimdi `tests/security.py` var (oda saldırısı şifreli odaya uyarlandı, kötü yedek, sahte cihaz/e-posta/oda linkleri, çeviri, çerçeve); CI'da çalışıyor. Güncelde 13/13; 2026.12.16'ya karşı 7'si kırmızı, yani test boşuna geçmiyor.
