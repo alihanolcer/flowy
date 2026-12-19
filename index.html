@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="tr" data-skin="gokkusagi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZvjwmL6yzx33LtFUvJ7Z2Cj/QAQqt/0+C3yYUIyIdkM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KuvRJR5iDAKIGqcKaKp9GL2LiiCkKzvParZdONgpNq8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowy</title>
@@ -477,6 +477,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <h3 data-l10n="afterTitle">Blok bitince</h3>
 <label><input type="checkbox" id="asktired"> <span data-l10n="askTired">Yorgunluğu sor, molayı ona göre uzat</span><button type="button" class="qi" data-l10n-tip="askTiredTip" aria-label="i">i</button></label>
 <label><input type="checkbox" id="askrate"> <span data-l10n="askRate">Odak puanını sor (1–5)</span><button type="button" class="qi" data-l10n-tip="askRateTip" aria-label="i">i</button></label>
+<label><input type="checkbox" id="cancelon"> <span data-l10n="cancelOn">Bitir’in yanında “İptal et” düğmesini göster</span><button type="button" class="qi" data-l10n-tip="cancelTip" aria-label="i">i</button></label>
 <label><input type="checkbox" id="endrunset"> <span data-l10n="endRun">Süre devam etsin</span><button type="button" class="qi" data-l10n-tip="endRunTip" aria-label="i">i</button></label>
 <p class="small mut" style="margin:10px 0 4px" data-l10n="endFTitle">“Not ekle” içinde gösterilecek alanlar</p>
 <label><input type="checkbox" data-endf="did"> <span data-l10n="didWent">Ne yaptım, nasıl geçti?</span></label>
@@ -663,7 +664,7 @@ pasteNote:['Başka bir pencerede "Yedeği kopyala" ya da "CSV’yi kopyala" ile 
 keysNote:['Bir yazı alanındayken kısayollar çalışmaz.','Shortcuts don’t work while you are typing in a field.'],
 kSpace:['Başla / bitir (molada: molayı bitir)','Start / stop (during a break: end it)'],kB:['Bölündüm / devam','Interrupted / resume'],kP:['Sonra bakarız alanına git','Jump to the Later field'],k15:['Blok sonunda odak puanı','Focus rating after a block'],kEsc:['Uyarıyı kapat','Dismiss the alert'],keysOn:['Klavye kısayollarını kullan','Use keyboard shortcuts'],kChange:['Değiştir','Change'],kOff:['Kapat','Turn off'],kOnB:['Aç','Turn on'],kNone:['kapalı','off'],kSpaceN:['Boşluk','Space'],kPress:['Bir tuşa basabilirsiniz… (vazgeçmek için Esc)','Press a key… (Esc to cancel)'],kTaken:[a=>`Bu tuş “${a}” için kullanılıyor. Başka bir tuş seçebilirsiniz.`,a=>`This key is used for “${a}”. You can pick another key.`],kBad:['Bu tuş kullanılamıyor. Bir harf, rakam ya da boşluk tuşu seçebilirsiniz.','This key can’t be used. You can pick a letter, a digit or Space.'],kSet:[(a,k)=>`“${a}” artık ${k} tuşunda.`,(a,k)=>`“${a}” is now on ${k}.`],kFixed:['değiştirilemez','fixed'],kRateOn:['Rakam tuşlarıyla puan ver','Rate with the number keys'],
 ready:['Hazır','Ready'],paused:['Duraklatıldı','Paused'],inFocus:['Odakta','Focusing'],brk:['Mola','Break'],brkOf:[m=>m+' dakikalık mola',m=>m+'-minute break'],todayOf:[(d,g)=>g?`Bugün ${d} / ${g} dk`:`Bugün ${d} dk`,(d,g)=>g?`Today ${d} / ${g} min`:`Today ${d} min`],
-bStart:['Başla','Start'],bPause:['Bölündüm','Interrupted'],bResume:['Devam','Resume'],bStop:['Bitir','Stop'],bBrkEnd:['Molayı bitir','End break'],bPlus2:['+2 dk','+2 min'],
+bStart:['Başla','Start'],bPause:['Bölündüm','Interrupted'],bResume:['Devam','Resume'],bStop:['Bitir','Stop'],bCancel:['İptal et','Cancel'],cancelTip:['Bu blok kaydedilmez. Çalışamadıysanız ya da yanlışlıkla başlattıysanız kullanabilirsiniz.','This block won’t be saved. Useful if you couldn’t work or started by mistake.'],cancelDone:['Blok kaydedilmedi','Block not saved'],cancelOn:['Bitir’in yanında “İptal et” düğmesini göster','Show a “Cancel” button next to Stop'],bBrkEnd:['Molayı bitir','End break'],bPlus2:['+2 dk','+2 min'],
 lastNext:['Geçen sefer not ettiğiniz: ','Last time you noted: '],firstOf:['İlk adım: ','First step: '],
 longHint:[m=>m+' dakikayı geçtiniz. Akıştaysanız devam edebilirsiniz; bir alt iş bittiğinde mola düşünebilirsiniz.',m=>'Past '+m+' minutes. If you’re in flow, keep going; consider a break when a sub-task ends.'],
 tipBreak:[['Molada telefona bakmamaya çalışabilirsiniz. Pencereden dışarı, mümkünse ağaçlara bir dakika bakabilirsiniz.','Kalkıp biraz yürüyebilir, su içebilirsiniz. Telefon masada kalsın.','Gözlerinizi kapatıp birkaç yavaş nefes alabilirsiniz.','Odadan çıkabilirsiniz, koridorda kısa bir tur atabilirsiniz.'],['Try not to check your phone. Look out of the window, at trees if you can, for a minute.','Get up, walk a little, drink water. Leave the phone on the desk.','Close your eyes and take a few slow breaths.','Leave the room and walk a short loop in the hallway.']],
@@ -1061,7 +1062,7 @@ function renderNow(){bkRem();renderSugg();
  const cur=S.run?S.run.task:(S.last&&task(S.last)&&!task(S.last).off&&!task(S.last).hideNow?S.last:(cardOrder()[0]||visTasks()[0])?.id);
  const sel=$('#task');sel.innerHTML=taskOptions(cur);sel.disabled=!!S.run;renderCards(cur);
  let h='';
- if(S.run){h=S.run.ps?`<button class="pri big" data-act="resume">${t('bResume')}</button>`:`<button class="big" data-act="pause">${t('bPause')}</button>`;h+=`<button class="big" data-act="stop">${t('bStop')}</button>`}
+ if(S.run){h=S.run.ps?`<button class="pri big" data-act="resume">${t('bResume')}</button>`:`<button class="big" data-act="pause">${t('bPause')}</button>`;h+=`<button class="big" data-act="stop">${t('bStop')}</button>`;if(S.settings.cancelOn!==false)h+=`<button data-act="cancelrun" title="${esc(t('cancelTip'))}">${esc(t('bCancel'))}</button>`}
  else if(S.brk){h=`<button data-act="brk+">${t('bPlus2')}</button><button class="pri big" data-act="brkend">${t('bBrkEnd')}</button>`}
  else h=`<button class="pri big" data-act="start">${t('bStart')}</button>`;
  $('#ctl').innerHTML=h;
@@ -1202,6 +1203,7 @@ function stopRun(){
  S.sessions.push(s);suggAfterStop();save();snap(true);pushSession(s);lastSess=s;ENDT=n;brkMin=breakFor(mins(f));LONGSUG=sinceRest();if(LONGSUG>=K('longAfter')*60000)brkMin=Math.min(K('brkMax'),Math.max(brkMin,K('longBrk')));else LONGSUG=0;BRK0=brkMin;renderNow();renderSugg();showEnd();
  requestAnimationFrame(()=>{const p=$('#endp');if(p&&!p.hidden){p.style.scrollMarginTop='calc(var(--hh,72px) + 8px)';p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('rm')?'auto':'smooth'});const h=p.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}});
 }
+function cancelRun(){const r=S.run;if(!r)return;S.run=null;save();renderNow();roomCtl('stop');toast(t('cancelDone'),()=>{if(S.run)return;S.run=r;save();renderNow();roomCtl('start')})}
 let ENDT=0;const endRunOn=()=>S.settings.endRun!==false;
 function pauseRun(){if(!S.run)return;if(S.run.ps){S.run.paused+=Date.now()-S.run.ps;S.run.ps=null}else{S.run.ps=Date.now();S.run.ints.push({t:Date.now(),type:null})}save();renderNow()}
 /* ---------- in-place editing: optional pieces can be shown or hidden where they are ---------- */
@@ -1341,7 +1343,7 @@ function renderSet(){
  $('#skins').innerHTML=SKINS.map(([k,g,el],i)=>(el&&!SKINS[i-1][2]?`<p class="small mut skgrp">${esc(t('skEl'))}</p>`:'')+`<button class="skin" data-skin="${k}" aria-pressed="${st.skin===k}"><i style="background:${g}"></i><span>${t('sk_'+k)}</span></button>`).join('')+`<button class="skin" data-skin="ozel" aria-pressed="${st.skin==='ozel'}"><i style="background:linear-gradient(135deg,${esc(st.custom.bg)} 55%,${esc(st.custom.acc)} 55%,${esc(st.custom.acc)} 78%,${esc(st.custom.sup)} 78%)"></i><span>${t('sk_ozel')}</span></button>`;
  $('#c-bg').value=st.custom.bg;$('#c-acc').value=st.custom.acc;$('#c-sup').value=st.custom.sup;$('#c-motif').value=st.custom.motif;
  document.querySelectorAll('[name=rule]').forEach(r=>r.checked=r.value===st.rule);
- $('#endrunset').checked=st.endRun!==false;document.querySelectorAll('[data-endf]').forEach(e=>e.checked=optOn(e.dataset.endf));$('#ratio').value=st.ratio;$('#manual').value=st.manual;$('#longmode').value=st.longMode;$('#longmin').value=st.longMin;$('#askstep').checked=st.askStep;$('#findon').checked=st.findOn!==false;$('#woopon').checked=st.woopOn!==false;$('#histon').checked=st.histOn!==false;$('#askif').checked=!!st.askIf;$('#asktired').checked=st.askTired!==false;$('#askrate').checked=st.askRate!==false;$('#wakeon').checked=st.wake;$('#scon').checked=st.shortcutOn;$('#scname').value=st.shortcut;$('#wakest').textContent=wlState?t(wlState):t('wakeWait');
+ $('#endrunset').checked=st.endRun!==false;$('#cancelon').checked=st.cancelOn!==false;document.querySelectorAll('[data-endf]').forEach(e=>e.checked=optOn(e.dataset.endf));$('#ratio').value=st.ratio;$('#manual').value=st.manual;$('#longmode').value=st.longMode;$('#longmin').value=st.longMin;$('#askstep').checked=st.askStep;$('#findon').checked=st.findOn!==false;$('#woopon').checked=st.woopOn!==false;$('#histon').checked=st.histOn!==false;$('#askif').checked=!!st.askIf;$('#asktired').checked=st.askTired!==false;$('#askrate').checked=st.askRate!==false;$('#wakeon').checked=st.wake;$('#scon').checked=st.shortcutOn;$('#scname').value=st.shortcut;$('#wakest').textContent=wlState?t(wlState):t('wakeWait');
  const EV=[['target','evTarget'],['brk','evBrk'],['long','evLong'],['room','evRoom']];
  $('#sigrows').innerHTML=EV.map(([k,l])=>`<tr><td>${t(l)}</td>${['sound','visual','notify','vibrate'].map(f=>`<td><input type="checkbox" data-sig="${k}.${f}"${st.sig[k][f]?' checked':''} aria-label="${esc(t(l))}: ${esc(t(f==='visual'?'onScreen':f==='notify'?'notif':f))}" style="width:22px;height:22px;min-height:0"></td>`).join('')}<td><button class="x" data-test="${k}">${t('test')}</button></td></tr>`).join('');
  renderTasks();
@@ -1952,6 +1954,7 @@ document.addEventListener('click',e=>{
  if(d.act==='lay-reset'){S.settings.layout={ord:{},hid:[]};save(true);applyLayout();renderLayout();route();return}
  if(d.act==='start')startRun();
  else if(d.act==='stop')stopRun();
+ else if(d.act==='cancelrun')cancelRun();
  else if(d.act==='pause'||d.act==='resume')pauseRun();
  else if(d.it&&S.run&&S.run.ps){const l=S.run.ints[S.run.ints.length-1];if(l)l.type=d.it;save();renderNow()}
  else if(d.act==='dj-yes'&&DJ){wzSave(DJ.u,DJ.k);DJ=null;renderSync();toast(t('devGot'))}
@@ -2017,6 +2020,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target,d=el.dataset,st=S.settings;
+ if(el.id==='cancelon'){st.cancelOn=el.checked;save(true);renderNow();return}
  if(el.id==='endrun'||el.id==='endrunset'){S.settings.endRun=el.checked;save(true);const o=$(el.id==='endrun'?'#endrunset':'#endrun');if(o)o.checked=el.checked;tick();return}
  if(d.endf){OPTS[d.endf][1](st,el.checked);save(true);if(lastSess&&!$('#endp').hidden)showEnd();return}
  if(el.id==='editbtnon'){S.settings.editBtn=el.checked;save(true);applyA11y();if(!el.checked&&EDIT)setEdit(false);return}

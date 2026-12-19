@@ -73,6 +73,7 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- 19 Aralık, sürümsüz: **İptal et** düğmesi (`cancelRun`, `data-act="cancelrun"`): sayaç çalışırken Bitir'in yanında küçük düğme; blok kaydedilmez, 6 sn “Geri al” (`toast` undo) süreyi kaldığı yerden geri getirir. Ayar: Ekstra → Çalışma araçları → Blok bitince (`#cancelon`, `S.settings.cancelOn`, varsayılan açık).
 - 19 Aralık, sürümsüz: **Blok sonu ekranında süre devam ediyor** (varsayılan açık, `S.settings.endRun`, `ENDT`). “Bitir”den sonra sayaç “Notlar · görev” diye saymaya devam eder; “Molaya başla” ya da “Molasız kapat”a basınca geçen süre bloğa eklenir (`closeEnd`), elle dakika değiştirildiyse eklenmez. Anahtar hem panelde (`#endrun`) hem Ekstra → Çalışma araçları → Blok bitince'de (`#endrunset`). Aynı yere “Not ekle” alanlarının açma/kapama kutuları kondu (`data-endf`, `OPTS`). Sonuç alanı varsayılan kapalı; örneği “1. deney: 12 koloni · quiz 8/10”.
 
 - 17 Aralık akşam, sürümsüz (yeni kullanıcı gözüyle inceleme): molaya başlayınca telefonda halka ekran dışında kalıyordu, artık görünür yere kayıyor (`brkstart`); görev sıralama başlığındaki “Bitti” düğmesi dar ekranda sıkışıyordu (`.tchead>button{flex-shrink:0}`); rehberde “beklenen ~7.5 sa” Türkçede “7,5” yazılıyor. Alihan'a sorulacak: başlıktaki “Düzenle” ile görev listesindeki “Düzenle” yan yana iki farklı iş yapıyor (öneri: görevlerdeki “Sırala” olsun).
