@@ -115,6 +115,7 @@
     "modeSystem": "System",
     "modeLight": "Light",
     "modeDark": "Dark",
+    "modeOz": "Your own theme keeps its colors, so light/dark has no effect.",
     "modeTip": "\"System\" follows your Mac’s or phone’s light/dark setting. Your own theme keeps its colors fixed.",
     "theme": "Theme",
     "customTheme": "My own theme",
