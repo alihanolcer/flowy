@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="tr" data-skin="gokkusagi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KuvRJR5iDAKIGqcKaKp9GL2LiiCkKzvParZdONgpNq8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Yk/LfcUmE+HEfZ6HT01IsIFSo7eVn0ko59LKinwRiaA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowy</title>
@@ -1194,7 +1194,7 @@ function renderUpd(){const b=$('#updbar');if(!b)return;if(!UPD){b.hidden=true;re
 async function updApply(){try{if(sessionStorage.getItem('flowy.upd')===UPD.v)return;sessionStorage.setItem('flowy.upd',UPD.v)}catch(e){}
  await snap(true);const reg=await navigator.serviceWorker.ready;if(!reg.active)return location.reload();const ch=new MessageChannel();ch.port1.onmessage=()=>location.reload();reg.active.postMessage('update',[ch.port2]);setTimeout(()=>location.reload(),8000)}
 
-function startRun(){audio();const id=$('#task').value||S.last||visTasks()[0]?.id;if(!id)return toast(t('addTaskFirst'));S.brk=null;S.last=id;lastSess=null;$('#endp').hidden=true;const st=S.settings.askStep?$('#firststep').value.trim():'';$('#firststep').value='';const ift=S.settings.askIf?($('#ifthen')?.value||'').trim():'';if($('#ifthen'))$('#ifthen').value='';S.run={task:id,start:Date.now(),paused:0,ps:null,ints:[],tn:0,ln:0,lq:0,step:st};if(ift)S.run.ift=ift;if(S.settings.reflect&&PRENEED.length){S.run.need=PRENEED.slice();PRENEED=[]}const g=tView(id);if(g&&focusOn(id)>=g*60000)S.run.tn=1;save();renderNow()}
+function startRun(){audio();const id=$('#task').value||S.last||visTasks()[0]?.id;if(!id)return toast(t('addTaskFirst'));S.brk=null;S.last=id;if(lastSess&&!$('#endp').hidden)closeEnd();lastSess=null;$('#endp').hidden=true;const st=S.settings.askStep?$('#firststep').value.trim():'';$('#firststep').value='';const ift=S.settings.askIf?($('#ifthen')?.value||'').trim():'';if($('#ifthen'))$('#ifthen').value='';S.run={task:id,start:Date.now(),paused:0,ps:null,ints:[],tn:0,ln:0,lq:0,step:st};if(ift)S.run.ift=ift;if(S.settings.reflect&&PRENEED.length){S.run.need=PRENEED.slice();PRENEED=[]}const g=tView(id);if(g&&focusOn(id)>=g*60000)S.run.tn=1;save();renderNow()}
 function stopRun(){
  const r=S.run;if(!r)return;const n=Date.now();if(r.ps){r.paused+=n-r.ps;r.ps=null}
  const f=n-r.start-r.paused;S.run=null;
@@ -1219,7 +1219,8 @@ function setEdit(v){EDIT=v;document.documentElement.classList.toggle('edit',v);d
 function optToggle(k){const st=S.settings;OPTS[k][1](st,!optOn(k));save(true);renderNow();if(lastSess&&!$('#endp').hidden)showEnd();if(!$('#v-plan').hidden)renderPlan();try{renderSet()}catch(e){}applyOpts()}
 function showEnd(){
  const s=lastSess,p=$('#endp');if(!s){p.hidden=true;return}
- const keep={w:$('#nvwhy')?.value,dd:$('#enddid')?.value,n:$('#endnote')?.value,x:$('#endnext')?.value,m:$('#endmin')?.value,l:$('#endlearn')?.value,r:$('#endres')?.value};
+ const same=p.dataset.sid===s.id,kv=id=>same?$('#'+id)?.value:undefined;
+ const keep={w:kv('nvwhy'),dd:kv('enddid'),n:kv('endnote'),x:kv('endnext'),m:kv('endmin'),l:kv('endlearn'),r:kv('endres')};p.dataset.sid=s.id;
  p.innerHTML=`<h2>${esc(t('endTitle',tname(s.task),fmtHM(s.focus)))}</h2>
  <p class="mut small">${esc(t('intsCount',s.ints.length))}</p>
  ${show('rate')?`<div data-opt="rate" data-optc data-optl="howFocused"><p style="margin:10px 0 6px">${esc(t('howFocused'))}</p>
@@ -1237,7 +1238,7 @@ function showEnd(){
  {const d=$('#endnotes');if(d&&(keep.dd||keep.x||keep.l||keep.r||s.did||s.next||s.learn||s.res))d.open=true}
  p.hidden=false;applyOpts(p);renderSugg();
 }
-function closeEnd(){const s=lastSess;if(s){const nw=$('#nvwhy');if(nw&&nw.value.trim()){(s.nvc=s.nvc||{}).why=nw.value.trim()}const dv=$('#enddid');if(dv)s.did=dv.value.trim();const nx=$('#endnext');if(nx)s.next=nx.value.trim();const le=$('#endlearn');if(le){const v=le.value.trim();if(v)s.learn=v;else delete s.learn}const re=$('#endres');if(re){const v=re.value.trim();if(v)s.res=v;else delete s.res}const m=+($('#endmin')?.value||0);if(m>0&&m!==Math.round(s.focus/60000)){s.focus=m*60000;s.end=s.start+s.focus}else if(endRunOn()&&ENDT){const x=Math.max(0,Date.now()-ENDT);s.focus+=x;s.end+=x}save();pushSession(s)}ENDT=0;lastSess=null;$('#endp').hidden=true;renderSugg()}
+function closeEnd(){const s=lastSess;if(s){const nw=$('#nvwhy');if(nw&&nw.value.trim()){(s.nvc=s.nvc||{}).why=nw.value.trim()}const dv=$('#enddid');if(dv)s.did=dv.value.trim();const nx=$('#endnext');if(nx)s.next=nx.value.trim();const le=$('#endlearn');if(le){const v=le.value.trim();if(v)s.learn=v;else delete s.learn}const re=$('#endres');if(re){const v=re.value.trim();if(v)s.res=v;else delete s.res}const m=+($('#endmin')?.value||0);if(m>0&&m!==Math.round(s.focus/60000)){s.focus=m*60000;s.end=s.start+s.focus}else if(endRunOn()&&ENDT){const x=Math.max(0,Date.now()-ENDT);s.focus+=x;s.end+=x}save();pushSession(s)}ENDT=0;lastSess=null;const ep=$('#endp');ep.hidden=true;ep.innerHTML='';delete ep.dataset.sid;renderSugg()}
 
 /* --- Plan --- */
 // How much of what was planned got done, over the last 28 days before today (needs at least 3 planned days).
