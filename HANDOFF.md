@@ -73,6 +73,16 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- **20 Aralık, sürümsüz (ikinci hesap, yama olarak geldi): verimlilik + güvenlik turu.** Alihan'ın kuralı: güvenlik taraması işin **en sonunda**, kodun son hâli üzerinde (AI-GUIDE kural 12).
+  - Önce ölçüldü: 8000 oturumla bile sekme geçişi ≤50 ms, boşta 3 ms/10 sn, çalışırken 8–12 ms/10 sn. Büyük bir hız sorunu yok.
+  - **Depo dolunca veri kaybı kapandı:** `save()` `localStorage` hatasını sessizce yutuyordu (iPhone Safari'de ~5 MB). Artık `qFull()` bir kez uyarıyor (`qFullT`/`qFullP`), her kayıt IndexedDB günlük kopyasına da gidiyor, açılışta daha yeni kopya `tabMerge` ile geri alınıyor. Test: `tests/storage_full.py`.
+  - `save()` artık `akis.w` (son yazma zamanı) okuyup tüm `akis.v1`'i yalnızca başka sekme daha sonra yazdıysa ayrıştırıyor (8000 oturumda 11,4 → 8,9 ms).
+  - `sw.js` güncellemesi önce bütün dosyaları indiriyor, hepsi gelirse değiştiriyor; yarıda kalırsa eski kopya duruyor ve `updFail` mesajı çıkıyor (eskiden önbellek boşalıyordu). Test: `tests/offline_update.py`.
+  - **Güvenlik (son tur):** eşitleme sunucusundan gelen `settings.txt` (kendi metinler) `${t(..)}` ile ham `innerHTML`'e gidiyordu; `ects`/`clsW`/`expH` ham `value="…"` içindeydi → başka birinin sunucusu (sahte cihaz bağlantısı onaylanırsa) ya da şifresiz sunucu sayfaya `data-act`'lı düğme koyabiliyordu (PoC ile doğrulandı: 5 öğe). Düzeltme: `t()` işaretli kendi metni yok sayıyor, `cleanSet` txt/k/keys'i, `cleanTasks` ders alanlarını, yeni `cleanWeek` hafta planını süzüyor, `adoptLive` molayı `cleanRun`'dan geçiriyor. `K()` her zaman `KLIM` içinde (sunucudan `sync:0` gelirse sonsuz döngü olurdu). Aktarma bağlantısı gzip'i 60 MB'ta kesiyor (önce hepsini açıp sonra bakıyordu). `okId` tırnak ve `<>&` kabul etmiyor. Oda kimliği `uid()` ile. Testler `security.py`'de (6 ve 7); eski koda karşı kırmızı.
+  - Çevrilmedi (İngilizceye düşüyor): `qFullT`, `qFullP`, `updFail`.
+  - **Alihan'a soru:** Aktarma bağlantısı (`importJson`) görevleri yalnızca ad/hedef/renk/kapalı ile alıyor; ders bilgisi (AKTS, ders saati), sabitleme ve çoğu ayar yeni cihaza geçmiyor. Bilerek mi?
+  - Sürüm çıkmadı. Güvenlik düzeltmeleri önbellekteki 20a'yı kullananlara ancak yeni sürümle ulaşır; Alihan onaylarsa `node tools/release.mjs`.
+
 - **Sürüm 2026.12.20a çıktı** (Alihan onayladı, 20 Aralık): 17g'den bu yana her şey. `versions/2026.12.20a.html`, CHANGELOG'da.
 - 19 Aralık akşam, sürümsüz (bu hesapta GitHub yoktu; yama olarak geldi, Alihan Mac'ten push etti):
   - **Tema seçici** Düzenle modunda Sayaç'ın en altında, kapalı `<details class="skdet">` (`#skbar`, `renderSkbar`, `data-skmode`).
