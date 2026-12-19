@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="tr" data-skin="gokkusagi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2QlKSmDGj9C6Psf7v7ZzJPx7oDYJ0HPFEJeJPFA8Z3g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oxvc/4xFJlFdEYR/TrbhR/l6IgXkx9iFLmobSPxo0X0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowy</title>
@@ -671,7 +671,7 @@ addTaskFirst:['Önce bir görev ekleyebilirsiniz','Add a task first'],tooShort2:
 endTitle:[(n,f)=>n+': '+f+' odak',(n,f)=>n+': '+f+' focus'],intsCount:[n=>n?n+' kez bölündünüz.':'Hiç bölünmediniz.',n=>n?'Interrupted '+n+' times.':'No interruptions.'],
 howFocused:['Bu blokta ne kadar odaklıydınız?','How focused were you in this block?'],rcGoal:[p=>'Halka: bugünkü hedefe göre '+p,p=>'Ring: '+p+' of today’s target'],rcHour:['Halka: hedef yok, her saat başı yeniden dolar','Ring: no target, fills once every hour'],rcBrk:['Halka: molanın kalanı','Ring: break time left'],rcNone:['',''],afterTitle:['Blok bitince','After a block'],askRate:['Odak puanını sor (1–5)','Ask for a focus rating (1–5)'],askRateTip:['Kapatırsanız blok sonunda puan sorulmaz. Size göre ayar bölümü puanlı bloklardan beslendiği için orada daha az şey görünür.','If you turn this off, no rating is asked after a block. Tuned to you learns from rated blocks, so it will show less.'],notifDelay:['Telefonda Flowy ekranda değilken tarayıcı sayfayı durdurabilir. O zaman mola sonu uyarısı gecikebilir ya da hiç gelmeyebilir. Ekranı açık tutmak yardımcı olur.','On phones the browser may pause Flowy when it isn’t on screen. The end-of-break alert can then be late or not come at all. Keeping the screen on helps.'],rateScale:['1 dağınık, 5 tamamen içindeydim','1 scattered, 5 fully in it'],howWent:['Nasıl geçti?','How did it go?'],nextTry:['Bir dahakine ne denerdim?','What would I try next time?'],
 endMin:['Kaydedilen odak (dk)','Saved focus (min)'],endMinTip:['Sayacı durdurmayı unuttuysanız ya da süre yanlış kaydedildiyse, gerçekte ne kadar odaklandığınızı buraya yazabilirsiniz. Ölçer ve plan bu sayıyı kullanır.','If you forgot to stop the timer or the time is wrong, you can enter how long you really focused. Progress and your plan use this number.'],
-sugBreak:['Önerilen mola','Suggested break'],noBreak:['Molasız kapat','Close without a break'],startBreak:['Molaya başla','Start break'],
+sugBreak:['Önerilen mola','Suggested break'],endRun:['Süre devam etsin','Keep the timer running'],endRunTip:['Açıkken bu ekranda geçen süre de bloğa eklenir: notlarınızı yazarken sayaç durmaz. “Molaya başla” ya da “Molasız kapat”a basınca durur.','When on, the time spent on this screen is added to the block: the timer keeps going while you write your notes. It stops when you press “Start break” or “Close without a break”.'],endRunSt:['Notlar','Notes'],noBreak:['Molasız kapat','Close without a break'],startBreak:['Molaya başla','Start break'],
 parkedToast:['Sonra bakarız listesine eklendi, aşağıda duruyor','Added to the Later list below'],none:['Henüz yok.','Nothing yet.'],doneAria:['Tamamlandı','Done'],
 k_focus:['odak süresi','focus time'],k_plan:['planın gerçekleşen kısmı','of the plan done'],k_extra:['plandan fazla','beyond the plan'],k_blocks:['blok','blocks'],k_avg:['ortalama blok','average block'],k_iph:['saatte bölünme','interruptions per hour'],
 noRecords:['Bu aralıkta kayıt yok.','No records in this range.'],noSessions:['Henüz oturum yok.','No sessions yet.'],firstLbl:['İlk adım: ','First step: '],nextLbl:['Bir dahaki: ','Next time: '],deletedTask:['(silinmiş görev)','(deleted task)'],
@@ -1124,6 +1124,10 @@ let TKM=-1;function tick(){{const mm=Math.floor(Date.now()/60000);if(mm!==TKM){i
   setT('#clock',fmtClock(left+999));setT('#state',t('brk'));setT('#sub',t('brkOf',S.brk.len));
   ring.setAttribute('stroke','var(--sup)');ring.setAttribute('stroke-dashoffset',C*(1-left/(S.brk.len*60000)));ringCap('brk');
   setTitle(t('brk')+' '+fmtClock(left+999));
+ }else if(lastSess&&ENDT&&endRunOn()&&!$('#endp').hidden){
+  const f=lastSess.focus+(n-ENDT);setT('#clock',fmtClock(f));setT('#state',t('endRunSt')+' · '+tname(lastSess.task));setT('#sub','');
+  ring.setAttribute('stroke','var(--acc)');ring.setAttribute('stroke-dashoffset',C*(1-(f%3600000)/3600000));ringCap('hour',0);
+  setTitle(fmtClock(f)+' · '+tname(lastSess.task));
  }else{
   setT('#clock','00:00');setT('#state',t('ready'));
   const id=$('#task').value;const g=id?eView(id):0,done=id?Math.max(0,focusOn(id)):0;
@@ -1188,9 +1192,10 @@ function stopRun(){
  const f=n-r.start-r.paused;S.run=null;
  if(f<Math.max(1,K('minBlock'))*1000){save();renderNow();return toast(t('tooShort2',K('minBlock')))}
  const s={id:uid(),task:r.task,start:r.start,end:n,focus:f,ints:r.ints.map(i=>i.type||'?'),rating:null,note:'',step:r.step||'',next:''};if(r.ift)s.ift=r.ift;if(r.need)s.nvc={need:r.need};
- S.sessions.push(s);suggAfterStop();save();snap(true);pushSession(s);lastSess=s;brkMin=breakFor(mins(f));LONGSUG=sinceRest();if(LONGSUG>=K('longAfter')*60000)brkMin=Math.min(K('brkMax'),Math.max(brkMin,K('longBrk')));else LONGSUG=0;BRK0=brkMin;renderNow();renderSugg();showEnd();
+ S.sessions.push(s);suggAfterStop();save();snap(true);pushSession(s);lastSess=s;ENDT=n;brkMin=breakFor(mins(f));LONGSUG=sinceRest();if(LONGSUG>=K('longAfter')*60000)brkMin=Math.min(K('brkMax'),Math.max(brkMin,K('longBrk')));else LONGSUG=0;BRK0=brkMin;renderNow();renderSugg();showEnd();
  requestAnimationFrame(()=>{const p=$('#endp');if(p&&!p.hidden){p.style.scrollMarginTop='calc(var(--hh,72px) + 8px)';p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('rm')?'auto':'smooth'});const h=p.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}});
 }
+let ENDT=0;const endRunOn=()=>S.settings.endRun!==false;
 function pauseRun(){if(!S.run)return;if(S.run.ps){S.run.paused+=Date.now()-S.run.ps;S.run.ps=null}else{S.run.ps=Date.now();S.run.ints.push({t:Date.now(),type:null})}save();renderNow()}
 /* ---------- in-place editing: optional pieces can be shown or hidden where they are ---------- */
 const ENDF={did:1,learn:1,res:0,next:1,min:0};
@@ -1217,13 +1222,13 @@ function showEnd(){
  </div>
  
  ${(()=>{const f=[['did','enddid','didWent'],['learn','endlearn','learnPh'],['res','endres','resPh'],['next','endnext','nextTry']].filter(x=>show(x[0])).map(([k,id,ph])=>`<div data-opt="${k}" data-optc data-optl="${ph}" style="margin-top:8px"><input id="${id}" placeholder="${esc(t(ph))}" style="width:100%" aria-label="${esc(t(ph))}"></div>`).join(''),nv=nvEndHTML(s),mn=show('min')?`<div class="row" style="justify-content:flex-start;margin-top:10px" data-opt="min" data-optc data-optl="endMin"><label class="small mut" for="endmin">${esc(t('endMin'))}</label><input type="number" id="endmin" class="num" min="0" max="1440" step="any"><button type="button" class="qi" data-tip="${esc(t('endMinTip'))}" aria-label="${esc(t('endMinTip'))}">?</button><p class="small" id="endminq" hidden style="flex:1 1 100%;margin:4px 0 0"></p></div>`:'';return nv||f||mn?`<details id="endnotes" style="margin:12px 0 0"${EDIT?' open':''}><summary>${esc(t('endNotes'))}</summary><div style="margin-top:8px">${nv}${f}${mn}</div></details>`:''})()}
- <div class="row" style="justify-content:flex-end;margin-top:14px"><button data-act="endclose">${esc(t('noBreak'))}</button><button class="pri" data-act="brkstart">${esc(t('startBreak'))}</button></div>
+ <div class="row" style="justify-content:space-between;margin-top:14px"><span class="row" style="gap:6px"><label style="display:inline-flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="endrun" style="width:auto;margin:0"${endRunOn()?' checked':''}>${esc(t('endRun'))}</label><button type="button" class="qi" data-tip="${esc(t('endRunTip'))}" aria-label="${esc(t('endRunTip'))}">?</button></span><span class="row" style="gap:8px"><button data-act="endclose">${esc(t('noBreak'))}</button><button class="pri" data-act="brkstart">${esc(t('startBreak'))}</button></span></div>
 `;
  {const sv=(id,v)=>{const e=$('#'+id);if(e)e.value=v};sv('enddid',keep.dd??(s.did||''));if(keep.w!=null&&$('#nvwhy'))$('#nvwhy').value=keep.w;sv('endnext',keep.x??(s.next||''));sv('endlearn',keep.l??(s.learn||''));sv('endres',keep.r??(s.res||''));sv('endmin',keep.m??Math.round(s.focus/60000))}
  {const d=$('#endnotes');if(d&&(keep.dd||keep.x||keep.l||keep.r||s.did||s.next||s.learn||s.res))d.open=true}
  p.hidden=false;applyOpts(p);renderSugg();
 }
-function closeEnd(){const s=lastSess;if(s){const nw=$('#nvwhy');if(nw&&nw.value.trim()){(s.nvc=s.nvc||{}).why=nw.value.trim()}const dv=$('#enddid');if(dv)s.did=dv.value.trim();const nx=$('#endnext');if(nx)s.next=nx.value.trim();const le=$('#endlearn');if(le){const v=le.value.trim();if(v)s.learn=v;else delete s.learn}const re=$('#endres');if(re){const v=re.value.trim();if(v)s.res=v;else delete s.res}const m=+($('#endmin')?.value||0);if(m>0&&m!==Math.round(s.focus/60000)){s.focus=m*60000;s.end=s.start+s.focus}save();pushSession(s)}lastSess=null;$('#endp').hidden=true;renderSugg()}
+function closeEnd(){const s=lastSess;if(s){const nw=$('#nvwhy');if(nw&&nw.value.trim()){(s.nvc=s.nvc||{}).why=nw.value.trim()}const dv=$('#enddid');if(dv)s.did=dv.value.trim();const nx=$('#endnext');if(nx)s.next=nx.value.trim();const le=$('#endlearn');if(le){const v=le.value.trim();if(v)s.learn=v;else delete s.learn}const re=$('#endres');if(re){const v=re.value.trim();if(v)s.res=v;else delete s.res}const m=+($('#endmin')?.value||0);if(m>0&&m!==Math.round(s.focus/60000)){s.focus=m*60000;s.end=s.start+s.focus}else if(endRunOn()&&ENDT){const x=Math.max(0,Date.now()-ENDT);s.focus+=x;s.end+=x}save();pushSession(s)}ENDT=0;lastSess=null;$('#endp').hidden=true;renderSugg()}
 
 /* --- Plan --- */
 // How much of what was planned got done, over the last 28 days before today (needs at least 3 planned days).
@@ -2005,6 +2010,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target,d=el.dataset,st=S.settings;
+ if(el.id==='endrun'){S.settings.endRun=el.checked;save(true);tick();return}
  if(el.id==='editbtnon'){S.settings.editBtn=el.checked;save(true);applyA11y();if(!el.checked&&EDIT)setEdit(false);return}
  if(el.id==='endmin'){const v=Math.max(0,+el.value||0),m=breakFor(v),q=$('#endminq');if(q){q.hidden=m===brkMin;q.innerHTML=`${esc(t('endMinQ',m))} <button class="mini" data-act="endmin-brk" data-m="${m}">${esc(t('endMinQB'))}</button>`}}
  if(d.lh){layHide(d.lh,el.checked);return}
