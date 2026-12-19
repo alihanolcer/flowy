@@ -73,6 +73,7 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- **Sürüm 2026.12.20a çıktı** (Alihan onayladı, 20 Aralık): 17g'den bu yana her şey. `versions/2026.12.20a.html`, CHANGELOG'da.
 - 19 Aralık akşam, sürümsüz (bu hesapta GitHub yoktu; yama olarak geldi, Alihan Mac'ten push etti):
   - **Tema seçici** Düzenle modunda Sayaç'ın en altında, kapalı `<details class="skdet">` (`#skbar`, `renderSkbar`, `data-skmode`).
   - **Düzenle düğmesi** başlıktan çıktı, sağ altta sabit (`#editbtn`, adı “Ekranı düzenle”; telefonda yalnız simge). Gizle/Göster düğmeleri 👁 / 🙈 (`EYE`, `optBtn`), title ile yazı. Düzenle'ye özgü kontroller (`.eo`, `[data-blk]`) kesik çizgi yerine hafif parlayan kenar.
