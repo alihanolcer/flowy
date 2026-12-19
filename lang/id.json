@@ -167,5 +167,11 @@
     "tcHidden": "tersembunyi",
     "tcHideHidden": "Sembunyikan lagi",
     "tcOk": "target hari ini tercapai",
-    "wAll": "Setiap hari"
+    "wAll": "Setiap hari",
+    "qFullT": "Penyimpanan browser ini untuk Flowy sudah penuh",
+    "qFullP": "Untuk sementara saya menulis perubahan Anda ke salinan harian; Flowy mengambilnya kembali dari sana saat dibuka berikutnya. Agar catatan Anda tetap aman, Anda bisa mengunduh cadangan atau menyalakan sinkronisasi di Pengaturan → Dataku.",
+    "updFail": "Versi baru belum bisa diunduh sekarang, jadi versi ini tetap seperti adanya. Anda bisa mencoba lagi saat online.",
+    "safKeepI": "Safari bisa menghapus data sebuah situs jika situs itu tidak dibuka selama 7 hari penggunaan Safari. Flowy yang ditambahkan ke Layar Utama tidak terpengaruh. Jika sinkronisasi menyala, catatan Anda juga tersimpan di server Anda.",
+    "safKeepM": "Jika Anda memakai Safari di Mac: Safari bisa menghapus data sebuah situs jika situs itu tidak dibuka selama 7 hari penggunaan Safari. Sinkronisasi atau cadangan rutin menjaga catatan Anda.",
+    "xferRepl": "Tugas, rencana mingguan, dan pengaturan Anda juga akan diganti dengan yang ada di tautan."
 }

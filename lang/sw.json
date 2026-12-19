@@ -166,5 +166,11 @@
     "tcHidden": "imefichwa",
     "tcHideHidden": "Ficha tena",
     "tcOk": "lengo la leo limefikiwa",
-    "wAll": "Kila siku"
+    "wAll": "Kila siku",
+    "qFullT": "Hifadhi ya kivinjari hiki kwa Flowy imejaa",
+    "qFullP": "Kwa sasa ninaandika mabadiliko yako kwenye nakala ya kila siku; Flowy itayachukua kutoka hapo itakapofunguliwa tena. Ili rekodi zako zibaki salama, unaweza kupakua nakala rudufu au kuwasha usawazishaji katika Mipangilio → Rekodi zangu.",
+    "updFail": "Toleo jipya halikuweza kupakuliwa sasa, kwa hiyo toleo hili linabaki kama lilivyo. Unaweza kujaribu tena ukiwa mtandaoni.",
+    "safKeepI": "Safari inaweza kufuta data ya tovuti ikiwa haijafunguliwa katika siku 7 za kutumia Safari. Flowy iliyoongezwa kwenye Skrini ya Mwanzo haiathiriwi. Usawazishaji ukiwa umewashwa, rekodi zako huhifadhiwa pia kwenye seva yako.",
+    "safKeepM": "Ukitumia Safari kwenye Mac: Safari inaweza kufuta data ya tovuti ikiwa haijafunguliwa katika siku 7 za kutumia Safari. Usawazishaji au nakala rudufu za mara kwa mara hulinda rekodi zako.",
+    "xferRepl": "Kazi zako, mpango wako wa wiki na mipangilio yako pia vitabadilishwa na vile vilivyo kwenye kiungo."
 }

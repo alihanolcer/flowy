@@ -167,5 +167,11 @@
     "tcHidden": "oculta",
     "tcHideHidden": "Volver a ocultar",
     "tcOk": "objetivo de hoy cumplido",
-    "wAll": "Todos los días"
+    "wAll": "Todos los días",
+    "qFullT": "El almacenamiento de este navegador para Flowy está lleno",
+    "qFullP": "Por ahora guardo sus cambios en la copia diaria y Flowy los recupera de ahí la próxima vez que se abra. Para que sus registros estén a salvo, puede descargar una copia de seguridad o activar la sincronización en Ajustes → Mis datos.",
+    "updFail": "No se pudo descargar la nueva versión ahora, así que esta versión se queda como está. Puede intentarlo de nuevo cuando tenga conexión.",
+    "safKeepI": "Safari puede borrar los datos de un sitio si no se abre durante 7 días de uso de Safari. Flowy añadido a la pantalla de inicio no se ve afectado. Con la sincronización activada, sus registros también quedan en su servidor.",
+    "safKeepM": "Si usa Safari en un Mac: Safari puede borrar los datos de un sitio si no se abre durante 7 días de uso de Safari. La sincronización o las copias de seguridad periódicas protegen sus registros.",
+    "xferRepl": "Sus tareas, su plan semanal y sus ajustes también se reemplazarán por los del enlace."
 }

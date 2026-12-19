@@ -166,5 +166,11 @@
     "tcHidden": "a ɓoye",
     "tcHideHidden": "Sake ɓoyewa",
     "tcOk": "an cimma burin yau",
-    "wAll": "Kowace rana"
+    "wAll": "Kowace rana",
+    "qFullT": "Ma'ajiyar wannan burauza ta Flowy ta cika",
+    "qFullP": "A yanzu ina rubuta canje-canjenka a kwafin kowace rana; Flowy zai dawo da su daga can idan aka sake buɗe shi. Don bayananka su kasance lafiya, za ka iya sauke ajiyar ko kunna daidaitawa a Saituna → Bayanana.",
+    "updFail": "Ba a iya sauke sabon sigar a yanzu ba, don haka wannan sigar za ta kasance yadda take. Za ka iya sake gwadawa idan kana kan intanet.",
+    "safKeepI": "Safari zai iya goge bayanan wani shafi idan ba a buɗe shi ba a cikin kwanaki 7 na amfani da Safari. Flowy da aka ƙara a Allon Gida bai shafu ba. Idan daidaitawa a kunne take, bayananka suna nan a sabar ka ma.",
+    "safKeepM": "Idan kana amfani da Safari a Mac: Safari zai iya goge bayanan wani shafi idan ba a buɗe shi ba a cikin kwanaki 7 na amfani da Safari. Daidaitawa ko ajiya na yau da kullum suna kare bayananka.",
+    "xferRepl": "Za a kuma maye gurbin ayyukanka, tsarin makonka da saitunanka da waɗanda ke cikin hanyar haɗin."
 }

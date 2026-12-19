@@ -166,5 +166,11 @@
     "tcHidden": "ó pamọ́",
     "tcHideHidden": "Tún fi pamọ́",
     "tcOk": "a ti dé àfojúsùn òní",
-    "wAll": "Lójoojúmọ́"
+    "wAll": "Lójoojúmọ́",
+    "qFullT": "Ibi ìpamọ́ Flowy nínú aṣàwákiri yìí ti kún",
+    "qFullP": "Fún báyìí, mo ń kọ àwọn àyípadà rẹ sínú ẹ̀dà ojoojúmọ́; Flowy yóò gbà wọ́n padà láti ibẹ̀ nígbà tí a bá tún ṣí i. Kí àwọn àkọsílẹ̀ rẹ lè wà láìléwu, o lè ṣe ìgbàsílẹ̀ ẹ̀dà àfipamọ́ tàbí tan ìṣọ̀kan ní Ètò ìṣàmúlò → Àkọsílẹ̀ mi.",
+    "updFail": "Kò ṣeé ṣe láti ṣe ìgbàsílẹ̀ ẹ̀yà tuntun báyìí, nítorí náà ẹ̀yà yìí yóò wà bí ó ti wà. O lè tún gbìyànjú nígbà tí o bá wà lórí ayélujára.",
+    "safKeepI": "Safari lè pa dátà ojú-òpó kan rẹ́ tí a kò bá ṣí i rárá láàrin ọjọ́ 7 tí o fi ń lo Safari. Flowy tí a fi kún Ojú-ìbòjú Ilé kò ní ipa yìí. Tí ìṣọ̀kan bá wà ní títàn, àwọn àkọsílẹ̀ rẹ tún wà lórí olupin rẹ.",
+    "safKeepM": "Tí o bá ń lo Safari lórí Mac: Safari lè pa dátà ojú-òpó kan rẹ́ tí a kò bá ṣí i rárá láàrin ọjọ́ 7 tí o fi ń lo Safari. Ìṣọ̀kan tàbí ẹ̀dà àfipamọ́ déédéé ń dáàbò bo àwọn àkọsílẹ̀ rẹ.",
+    "xferRepl": "Àwọn iṣẹ́ rẹ, ètò ọ̀sẹ̀ rẹ àti ètò ìṣàmúlò rẹ náà yóò di àwọn tó wà nínú ìjápọ̀ náà."
 }

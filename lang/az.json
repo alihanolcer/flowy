@@ -167,5 +167,11 @@
     "tcHidden": "gizli",
     "tcHideHidden": "Yenidən gizlət",
     "tcOk": "bugünkü hədəfə çatıldı",
-    "wAll": "Hər gün"
+    "wAll": "Hər gün",
+    "qFullT": "Bu brauzerdə Flowy üçün yaddaş doludur",
+    "qFullP": "Dəyişiklikləri hələlik gündəlik nüsxəyə yazıram; Flowy növbəti açılışda onları oradan götürür. Qeydlərinizin təhlükəsiz qalması üçün Ayarlar → Qeydlərim bölməsindən ehtiyat nüsxə endirə və ya sinxronizasiyanı aça bilərsiniz.",
+    "updFail": "Yeni versiyanı indi endirmək mümkün olmadı, ona görə bu versiya olduğu kimi qalır. İnternet olanda yenidən cəhd edə bilərsiniz.",
+    "safKeepI": "Safari, Safari-dən istifadə etdiyiniz 7 gün ərzində heç açılmayan saytın məlumatlarını silə bilər. Əsas ekrana əlavə edilmiş Flowy-yə bu təsir etmir. Sinxronizasiya açıqdırsa, qeydləriniz serverinizdə də saxlanılır.",
+    "safKeepM": "Mac-da Safari istifadə edirsinizsə: Safari, Safari-dən istifadə etdiyiniz 7 gün ərzində heç açılmayan saytın məlumatlarını silə bilər. Sinxronizasiya və ya müntəzəm ehtiyat nüsxələr qeydlərinizi qoruyur.",
+    "xferRepl": "Tapşırıqlarınız, həftəlik planınız və ayarlarınız da bağlantıdakılarla əvəz olunacaq."
 }

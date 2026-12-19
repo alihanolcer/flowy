@@ -166,5 +166,11 @@
     "tcHidden": "qarsoon",
     "tcHideHidden": "Mar kale qari",
     "tcOk": "yoolka maanta waa la gaaray",
-    "wAll": "Maalin kasta"
+    "wAll": "Maalin kasta",
+    "qFullT": "Kaydka biraawsarkan ee Flowy waa buuxsamay",
+    "qFullP": "Hadda isbeddelladaada waxaan ku qorayaa nuqulka maalinlaha ah; Flowy marka xiga ee la furo halkaas ayuu ka soo celinayaa. Si diiwaannadaadu u ammaan ahaadaan, waxaad ka soo dejisan kartaa kayd ama shidi kartaa isku-xidhka Dejinta → Diiwaannadayda.",
+    "updFail": "Nooca cusub hadda lama soo dejin karin, sidaas darteed noocan sidiisa ayuu ahaanayaa. Waad isku dayi kartaa mar kale markaad khadka ku jirto.",
+    "safKeepI": "Safari wuxuu tirtiri karaa xogta goob haddii aan la furin muddo 7 maalmood oo Safari la isticmaalayo. Flowy lagu daray Shaashadda Hore saameyn kuma laha. Haddii isku-xidhku shidan yahay, diiwaannadaadu sidoo kale waxay ku jiraan server-kaaga.",
+    "safKeepM": "Haddii aad Safari ku isticmaasho Mac: Safari wuxuu tirtiri karaa xogta goob haddii aan la furin muddo 7 maalmood oo Safari la isticmaalayo. Isku-xidhka ama kaydinta joogtada ahi waxay ilaaliyaan diiwaannadaada.",
+    "xferRepl": "Hawlahaaga, qorshahaaga toddobaadka iyo dejintaada sidoo kale waxaa beddeli doona kuwa ku jira xiriirka."
 }

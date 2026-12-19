@@ -915,5 +915,11 @@
     "trayTip": "Flowy",
     "setQFix": "Encamên ji bo “{0}”",
     "setQClr": "Lêgerînê paqij bike",
-    "findOn": "Qutiya lêgerînê di Mîheng û Zêde de nîşan bide"
+    "findOn": "Qutiya lêgerînê di Mîheng û Zêde de nîşan bide",
+    "qFullT": "Cihê tomarkirinê yê Flowy di vê gerokê de tije bû",
+    "qFullP": "Niha guhertinên we di kopiya rojane de dinivîsim; Flowy carê din ku vebe wan ji wir digire. Ji bo ku tomarên we ewle bimînin, hûn dikarin ji Mîheng → Tomarên min yedekekê daxin an hevdemkirinê vekin.",
+    "updFail": "Guhertoya nû niha nehat daxistin, loma ev guherto wekî xwe dimîne. Gava hûn girêdayî înternetê bin, hûn dikarin dîsa biceribînin.",
+    "safKeepI": "Safari dikare daneyên malperekê jê bibe heke ew di nav 7 rojên bikaranîna Safari de qet neyê vekirin. Flowy ya ku li Ekrana Destpêkê hatiye zêdekirin bandor nabe. Heke hevdemkirin vekirî be, tomarên we li ser servera we jî dimînin.",
+    "safKeepM": "Heke hûn li Mac-ê Safari bi kar tînin: Safari dikare daneyên malperekê jê bibe heke ew di nav 7 rojên bikaranîna Safari de qet neyê vekirin. Hevdemkirin an yedekên birêkûpêk tomarên we diparêzin.",
+    "xferRepl": "Karên we, plana hefteyê û mîhengên we jî dê bi yên di girêdanê de werin guhertin."
 }

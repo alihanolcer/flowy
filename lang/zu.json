@@ -166,5 +166,11 @@
     "tcHidden": "kufihliwe",
     "tcHideHidden": "Fihla futhi",
     "tcOk": "umgomo wanamuhla ufinyelelwe",
-    "wAll": "Nsuku zonke"
+    "wAll": "Nsuku zonke",
+    "qFullT": "Isitoreji sale biphendli se-Flowy sigcwele",
+    "qFullP": "Okwamanje ngibhala izinguquko zakho kukhophi yansuku zonke; i-Flowy izozithatha lapho uma ivulwa ngokulandelayo. Ukuze amarekhodi akho ahlale ephephile, ungalanda ikhophi yokulondoloza noma uvule ukuvumelanisa ku-Izilungiselelo → Amarekhodi ami.",
+    "updFail": "Inguqulo entsha ayikwazanga ukulandwa manje, ngakho le nguqulo ihlala injengoba injalo. Ungaphinda uzame uma uxhumekile ku-inthanethi.",
+    "safKeepI": "I-Safari ingasusa idatha yesayithi uma ingavulwanga phakathi kwezinsuku ezi-7 zokusebenzisa i-Safari. I-Flowy eyengezwe kusikrini sasekhaya ayithinteki. Uma ukuvumelanisa kuvuliwe, amarekhodi akho agcinwa naseseva yakho.",
+    "safKeepM": "Uma usebenzisa i-Safari ku-Mac: i-Safari ingasusa idatha yesayithi uma ingavulwanga phakathi kwezinsuku ezi-7 zokusebenzisa i-Safari. Ukuvumelanisa noma amakhophi okulondoloza ajwayelekile avikela amarekhodi akho.",
+    "xferRepl": "Imisebenzi yakho, uhlelo lwakho lwesonto nezilungiselelo zakho nakho kuzoshintshwa ngalokho okusesixhumanisini."
 }

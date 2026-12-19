@@ -150,6 +150,21 @@ with sync_playwright() as p:
     pg.goto(BASE + 'index.html#al=' + bomb); pg.reload(); pg.wait_for_timeout(4000)
     ok(not crashed and not asked and pg.locator('#v-simdi').count() == 1, 'a transfer link that unpacks to 300 MB is refused without filling the memory')
     c.close()
+    # 8. A transfer link with odd settings (it now carries every setting): nothing breaks, unknown themes are dropped
+    import base64 as _b64
+    evil = {'sessions': [], 'tasks': [{'id': 't0', 'name': XSS, 'target': 1, 'color': '#123456', 'course': 'yes', 'ects': '5"><b id=pwn9>', 'cls': 'zz'}],
+            'settings': {'skin': 'toString', 'custom': {'motif': 'constructor', 'bg': '#000'}, 'fs': '9000', 'lang': '<b>', 'sessH': 'toString',
+                         'layout': {'ord': {'now': ['__proto__']}, 'hid': 'x'}, 'k': {'sync': 0}, 'txt': {'tr': {'bStart': XSS}}}}
+    c, pg = page(b); pg.on('dialog', lambda d: d.accept())
+    pg.goto(URL); pg.wait_for_timeout(500); onboard(pg)
+    pg.goto(BASE + 'index.html#al=j' + _b64.urlsafe_b64encode(json.dumps(evil).encode()).decode().rstrip('=')); pg.reload(); pg.wait_for_timeout(1500)
+    for h in ['simdi', 'plan', 'gorev', 'kayit', 'ekstra', 'ayar']:
+        pg.evaluate("h=>location.hash=h", h); pg.wait_for_timeout(250)
+    st = json.loads(pg.evaluate("localStorage.getItem('akis.v1')"))
+    ok(st['settings']['skin'] != 'toString' and 'native code' not in pg.evaluate("document.querySelector('#deco').innerHTML") and st['settings'].get('fs', 100) in (90, 100, 115, 130, 150),
+       'a transfer link can’t set an unknown theme or text size')
+    ok(pg.evaluate('window.__xss||0') == 0 and pg.locator('#pwn9, nav img, #ctl img').count() == 0 and not pg.errs, 'a transfer link with odd values adds no markup and breaks nothing (%s)' % pg.errs[:2])
+    c.close()
     b.close()
 
 print('\n%d failed' % fails if fails else '\nAll security checks passed.')
