@@ -2,6 +2,14 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.20b
+- Güvenlik: eşitleme sunucusundan gelen kendi metinler, sayılar, ders alanları ve haftalık plan artık sayfaya işaretleme (HTML) ekleyemiyor ve sınırlarının dışına çıkamıyor; aktarma bağlantısı açılırken 60 MB'ta duruyor; tanınmayan tema ve yazı boyutu değerleri yok sayılıyor. · Security: own texts, numbers, course fields and the week plan from a sync server can no longer add markup to the page or leave their limits; a transfer link stops unpacking at 60 MB; unknown theme and text-size values are ignored.
+- Tarayıcının kayıt alanı dolunca bir kez uyarı çıkıyor, değişiklikler günlük kopyaya yazılıyor ve bir sonraki açılışta geri geliyor (eskiden sessizce kayboluyordu). · When the browser's storage is full, a message shows once, changes go to the daily copy and come back at the next start (they used to be lost without a word).
+- Güncelleme önce bütün dosyaları indiriyor; bağlantı yarıda koparsa şimdiki sürüm olduğu gibi çalışıyor. · An update downloads every file first; if the connection drops halfway, this version keeps working as it is.
+- Aktarma bağlantısı dersleri (AKTS, ders saati), sabitlenen görevleri, haftalık planı ve ayarları da taşıyor; açarken bunların da değişeceğini söylüyor. · The transfer link also carries courses (ECTS, class hours), pinned tasks, the week plan and settings, and says so before importing.
+- Uygulama olarak kur: Safari'nin, 7 gün açılmayan sitelerin kayıtlarını silebildiği ve ana ekrana eklenen Flowy'nin bundan etkilenmediği yazıyor. · Install as an app: explains that Safari can delete the data of a site that isn't opened for 7 days, and that Flowy added to the Home Screen isn't affected.
+- Yeni metinler 23 dilde. Kaydetme büyük kayıtlarda biraz daha hızlı. · New texts in all 23 languages. Saving is a little faster with large records.
+
 ## 2026.12.20a
 - “Ekranı düzenle” sağ altta (sayaç çalışırken gizli). Açınca her sayfada bölümlerin yanında 👁 / 🙈 çıkıyor; gizlediğiniz bölüm düzenleme sırasında gri ve kesik kenarlı görünüyor, “Bitti”den sonra kayboluyor. Düzenlemeye özgü kontrollerin kenarı parlıyor. Aynı ayarlar Ekstra'da da duruyor. · “Customize” sits at the bottom right (hidden while the timer runs). It puts 👁 / 🙈 next to the sections on every page; a hidden section shows grey with a dashed edge while editing and disappears after “Done”. Edit-only controls have a glowing edge. The same settings are also in Extra.
 - Sayaç ekranında, düzenleme açıkken küçük “Tema” düğmesi: temalar, Sistem / Açık / Koyu, Dinamik görseller ve Parıltı. · On the Timer screen, while editing, a small “Theme” control: themes, System / Light / Dark, Dynamic visuals and Glow.
