@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="tr" data-skin="gokkusagi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Yk/LfcUmE+HEfZ6HT01IsIFSo7eVn0ko59LKinwRiaA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IUwNhUQ+Fp5kEI5eBSFE+w/JYcda9HLI2TGAfMIjUDI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowy</title>
@@ -472,6 +472,7 @@ kbd{font:500 13px/1 system-ui;border:1px solid var(--line);border-bottom-width:2
 <h3 data-l10n="pomoTitle">Pomodoro</h3>
 <div class="row" style="justify-content:flex-start;gap:8px;margin:4px 0 0"><button type="button" class="mini" data-act="pomo-on" data-l10n="pomoOn">Pomodoro düzenini kur</button><button type="button" class="mini" data-act="pomo-off" data-l10n="pomoOff">Flowy düzenine dön</button><button type="button" class="qi" data-l10n-tip="pomoTip" aria-label="i">i</button></div>
 <h3 data-l10n="startTitle">Başlarken</h3>
+<label><input type="checkbox" id="prepon"> <span data-l10n="prepOn">Bu alanları doldururken geçen süre odağa sayılsın</span><button type="button" class="qi" data-l10n-tip="prepTip" aria-label="i">i</button></label>
 <label><input type="checkbox" id="askstep"> <span data-l10n="askStep">"İlk somut adımım" alanını göster</span><button type="button" class="qi" data-l10n-tip="askStepTip" aria-label="i">i</button></label>
 <label><input type="checkbox" id="askif"> <span data-l10n="askIf">"Bir engel çıkarsa…" alanını göster</span><button type="button" class="qi" data-l10n-tip="askIfTip" aria-label="i">i</button></label>
 <h3 data-l10n="afterTitle">Blok bitince</h3>
@@ -664,7 +665,7 @@ pasteNote:['Başka bir pencerede "Yedeği kopyala" ya da "CSV’yi kopyala" ile 
 keysNote:['Bir yazı alanındayken kısayollar çalışmaz.','Shortcuts don’t work while you are typing in a field.'],
 kSpace:['Başla / bitir (molada: molayı bitir)','Start / stop (during a break: end it)'],kB:['Bölündüm / devam','Interrupted / resume'],kP:['Sonra bakarız alanına git','Jump to the Later field'],k15:['Blok sonunda odak puanı','Focus rating after a block'],kEsc:['Uyarıyı kapat','Dismiss the alert'],keysOn:['Klavye kısayollarını kullan','Use keyboard shortcuts'],kChange:['Değiştir','Change'],kOff:['Kapat','Turn off'],kOnB:['Aç','Turn on'],kNone:['kapalı','off'],kSpaceN:['Boşluk','Space'],kPress:['Bir tuşa basabilirsiniz… (vazgeçmek için Esc)','Press a key… (Esc to cancel)'],kTaken:[a=>`Bu tuş “${a}” için kullanılıyor. Başka bir tuş seçebilirsiniz.`,a=>`This key is used for “${a}”. You can pick another key.`],kBad:['Bu tuş kullanılamıyor. Bir harf, rakam ya da boşluk tuşu seçebilirsiniz.','This key can’t be used. You can pick a letter, a digit or Space.'],kSet:[(a,k)=>`“${a}” artık ${k} tuşunda.`,(a,k)=>`“${a}” is now on ${k}.`],kFixed:['değiştirilemez','fixed'],kRateOn:['Rakam tuşlarıyla puan ver','Rate with the number keys'],
 ready:['Hazır','Ready'],paused:['Duraklatıldı','Paused'],inFocus:['Odakta','Focusing'],brk:['Mola','Break'],brkOf:[m=>m+' dakikalık mola',m=>m+'-minute break'],todayOf:[(d,g)=>g?`Bugün ${d} / ${g} dk`:`Bugün ${d} dk`,(d,g)=>g?`Today ${d} / ${g} min`:`Today ${d} min`],
-bStart:['Başla','Start'],bPause:['Bölündüm','Interrupted'],bResume:['Devam','Resume'],bStop:['Bitir','Stop'],bCancel:['İptal et','Cancel'],cancelTip:['Bu blok kaydedilmez. Çalışamadıysanız ya da yanlışlıkla başlattıysanız kullanabilirsiniz.','This block won’t be saved. Useful if you couldn’t work or started by mistake.'],cancelDone:['Blok kaydedilmedi','Block not saved'],cancelOn:['Bitir’in yanında “İptal et” düğmesini göster','Show a “Cancel” button next to Stop'],bBrkEnd:['Molayı bitir','End break'],bPlus2:['+2 dk','+2 min'],
+bStart:['Başla','Start'],bPause:['Bölündüm','Interrupted'],bResume:['Devam','Resume'],bStop:['Bitir','Stop'],bCancel:['İptal et','Cancel'],prepOn:['Bu alanları doldururken geçen süre odağa sayılsın','Count the time spent filling these fields as focus'],prepTip:['Açıkken “İlk somut adımım”, “Bir engel çıkarsa…” ya da ihtiyaç seçimine ilk dokunduğunuz anda sayaç saymaya başlar. “Başla”ya bastığınızda blok o andan başlamış sayılır. Alanları boşaltırsanız sayaç sıfırlanır.','When on, the timer starts counting the moment you first type in “My first concrete step”, “If something gets in the way…” or pick a need. When you press Start, the block counts from that moment. Emptying the fields resets it.'],prepSt:['Hazırlık','Getting ready'],cancelTip:['Bu blok kaydedilmez. Çalışamadıysanız ya da yanlışlıkla başlattıysanız kullanabilirsiniz.','This block won’t be saved. Useful if you couldn’t work or started by mistake.'],cancelDone:['Blok kaydedilmedi','Block not saved'],cancelOn:['Bitir’in yanında “İptal et” düğmesini göster','Show a “Cancel” button next to Stop'],bBrkEnd:['Molayı bitir','End break'],bPlus2:['+2 dk','+2 min'],
 lastNext:['Geçen sefer not ettiğiniz: ','Last time you noted: '],firstOf:['İlk adım: ','First step: '],
 longHint:[m=>m+' dakikayı geçtiniz. Akıştaysanız devam edebilirsiniz; bir alt iş bittiğinde mola düşünebilirsiniz.',m=>'Past '+m+' minutes. If you’re in flow, keep going; consider a break when a sub-task ends.'],
 tipBreak:[['Molada telefona bakmamaya çalışabilirsiniz. Pencereden dışarı, mümkünse ağaçlara bir dakika bakabilirsiniz.','Kalkıp biraz yürüyebilir, su içebilirsiniz. Telefon masada kalsın.','Gözlerinizi kapatıp birkaç yavaş nefes alabilirsiniz.','Odadan çıkabilirsiniz, koridorda kısa bir tur atabilirsiniz.'],['Try not to check your phone. Look out of the window, at trees if you can, for a minute.','Get up, walk a little, drink water. Leave the phone on the desk.','Close your eyes and take a few slow breaths.','Leave the room and walk a short loop in the hallway.']],
@@ -1132,6 +1133,9 @@ let TKM=-1;function tick(){{const mm=Math.floor(Date.now()/60000);if(mm!==TKM){i
   setT('#clock',fmtClock(left+999));setT('#state',t('brk'));setT('#sub',t('brkOf',S.brk.len));
   ring.setAttribute('stroke','var(--sup)');ring.setAttribute('stroke-dashoffset',C*(1-left/(S.brk.len*60000)));ringCap('brk');
   setTitle(t('brk')+' '+fmtClock(left+999));
+ }else if(PRE0&&prepOn()){
+  const f=n-PRE0,id=$('#task').value;setT('#clock',fmtClock(f));setT('#state',t('prepSt')+(id?' · '+tname(id):''));setT('#sub','');
+  ring.setAttribute('stroke','var(--acc)');ring.setAttribute('stroke-dashoffset',C*(1-(f%3600000)/3600000));ringCap('hour',0);setTitle(fmtClock(f)+' · '+t('prepSt'));
  }else if(lastSess&&ENDT&&endRunOn()&&!$('#endp').hidden){
   const f=lastSess.focus+(n-ENDT);setT('#clock',fmtClock(f));setT('#state',t('endRunSt')+' · '+tname(lastSess.task));setT('#sub','');
   ring.setAttribute('stroke','var(--acc)');ring.setAttribute('stroke-dashoffset',C*(1-(f%3600000)/3600000));ringCap('hour',0);
@@ -1162,7 +1166,7 @@ function nvEndHTML(s){if(!show('feel'))return'';const n=s.nvc||{};
  <p class="small mut" style="margin:8px 0 4px">${esc(t('nvUnmet'))}</p>${nvChips('need',n.unmet||[],'unmet')}
  <input id="nvwhy" style="width:100%;margin-top:8px" placeholder="${esc(t('nvWhyPh'))}" aria-label="${esc(t('nvWhyPh'))}" value="${esc(n.why||'')}"></details>`}
 function nvToggle(b){const grp=b.dataset.nv,v=b.dataset.v,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));
- if(grp==='pre'){PRENEED=on?[...PRENEED,v]:PRENEED.filter(x=>x!==v);return}
+ if(grp==='pre'){PRENEED=on?[...PRENEED,v]:PRENEED.filter(x=>x!==v);preMark();return}
  const s=lastSess;if(!s)return;const n=s.nvc||(s.nvc={});const a=n[grp]||(n[grp]=[]);n[grp]=on?[...a,v]:a.filter(x=>x!==v);save()}
 function nvText(s){const n=s.nvc;if(!n)return'';const p=[];if(n.need&&n.need.length)p.push(t('nvFor')+n.need.map(k=>nvL('need',k)).join(', '));
  if(n.feel&&n.feel.length)p.push(n.feel.map(k=>NV.met[k]?nvL('met',k):nvL('unmet',k)).join(', '));if(n.met&&n.met.length)p.push(t('nvMetS')+n.met.map(k=>nvL('need',k)).join(', '));if(n.unmet&&n.unmet.length)p.push(t('nvUnmetS')+n.unmet.map(k=>nvL('need',k)).join(', '));if(n.why)p.push(n.why);return p.join(' · ')}
@@ -1194,7 +1198,7 @@ function renderUpd(){const b=$('#updbar');if(!b)return;if(!UPD){b.hidden=true;re
 async function updApply(){try{if(sessionStorage.getItem('flowy.upd')===UPD.v)return;sessionStorage.setItem('flowy.upd',UPD.v)}catch(e){}
  await snap(true);const reg=await navigator.serviceWorker.ready;if(!reg.active)return location.reload();const ch=new MessageChannel();ch.port1.onmessage=()=>location.reload();reg.active.postMessage('update',[ch.port2]);setTimeout(()=>location.reload(),8000)}
 
-function startRun(){audio();const id=$('#task').value||S.last||visTasks()[0]?.id;if(!id)return toast(t('addTaskFirst'));S.brk=null;S.last=id;if(lastSess&&!$('#endp').hidden)closeEnd();lastSess=null;$('#endp').hidden=true;const st=S.settings.askStep?$('#firststep').value.trim():'';$('#firststep').value='';const ift=S.settings.askIf?($('#ifthen')?.value||'').trim():'';if($('#ifthen'))$('#ifthen').value='';S.run={task:id,start:Date.now(),paused:0,ps:null,ints:[],tn:0,ln:0,lq:0,step:st};if(ift)S.run.ift=ift;if(S.settings.reflect&&PRENEED.length){S.run.need=PRENEED.slice();PRENEED=[]}const g=tView(id);if(g&&focusOn(id)>=g*60000)S.run.tn=1;save();renderNow()}
+function startRun(){audio();const id=$('#task').value||S.last||visTasks()[0]?.id;if(!id)return toast(t('addTaskFirst'));S.brk=null;S.last=id;if(lastSess&&!$('#endp').hidden)closeEnd();lastSess=null;$('#endp').hidden=true;const st=S.settings.askStep?$('#firststep').value.trim():'';$('#firststep').value='';const ift=S.settings.askIf?($('#ifthen')?.value||'').trim():'';if($('#ifthen'))$('#ifthen').value='';S.run={task:id,start:Date.now(),paused:0,ps:null,ints:[],tn:0,ln:0,lq:0,step:st};if(PRE0&&prepOn())S.run.start=PRE0;PRE0=0;if(ift)S.run.ift=ift;if(S.settings.reflect&&PRENEED.length){S.run.need=PRENEED.slice();PRENEED=[]}const g=tView(id);if(g&&focusOn(id)>=g*60000)S.run.tn=1;save();renderNow()}
 function stopRun(){
  const r=S.run;if(!r)return;const n=Date.now();if(r.ps){r.paused+=n-r.ps;r.ps=null}
  const f=n-r.start-r.paused;S.run=null;
@@ -1204,7 +1208,9 @@ function stopRun(){
  requestAnimationFrame(()=>{const p=$('#endp');if(p&&!p.hidden){p.style.scrollMarginTop='calc(var(--hh,72px) + 8px)';p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('rm')?'auto':'smooth'});const h=p.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}});
 }
 function cancelRun(){const r=S.run;if(!r)return;S.run=null;save();renderNow();roomCtl('stop');toast(t('cancelDone'),()=>{if(S.run)return;S.run=r;save();renderNow();roomCtl('start')})}
-let ENDT=0;const endRunOn=()=>S.settings.endRun!==false;
+let ENDT=0,PRE0=0;const prepOn=()=>S.settings.prepCount!==false;
+function preMark(){if(S.run||S.brk)return;const any=!!(($('#firststep')?.value||'').trim()||($('#ifthen')?.value||'').trim()||PRENEED.length);if(!any){if(PRE0){PRE0=0;tick()}return}if(!PRE0){PRE0=Date.now();tick()}}
+const endRunOn=()=>S.settings.endRun!==false;
 function pauseRun(){if(!S.run)return;if(S.run.ps){S.run.paused+=Date.now()-S.run.ps;S.run.ps=null}else{S.run.ps=Date.now();S.run.ints.push({t:Date.now(),type:null})}save();renderNow()}
 /* ---------- in-place editing: optional pieces can be shown or hidden where they are ---------- */
 const ENDF={did:1,learn:1,res:0,next:1,min:0};
@@ -1344,7 +1350,7 @@ function renderSet(){
  $('#skins').innerHTML=SKINS.map(([k,g,el],i)=>(el&&!SKINS[i-1][2]?`<p class="small mut skgrp">${esc(t('skEl'))}</p>`:'')+`<button class="skin" data-skin="${k}" aria-pressed="${st.skin===k}"><i style="background:${g}"></i><span>${t('sk_'+k)}</span></button>`).join('')+`<button class="skin" data-skin="ozel" aria-pressed="${st.skin==='ozel'}"><i style="background:linear-gradient(135deg,${esc(st.custom.bg)} 55%,${esc(st.custom.acc)} 55%,${esc(st.custom.acc)} 78%,${esc(st.custom.sup)} 78%)"></i><span>${t('sk_ozel')}</span></button>`;
  $('#c-bg').value=st.custom.bg;$('#c-acc').value=st.custom.acc;$('#c-sup').value=st.custom.sup;$('#c-motif').value=st.custom.motif;
  document.querySelectorAll('[name=rule]').forEach(r=>r.checked=r.value===st.rule);
- $('#endrunset').checked=st.endRun!==false;$('#cancelon').checked=st.cancelOn!==false;document.querySelectorAll('[data-endf]').forEach(e=>e.checked=optOn(e.dataset.endf));$('#ratio').value=st.ratio;$('#manual').value=st.manual;$('#longmode').value=st.longMode;$('#longmin').value=st.longMin;$('#askstep').checked=st.askStep;$('#findon').checked=st.findOn!==false;$('#woopon').checked=st.woopOn!==false;$('#histon').checked=st.histOn!==false;$('#askif').checked=!!st.askIf;$('#asktired').checked=st.askTired!==false;$('#askrate').checked=st.askRate!==false;$('#wakeon').checked=st.wake;$('#scon').checked=st.shortcutOn;$('#scname').value=st.shortcut;$('#wakest').textContent=wlState?t(wlState):t('wakeWait');
+ $('#endrunset').checked=st.endRun!==false;$('#cancelon').checked=st.cancelOn!==false;$('#prepon').checked=st.prepCount!==false;document.querySelectorAll('[data-endf]').forEach(e=>e.checked=optOn(e.dataset.endf));$('#ratio').value=st.ratio;$('#manual').value=st.manual;$('#longmode').value=st.longMode;$('#longmin').value=st.longMin;$('#askstep').checked=st.askStep;$('#findon').checked=st.findOn!==false;$('#woopon').checked=st.woopOn!==false;$('#histon').checked=st.histOn!==false;$('#askif').checked=!!st.askIf;$('#asktired').checked=st.askTired!==false;$('#askrate').checked=st.askRate!==false;$('#wakeon').checked=st.wake;$('#scon').checked=st.shortcutOn;$('#scname').value=st.shortcut;$('#wakest').textContent=wlState?t(wlState):t('wakeWait');
  const EV=[['target','evTarget'],['brk','evBrk'],['long','evLong'],['room','evRoom']];
  $('#sigrows').innerHTML=EV.map(([k,l])=>`<tr><td>${t(l)}</td>${['sound','visual','notify','vibrate'].map(f=>`<td><input type="checkbox" data-sig="${k}.${f}"${st.sig[k][f]?' checked':''} aria-label="${esc(t(l))}: ${esc(t(f==='visual'?'onScreen':f==='notify'?'notif':f))}" style="width:22px;height:22px;min-height:0"></td>`).join('')}<td><button class="x" data-test="${k}">${t('test')}</button></td></tr>`).join('');
  renderTasks();
@@ -2021,6 +2027,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target,d=el.dataset,st=S.settings;
+ if(el.id==='prepon'){st.prepCount=el.checked;save(true);tick();return}
  if(el.id==='cancelon'){st.cancelOn=el.checked;save(true);renderNow();return}
  if(el.id==='endrun'||el.id==='endrunset'){S.settings.endRun=el.checked;save(true);const o=$(el.id==='endrun'?'#endrunset':'#endrun');if(o)o.checked=el.checked;tick();return}
  if(d.endf){OPTS[d.endf][1](st,el.checked);save(true);if(lastSess&&!$('#endp').hidden)showEnd();return}
@@ -2124,7 +2131,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{wake();if(!document.hidden)tick()});
 setInterval(tick,500);
 if(!window.claude||typeof claude.use!=='function')document.documentElement.classList.add('noclaude');
-document.addEventListener('input',e=>{if(e.target.id==='ultraq'){UQ=e.target.value;renderUltra();const q=$('#ultraq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+document.addEventListener('input',e=>{if(e.target.id==='firststep'||e.target.id==='ifthen')preMark();if(e.target.id==='ultraq'){UQ=e.target.value;renderUltra();const q=$('#ultraq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
 if(!HASCLAUDE())sbFromLink();
 if(window.top!==window.self&&!HASCLAUDE()){const o=document.createElement('div');o.id='framed';o.setAttribute('role','alertdialog');o.style.cssText='position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:var(--bg,#fff);color:var(--ink,#111);text-align:center';const p=document.createElement('p');p.textContent=t('framedP');const a=document.createElement('a');a.href=location.href;a.target='_blank';a.rel='noopener';a.textContent=t('framedA');a.className='btn pri';const w=document.createElement('div');w.append(p,a);o.append(w);document.body.append(o)}
 if(!HASCLAUDE()&&location.protocol==='https:'){for(const [r,h] of [['manifest','manifest.webmanifest'],['apple-touch-icon','apple-touch-icon.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.appendChild(l)}const m=document.createElement('meta');m.name='theme-color';m.content='#2a9be0';document.head.appendChild(m);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
