@@ -14,6 +14,7 @@ async def main():
     dots=[]
     for i in range(8):
         dots.append(await h.js("document.querySelectorAll('#onbbox .dots i').length"))
+        await h.js("(()=>{const o=document.querySelector('[data-act=ob-tip][data-v=\"1\"]');if(o)o.click()})()"); await h.pg.wait_for_timeout(100)
         await h.js("[...document.querySelectorAll('#onbbox button.pri')].pop().click()"); await h.pg.wait_for_timeout(200)
     ok(dots==[8]*8 and await h.js("document.querySelector('#onb').hidden"),'guide: 8 steps, then closes '+str(dots))
     # core flow
