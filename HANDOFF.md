@@ -73,6 +73,17 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- 19 Aralık akşam, sürümsüz (bu hesapta GitHub yoktu; yama olarak geldi, Alihan Mac'ten push etti):
+  - **Tema seçici** Düzenle modunda Sayaç'ın en altında, kapalı `<details class="skdet">` (`#skbar`, `renderSkbar`, `data-skmode`).
+  - **Düzenle düğmesi** başlıktan çıktı, sağ altta sabit (`#editbtn`, adı “Ekranı düzenle”; telefonda yalnız simge). Gizle/Göster düğmeleri 👁 / 🙈 (`EYE`, `optBtn`), title ile yazı. Düzenle'ye özgü kontroller (`.eo`, `[data-blk]`) kesik çizgi yerine hafif parlayan kenar.
+  - **Her sayfada Düzenle:** `layChips()` Plan/Ölçer/Ekstra/Ayarlar'daki her `[data-blk]` bölümüne 👁 koyar (`data-act="lay-t"`, `S.settings.layout.hid`, Ekstra → Düzen ile aynı ayar). Gizli bölümler Düzenle'de soluk görünür.
+  - **Oturumlar kutusu** (Ölçer): `#sessbox` kendi içinde kaydırılır, yükseklik `S.settings.sessH` (s/m/l/all, `SESSH`, `applySessH`); Düzenle'de listenin altında, Ekstra → Bloklar ve düzen'de `#sesshset`.
+  - **Tema çizimi ve yakınlaştırma:** `maskDeco()` dar/yakınlaştırılmış pencerede (genişlik < 1100, tall değil) çizimi sayaç sütununun arkasında soldurur (`mask-image`). %100–200, telefon/tablet/masaüstünde 13 tema denendi.
+  - **Rehber:** haftalık saatler boş başlar, öneriler yalnız placeholder (`obSug`, boş = hedef yok); Tema adımında 13 temanın hepsi + tam ekran önizleme (`OB.prev`, `ob-pv`); cihaz kutuları seçilebilir (`ob-dev`, rehber bitince `obGo` Kayıtlarım'da ilgili yeri açar); son adımda seçim yoksa Bitir kapatmaz, “Geç” var (`ob-tipskip`, ipucu kapalı).
+  - **İpucu sıklığı:** `S.settings.tipN` + `tipPer` (d/w/m), `tipLog`, `tipFreqHTML()`; rehberde ve Ekstra → Çalışma araçları → İpuçları (`#tipson`).
+  - **Mola tablosu:** “araştırmaya dayalı” etiketi kalktı; ipucu metni Smits 2025'te fark çıkmadığını söylüyor. (Bu, 15 dk kademesi sorusunu da yanıtlıyor: kademe “Flowy'nin eklemesi” diye yazılı kalıyor.)
+  - Ortak not dosyası artık iCloud Drive → “AI Notları” → Alihan-icin-AI-notlari.md (iki hesap da okur/yazar).
+
 - 19 Aralık, sürümsüz: Üst sekmeler artık kaydırınca gizlenmiyor (varsayılan; `S.settings.hdrHide` ile eski davranış, Ekstra → Bloklar ve düzen). Plan ve Ölçer'in başlık + alt sekme satırı yapışkan (`.stk`). Düzenle modunda yerinde anahtarlar: `.eo` + `data-sw` (şimdilik `prepCount`, `cancelOn`); yeni açma/kapama ayarları da böyle eklenebilir.
 - 19 Aralık, sürümsüz: **Hazırlık süresi odağa sayılıyor** (`PRE0`, `preMark`, `S.settings.prepCount`, varsayılan açık). İlk adım / engel alanına yazmaya ya da ihtiyaç seçmeye başlayınca halka “Hazırlık · görev” diye sayar; Başla'ya basınca `S.run.start=PRE0`. Alanlar boşalınca sıfırlanır. Ayar: Ekstra → Çalışma araçları → Başlarken (`#prepon`).
 - 19 Aralık, sürümsüz, **hata düzeltmesi**: blok sonu paneli kapanınca içindeki alanlar DOM'da kalıyordu; sonraki `showEnd` `keep` ile eski bloğun notlarını ve “Kaydedilen odak” dakikasını yeni bloğa kopyalıyordu (Alihan'da 5 sn'lik blok 51 dk + eski notla kaydedildi). Artık `keep` yalnızca aynı blok için (`#endp` `data-sid`), `closeEnd` paneli boşaltıyor, panel açıkken yeni blok başlarsa önce `closeEnd` notları kaydediyor.
