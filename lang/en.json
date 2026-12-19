@@ -484,7 +484,7 @@
     "obG1": "In Timer, pick a task and press Start. It counts up, so keep going while you’re in flow.",
     "obG2": "When you stop, it suggests a break sized to your work.",
     "obG3": "In Plan, add or remove tasks and set their targets. See what you did in Progress.",
-    "obG4": "Everything you might change is in Settings. Extras has more to play with. This guide lives in Settings → About.",
+    "obG4": "What you might change is in Settings and Extra. With “Customize” at the bottom right you can change most things right where they are. This guide lives in Settings → About.",
     "obG5": "You can sync your data across your devices. Connect your own free Supabase server in Settings → My data.",
     "obG6": "Flowy is free, ad-free and open source. It collects no data: your records stay on your device and, if you turn on sync, only on your own server.",
     "guideAsk": "What would you like to know? Topics you tick are added below; untick one to remove it.",
