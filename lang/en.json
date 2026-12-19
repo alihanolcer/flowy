@@ -373,7 +373,7 @@
     "obDev2P": "In Settings → My data, press “Make a transfer link”. Send the link to yourself (for example by email) and open it on the other device. Your records are copied over once.",
     "obDev3T": "Sync: devices always match (a bit technical)",
     "obDev3P": "Your phone and computer always see the same records. Set up your own free Supabase server in Settings → My data in about 5 minutes. Only you can see your records.",
-    "obDevNote": "You don’t need to choose now; set it up whenever you like.",
+    "obDevNote": "If you pick one, that part opens when the guide ends. You don’t need to choose now.",
     "obTipsT": "Would you like to know more about the settings?",
     "obTipsP": "Flowy is ready to use as it is.",
     "obTipsY": "Yes, show me now",
