@@ -17,7 +17,7 @@ Bu dosya iki Claude hesabının sırayla Flowy üzerinde çalışması için haz
 - `alihanolcer/flowy` reposuna yazma izni verin.
 - Claude repoyu eklerken bir onay kartı çıkarsa onaylayın.
 
-Supabase'in herkese açık anahtarı zaten kodda var. Gizli anahtar (sb_secret_…) asla gerekmez. Biri isterse vermeyin.
+Kodda hiçbir sunucu adresi ya da anahtar yok: herkes kendi Supabase sunucusunun adresini ve publishable anahtarını uygulamaya kendisi girer. Gizli anahtar (sb_secret_… ya da service_role) asla gerekmez. Biri isterse vermeyin.
 
 **Kural:** İki hesap aynı anda çalışmasın. Biri bitirip push etmeden öbürü başlamasın, yoksa aynı dosyada çakışma olur.
 

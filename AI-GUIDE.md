@@ -6,7 +6,7 @@
 
 ## 1. What Flowy is
 
-A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is the embedded font). It contains plain HTML, CSS and vanilla JavaScript. There are no build steps, no frameworks and no external libraries. It counts **up**, suggests a break proportional to the focus time, tracks daily and weekly minute targets per task, and keeps a log.
+A single-file study timer (`index.html`, about 550 KB, of which about 33 KB is the embedded font; translations other than Turkish and English live in `lang/`). It contains plain HTML, CSS and vanilla JavaScript. There are no build steps, no frameworks and no external libraries. It counts **up**, suggests a break proportional to the focus time, tracks daily and weekly minute targets per task, and keeps a log.
 
 ## 2. Ground rules (please follow)
 
@@ -21,7 +21,8 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 9. **No fixed rules without asking.** If you need a number or rule (a limit, a threshold, a cap, a default), make it adjustable: add it to `KDEF`/`KLIM` (it then appears under Very detailed settings) and, if it is something people often want to change, also next to where the rule is explained. Otherwise ask Alihan first.
 10. **Write texts in the spirit of Nonviolent Communication (Rosenberg).** Describe what happened instead of judging it ("That passphrase didn’t unlock it", not "Wrong passphrase"). Ask instead of ordering, and give the reason for a warning ("Please don’t paste the secret key: whoever has it can reach everything on your server"). No praise or blame, no streaks or pressure. Don’t tell people what they feel. In Turkish always use the formal “siz”.
 11. **Run `node tools/csp.mjs` after every change to `index.html`** (see 5d), then `node tools/l10n.mjs export` if you changed texts. Easier: `git config core.hooksPath tools/hooks` once (or `npm run hooks`), and the pre-commit hook does both. `node tools/check.mjs` (`npm run check`) runs every quick check; CI runs it too.
-12. **Releasing:** `node tools/release.mjs 2026.12.18a "Türkçe not" "English note"` sets `APP_VER`, writes `version.json`, refreshes the CSP hash and `lang/en.json`, and saves `versions/<version>.html`. Add the CHANGELOG entry, run the checks, commit, push. Security fixes need a release: without a new version, devices that already opened Flowy keep the cached old one.
+12. **Security review comes last.** When a session both changes Flowy and reviews its security, make every other change first (fixes, speed, new features) and do the security review at the end, on the final code, so it also covers what the session itself added (Alihan's rule).
+13. **Releasing:** `node tools/release.mjs 2026.12.18a "Türkçe not" "English note"` sets `APP_VER`, writes `version.json`, refreshes the CSP hash and `lang/en.json`, and saves `versions/<version>.html`. Add the CHANGELOG entry, run the checks, commit, push. Security fixes need a release: without a new version, devices that already opened Flowy keep the cached old one.
 
 ## 3. File map
 
@@ -87,10 +88,10 @@ A single-file study timer (`index.html`, about 360 KB, of which about 33 KB is t
 - **Accessibility** (`applyA11y()`): `fs` (text size %), `font` (`lexend` | `atk` | `sys`), `lh`, `hc`, `rm`, `noGoal`. Screen reader announcements go through `say()` into the `#sr` live region. Goal-free mode routes every target shown on screen through `tView()` / `eView()`.
 - **Translating**: see `TRANSLATING.md`. Never read `index.html` to translate: run `node tools/l10n.mjs todo <codes>` for the missing texts only, then `merge`. `lang/en.json` is generated from `L` with `export` (the app doesn't load it; Turkish has no file in `lang/`); run `export` after changing texts in `L`. An empty string in a language file counts as missing.
 - **Languages**: `L` holds Turkish and English. Other languages live in `lang/<code>.json` with the keys from `L`; missing keys fall back to English. Placeholders are `{0}`, `{1}`; a key ending in `N` is the variant without a target. Right-to-left codes are in `RTL`.
-- **Safety net**: `snap()` writes a daily snapshot to IndexedDB (`flowy` → `snaps`, last 14 days). Restoring goes through `importJson()`, which only adds and never deletes. If `localStorage` can't be parsed, the raw text is kept under `akis.broken.<time>` and the newest snapshot is loaded.
-- **Updates**: `APP_VER` in `index.html` and `version.json` in the repo. `sw.js` serves from its cache and only refreshes when the page sends `update`. Each release also goes into `versions/<APP_VER>.html`.
+- **Safety net**: `snap()` writes a daily snapshot to IndexedDB (`flowy` → `snaps`, last 14 days). Restoring goes through `importJson()`, which only adds and never deletes. If `localStorage` can't be parsed, the raw text is kept under `akis.broken.<time>` and the newest snapshot is loaded. If writing `localStorage` fails (storage full), `qFull()` shows a message once and every save also writes the snapshot (at most every 5 s); on the next start a snapshot newer than `localStorage` is merged back with `tabMerge()`.
+- **Updates**: `APP_VER` in `index.html` and `version.json` in the repo. `sw.js` serves from its cache and only refreshes when the page sends `update`; it downloads every file first and swaps the cache only when all arrived, otherwise it answers `failed` and the old copy stays (`updFail`). Each release also goes into `versions/<APP_VER>.html`.
 - **Needs and feelings** (`NV`): optional; stored on a session as `nvc: {need, feel, met, unmet, why}`.
-- **Several tabs**: a `storage` event listener calls `tabMerge()`. Sessions are merged by `id`, and for the running block the newer `liveAt` wins. Never write `S` to `localStorage` outside `save()`.
+- **Several tabs**: a `storage` event listener calls `tabMerge()`. `save()` also writes `akis.w` (the time of the last write) and only reads and parses the whole `akis.v1` when another tab wrote later. Sessions are merged by `id`, and for the running block the newer `liveAt` wins. Never write `S` to `localStorage` outside `save()`.
 - **Default task names**: `defNames()` / `renameDefaults()` switch untouched default task names (ids `t0`…`t4`, or setup names from `obN_*`) when the language changes. Renamed tasks are never touched.
 - **Numbers**: use `pct(x)` for percentages (it writes "%25" in Turkish, "25%" in English), `fmtHM()` for durations, `nf1()` for one decimal.
 - **Ring**: `ringCap(kind, percent)` writes the line under the ring and the ring's `aria-label` (`goal`, `hour`, `brk`, `none`).
