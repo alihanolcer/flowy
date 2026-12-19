@@ -73,6 +73,7 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- 19 Aralık, sürümsüz: Üst sekmeler artık kaydırınca gizlenmiyor (varsayılan; `S.settings.hdrHide` ile eski davranış, Ekstra → Bloklar ve düzen). Plan ve Ölçer'in başlık + alt sekme satırı yapışkan (`.stk`). Düzenle modunda yerinde anahtarlar: `.eo` + `data-sw` (şimdilik `prepCount`, `cancelOn`); yeni açma/kapama ayarları da böyle eklenebilir.
 - 19 Aralık, sürümsüz: **Hazırlık süresi odağa sayılıyor** (`PRE0`, `preMark`, `S.settings.prepCount`, varsayılan açık). İlk adım / engel alanına yazmaya ya da ihtiyaç seçmeye başlayınca halka “Hazırlık · görev” diye sayar; Başla'ya basınca `S.run.start=PRE0`. Alanlar boşalınca sıfırlanır. Ayar: Ekstra → Çalışma araçları → Başlarken (`#prepon`).
 - 19 Aralık, sürümsüz, **hata düzeltmesi**: blok sonu paneli kapanınca içindeki alanlar DOM'da kalıyordu; sonraki `showEnd` `keep` ile eski bloğun notlarını ve “Kaydedilen odak” dakikasını yeni bloğa kopyalıyordu (Alihan'da 5 sn'lik blok 51 dk + eski notla kaydedildi). Artık `keep` yalnızca aynı blok için (`#endp` `data-sid`), `closeEnd` paneli boşaltıyor, panel açıkken yeni blok başlarsa önce `closeEnd` notları kaydediyor.
 - 19 Aralık, sürümsüz: **İptal et** düğmesi (`cancelRun`, `data-act="cancelrun"`): sayaç çalışırken Bitir'in yanında küçük düğme; blok kaydedilmez, 6 sn “Geri al” (`toast` undo) süreyi kaldığı yerden geri getirir. Ayar: Ekstra → Çalışma araçları → Blok bitince (`#cancelon`, `S.settings.cancelOn`, varsayılan açık).

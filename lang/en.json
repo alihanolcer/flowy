@@ -411,6 +411,8 @@
     "optHide": "Hide",
     "optShow": "Show",
     "editBtnOn": "Show the “Edit” button at the top right",
+    "hdrHide": "Hide the top tabs when scrolling down",
+    "hdrHideTip": "When off, the tabs and section buttons stay at the top as you scroll. When on, they hide as you scroll down and come back when you scroll up, which frees space on small screens.",
     "editBtnTip": "Pressing this button shows “Hide” and “Show” buttons next to the optional pieces on screen (first step, end-of-block notes, WOOP and so on). Press it again to close.",
     "endMinQ": "For this time the suggested break would be {0} minutes.",
     "endMinQB": "Change the break",
