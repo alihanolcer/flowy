@@ -14,3 +14,5 @@ Ortam değişkenleri · Environment: `FURL` (adres, varsayılan `http://localhos
 Kapsananlar · Covered: tanıtım etiketi ve noktalar, odak/bölünme/yenileme/mola akışı, 5 sekmede telefon genişliği ve axe (açık + koyu), iki sekme birleştirme, yedek dosya adı, uzun görev adı. · onboarding label and dots, focus/pause/reload/break flow, phone width and axe on 5 tabs (light + dark), two-tab merge, backup file name, long task name.
 
 GitHub Actions bu testleri her push ve çekme isteğinde çalıştırır (`.github/workflows/tests.yml`). · GitHub Actions runs these tests on every push and pull request (`.github/workflows/tests.yml`).
+
+`security.py`: gerçek saldırılar (oda, yedek, bağlantılar, çeviri, çerçeve, sunucudan gelen veri, şişen aktarma bağlantısı). `storage_full.py`: tarayıcı deposu dolunca kayıt kaybolmuyor. `offline_update.py`: güncelleme yarıda kalırsa çevrimdışı kopya bozulmuyor. · `security.py`: real attacks (room, backup, links, translations, framing, data from a server, an oversized transfer link). `storage_full.py`: nothing is lost when the browser's storage is full. `offline_update.py`: an update that stops halfway leaves the offline copy working.

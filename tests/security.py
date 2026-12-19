@@ -118,6 +118,38 @@ with sync_playwright() as p:
     pg.set_content('<iframe src="%s" width=400 height=600></iframe>' % URL); pg.wait_for_timeout(1500)
     ok(pg.frames[1].locator('#framed').count() == 1, 'inside another site’s frame Flowy only offers to open in its own tab')
     c.close()
+    # 6. Data from the sync server (someone else's server, or a server without encryption):
+    #    own texts, numbers, course fields and the week plan must not bring markup or wild numbers
+    c, pg = page(b)
+    pg.goto(URL); pg.wait_for_timeout(500); onboard(pg)
+    st = json.loads(pg.evaluate("localStorage.getItem('akis.v1')"))
+    sets = st['settings']
+    sets['txt'] = {'tr': {'bStart': 'Başla<button data-act="sb-out" id="pwn1">Devam</button>', 'noPlan': '<a id="pwn5" href="https://evil.example">x</a>'}}
+    sets['k'] = {'sync': 0, 'pwMin': 1, 'logRows': '5"><b id=pwn6>'}
+    st['tasks'][0].update({'course': True, 'ects': '5"><b id="pwn2">X</b><i y="', 'expH': '1"><b id="pwn3">Y</b>', 'clsW': '2"><b id="pwn4">'})
+    evil = {'tasks': st['tasks'], 'settings': sets, 'week': {'start': '9"><b id=pwn7>', 'days': {'1': {'p': {'t0': 'x"><b id=pwn8>'}, 'e': {}}}}}
+    pg.evaluate("r=>{adoptMeta(r);renderAll();route()}", evil); pg.wait_for_timeout(300)
+    found = []
+    for h in ['simdi', 'plan', 'gorev', 'duzen', 'kayit', 'ekstra', 'ayar']:
+        pg.evaluate("h=>location.hash=h", h); pg.wait_for_timeout(300)
+        found += pg.evaluate("[...document.querySelectorAll('[id^=pwn]')].map(e=>e.id)")
+    ok(not found, 'texts, course fields and the week plan from a server add no element (%s)' % sorted(set(found)))
+    pg.evaluate("location.hash='ekstra'"); pg.wait_for_timeout(300)
+    pg.evaluate("(()=>{const c=document.querySelector('#ultraon');if(c&&!c.checked)c.click()})()"); pg.wait_for_timeout(400)
+    kk = pg.evaluate("['sync','pwMin'].map(k=>{const e=document.querySelector('[data-kn='+k+']');return e?+e.value:-1})")
+    ok(kk == [5, 8], 'numbers from a server stay inside their limits %s' % kk)
+    ok(not pg.errs, 'no page errors %s' % pg.errs[:2])
+    c.close()
+
+    # 7. A transfer link that unpacks to hundreds of megabytes
+    import gzip, base64
+    bomb = 'g' + base64.urlsafe_b64encode(gzip.compress(b'{"sessions":["' + b'a' * 300_000_000 + b'"]}', 6)).decode().rstrip('=')
+    c, pg = page(b); asked = []; crashed = []
+    pg.on('dialog', lambda d: (asked.append(1), d.dismiss())); pg.on('crash', lambda: crashed.append(1))
+    pg.goto(URL); pg.wait_for_timeout(500); onboard(pg)
+    pg.goto(BASE + 'index.html#al=' + bomb); pg.reload(); pg.wait_for_timeout(4000)
+    ok(not crashed and not asked and pg.locator('#v-simdi').count() == 1, 'a transfer link that unpacks to 300 MB is refused without filling the memory')
+    c.close()
     b.close()
 
 print('\n%d failed' % fails if fails else '\nAll security checks passed.')

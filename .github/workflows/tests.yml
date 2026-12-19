@@ -37,3 +37,8 @@ jobs:
         run: |
           cd tests
           python security.py
+      - name: Storage full and offline update
+        run: |
+          cd tests
+          python storage_full.py
+          python offline_update.py
