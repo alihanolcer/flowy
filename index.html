@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="tr" data-skin="gokkusagi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IUwNhUQ+Fp5kEI5eBSFE+w/JYcda9HLI2TGAfMIjUDI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-h0L8TCPZvxp1Qo9jbXGxe9q9HacHj7SpM41ErEvgKk0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowy</title>
@@ -163,6 +163,7 @@ input,select,textarea{font-size:16px;min-height:44px;border-radius:10px;border:1
 <style>
 header{padding:18px 0 6px}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}header h1{flex:1 1 auto}header nav{order:2}#editbtn{order:1;display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:6px 12px;min-height:36px}#editbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#editbtn[aria-pressed=true]{background:var(--acc);color:var(--accfg,#fff);border-color:var(--acc)}html.noedit #editbtn{display:none}
+.eo{display:none!important}html.edit .eo{display:flex!important;align-items:center;gap:6px;justify-content:center;margin:6px 0 0}.eo input{width:auto;margin:0}
 .optt{display:none}html.edit .optt{display:inline-flex;justify-self:start;align-self:flex-start;width:max-content;max-width:100%;align-items:center;gap:4px;font-size:12px;padding:2px 10px;min-height:28px;border-radius:999px;margin:4px 0;border:1px dashed var(--acc);background:var(--card);color:var(--ink)}html.edit [data-opt],html.edit #v-simdi [data-blk]{position:relative}html.edit [data-opt]>.optt,html.edit [data-opt]>summary>.optt,html.edit [data-blk]>.optt{position:absolute;top:-14px;inset-inline-end:8px;z-index:3;margin:0;box-shadow:0 1px 4px rgba(0,0,0,.12)}html.edit [data-opt]{margin-top:16px;outline:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:4px;border-radius:8px}html.edit .optoff{opacity:.5}html.edit #v-simdi [data-blk].uhid{display:block!important;opacity:.5}html.edit #v-simdi [data-blk]{outline:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:4px;border-radius:12px}html.edit .view{padding-bottom:110px}#editbar{display:none}#editbar .pri{flex:none}html.edit #editbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;margin:0 auto;max-width:640px;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--acc);box-shadow:0 4px 18px rgba(0,0,0,.15)}
 header h1{font-size:32px;display:flex;align-items:center;gap:10px}
 header h1 svg{width:34px;height:34px}
@@ -253,8 +254,8 @@ html[lang|=tr] #olcsub,html[lang|=tr] #olctip{display:none}#tcards{margin:0 0 10
 </div>
 <p id="ringcap" class="small mut" aria-hidden="true" style="margin:6px 0 0;text-align:center"></p>
 <p id="hint" class="hint" hidden></p>
-<div class="row" id="ctl"></div>
-<div class="stepbox" id="stepbox"><div data-opt="step" data-optc data-optl="firstStep" style="display:grid;gap:4px"><label for="firststep" class="mut small" id="stepl" data-l10n="firstStep">İlk somut adımım</label><input id="firststep" data-l10n-ph="firstStepPh"></div><div id="ifbox" data-opt="ifthen" data-optc data-optl="ifThen" style="display:grid;gap:4px;margin-top:8px"><label for="ifthen" class="mut small" data-l10n="ifThen">Bir engel çıkarsa…</label><input id="ifthen" data-l10n-ph="ifThenPh"></div><p class="mut small" id="lastnext" hidden></p></div>
+<div class="row" id="ctl"></div><label class="eo small"><input type="checkbox" data-sw="cancelOn"><span data-l10n="cancelOn">Bitir’in yanında “İptal et” düğmesini göster</span></label>
+<div class="stepbox" id="stepbox"><div data-opt="step" data-optc data-optl="firstStep" style="display:grid;gap:4px"><label for="firststep" class="mut small" id="stepl" data-l10n="firstStep">İlk somut adımım</label><input id="firststep" data-l10n-ph="firstStepPh"></div><div id="ifbox" data-opt="ifthen" data-optc data-optl="ifThen" style="display:grid;gap:4px;margin-top:8px"><label for="ifthen" class="mut small" data-l10n="ifThen">Bir engel çıkarsa…</label><input id="ifthen" data-l10n-ph="ifThenPh"></div><label class="eo small" style="justify-content:flex-start"><input type="checkbox" data-sw="prepCount"><span data-l10n="prepOn">Bu alanları doldururken geçen süre odağa sayılsın</span></label><p class="mut small" id="lastnext" hidden></p></div>
 <div id="needbox" data-opt="feel" data-optc data-optl="nvPre" hidden></div>
 <p id="runstep" hidden></p>
 <div class="chips" id="types" hidden>
@@ -1059,7 +1060,7 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.c
  const mv=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY),o=el&&el.closest('#tcards .tcedit li');if(!o||o===li)return;const r=o.getBoundingClientRect();ul.insertBefore(li,ev.clientY<r.top+r.height/2?o:o.nextSibling)};
  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);li.classList.remove('drag');const ids=[...ul.children].map(n=>n.dataset.tid);if(ids.join()!==visTasks().map(x=>x.id).join()){tcOrder(ids);save(true);renderAll()}};
  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
-function renderNow(){bkRem();renderSugg();
+function renderNow(){bkRem();renderSugg();document.querySelectorAll('[data-sw]').forEach(e=>e.checked=S.settings[e.dataset.sw]!==false);
  const cur=S.run?S.run.task:(S.last&&task(S.last)&&!task(S.last).off&&!task(S.last).hideNow?S.last:(cardOrder()[0]||visTasks()[0])?.id);
  const sel=$('#task');sel.innerHTML=taskOptions(cur);sel.disabled=!!S.run;renderCards(cur);
  let h='';
@@ -2027,6 +2028,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const el=e.target,d=el.dataset,st=S.settings;
+ if(d.sw){st[d.sw]=el.checked;save(true);renderNow();tick();return}
  if(el.id==='prepon'){st.prepCount=el.checked;save(true);tick();return}
  if(el.id==='cancelon'){st.cancelOn=el.checked;save(true);renderNow();return}
  if(el.id==='endrun'||el.id==='endrunset'){S.settings.endRun=el.checked;save(true);const o=$(el.id==='endrun'?'#endrunset':'#endrun');if(o)o.checked=el.checked;tick();return}
