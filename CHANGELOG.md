@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.20c
+- Amharca ve Hausaca metinler erkeğe hitap ediyordu (Amharca "ትችላለህ", Hausaca "ka"). Artık Amharcada kibar "እርስዎ" biçimi (düğmeler dahil), Hausacada çoğul "ku" kullanılıyor. · Amharic and Hausa texts addressed the reader as male (Amharic "ትችላለህ", Hausa "ka"). They now use the polite "እርስዎ" form in Amharic (buttons included) and the plural "ku" in Hausa.
+
 ## 2026.12.20b
 - Güvenlik: eşitleme sunucusundan gelen kendi metinler, sayılar, ders alanları ve haftalık plan artık sayfaya işaretleme (HTML) ekleyemiyor ve sınırlarının dışına çıkamıyor; aktarma bağlantısı açılırken 60 MB'ta duruyor; tanınmayan tema ve yazı boyutu değerleri yok sayılıyor. · Security: own texts, numbers, course fields and the week plan from a sync server can no longer add markup to the page or leave their limits; a transfer link stops unpacking at 60 MB; unknown theme and text-size values are ignored.
 - Tarayıcının kayıt alanı dolunca bir kez uyarı çıkıyor, değişiklikler günlük kopyaya yazılıyor ve bir sonraki açılışta geri geliyor (eskiden sessizce kayboluyordu). · When the browser's storage is full, a message shows once, changes go to the daily copy and come back at the next start (they used to be lost without a word).

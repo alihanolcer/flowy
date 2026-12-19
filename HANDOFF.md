@@ -73,6 +73,7 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- **Sürüm 2026.12.20c çıktı** (Alihan onayladı, 20 Aralık): Amharca (`am`) ve Hausaca (`ha`) metinler eril tekil hitaptan cinsiyetsiz hitaba geçti: Amharcada kibar "እርስዎ" (ይችላሉ, -ዎ, düğmelerde ይጀምሩ/ያክሉ gibi kibar emir), Hausacada çoğul "ku" (kuna, -nku, kuka). Yeni çeviri yazarken bu biçimler kullanılmalı. Arapçada `-ك` yazımı iki cinsiyete de okunabildiği için değişmedi; yalnız emir kipleri (اختر، ابدأ) eril, arayüzlerde yaygın olan bu. İbranice zaten cinsiyetsiz. Bu iki dile anadili konuşan biri yine bakmalı.
 - **20 Aralık, sürümsüz (ikinci hesap, yama olarak geldi): verimlilik + güvenlik turu.** Alihan'ın kuralı: güvenlik taraması işin **en sonunda**, kodun son hâli üzerinde (AI-GUIDE kural 12).
   - Önce ölçüldü: 8000 oturumla bile sekme geçişi ≤50 ms, boşta 3 ms/10 sn, çalışırken 8–12 ms/10 sn. Büyük bir hız sorunu yok.
   - **Depo dolunca veri kaybı kapandı:** `save()` `localStorage` hatasını sessizce yutuyordu (iPhone Safari'de ~5 MB). Artık `qFull()` bir kez uyarıyor (`qFullT`/`qFullP`), her kayıt IndexedDB günlük kopyasına da gidiyor, açılışta daha yeni kopya `tabMerge` ile geri alınıyor. Test: `tests/storage_full.py`.
