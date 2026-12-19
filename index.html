@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 <html lang="tr" data-skin="gokkusagi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KKPC9PKAPTmXEYtnePBohn73GsSiPZcsBw2Sc2YSB2o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QVc5NnLupgN217U+7GbudLKLZVyhuR6sSgy+MISTuJc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowy</title>
@@ -1681,7 +1681,7 @@ function renderOnb(){const ST=obSteps();if(OB.step>=ST.length)OB.step=ST.length-
  else{const on=new Set(guideT()),li=([i,k])=>`<li><span class="obgi" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO[i]}</svg></span><span>${esc(t(k))}</span></li>`;
   h=`<h2>${esc(t('obGuide'))}</h2><ol class="obgl">${[['timer','obG1'],['cup','obG2'],['prog','obG3'],['gear','obG4']].map(li).join('')}${GTOP.filter(x=>on.has(x[0])).map(([id,ic,,,line])=>li([ic,line])).join('')}</ol><p class="small mut" style="margin:10px 0">${esc(t('guideAsk'))}</p><div class="bxg gtg" role="group" aria-label="${esc(t('guideAsk'))}">${GTOP.map(([id,ic,lab,desc])=>`<button class="opt2" data-act="ob-gt" data-v="${id}" aria-pressed="${on.has(id)}"${sel(on.has(id))}><b>${on.has(id)?'✓ ':''}${esc(t(lab))}</b><small>${esc(t(desc))}</small></button>`).join('')}</div>`}
  const last=OB.step===ST.length-1,first=OB.step===0,skipOk=!OB.only&&OB.step<=1;
- h+=`<div class="row" style="justify-content:space-between;margin-top:16px">${skipOk?`<button data-act="ob-skip">${esc(t('obSkip'))}</button>`:first?'<span></span>':`<button data-act="ob-back">${esc(t('obBack'))}</button>`}<span class="row" style="gap:8px">${id==='tips'&&!OB.det?`<button data-act="ob-tipskip">${esc(t('obSkip'))}</button>`:''}<button class="pri" data-act="${last?'ob-done':'ob-next'}">${esc(t(last?'obDone':id==='hi'&&!OB.only?'obStart':'obNext'))}</button></span></div>`+(id==='tips'&&OB.need&&S.settings.tips==null?`<p class="small" role="status" style="margin:8px 0 0">${esc(t('obTipsNeed'))}</p>`:'');
+ h+=`<div class="row" style="justify-content:space-between;margin-top:16px">${first?(skipOk?`<button data-act="ob-skip">${esc(t('obSkip'))}</button>`:'<span></span>'):`<button data-act="ob-back">${esc(t('obBack'))}</button>`}<span class="row" style="gap:8px">${skipOk&&!first?`<button data-act="ob-skip">${esc(t('obSkip'))}</button>`:''}${id==='tips'&&!OB.det?`<button data-act="ob-tipskip">${esc(t('obSkip'))}</button>`:''}<button class="pri" data-act="${last?'ob-done':'ob-next'}">${esc(t(last?'obDone':id==='hi'&&!OB.only?'obStart':'obNext'))}</button></span></div>`+(id==='tips'&&OB.need&&S.settings.tips==null?`<p class="small" role="status" style="margin:8px 0 0">${esc(t('obTipsNeed'))}</p>`:'');
  if(ST.length>2)h+=`<div class="dots" aria-hidden="true">${ST.map((x,i)=>`<i class="${i===OB.step?'on':''}"></i>`).join('')}</div>`;
  b.innerHTML=h;const h2=b.querySelector('h2');if(h2)h2.id='onbh';
  const ni=$('#obnames');if(ni)ni.oninput=()=>{OB.names=ni.value;OB.wh={}};
@@ -1689,7 +1689,7 @@ function renderOnb(){const ST=obSteps();if(OB.step>=ST.length)OB.step=ST.length-
  const ol=$('#oblang');if(ol)ol.onchange=()=>{const b4=defNames(),v=ol.value;S.settings.lang=v;lang=v==='tr'?'tr':'en';save(true);loadLx(v).then(()=>{renameDefaults(b4);renderAll();route();if(OB)renderOnb()})};
  b.querySelectorAll('[data-ci]').forEach(el=>el.oninput=()=>{const c=OB.crs[+el.dataset.ci];c[el.dataset.cf]=el.value;OB.wh={}});
  b.querySelectorAll('[data-wh]').forEach(el=>el.oninput=()=>{if(el.value.trim()==='')delete OB.wh[el.dataset.wh];else OB.wh[el.dataset.wh]=Math.max(0,+el.value||0);const p=$('#obsum');if(p)p.textContent=obSumT(obList(),OB.days==='all'?7:5)})}
-function obAct(a,el){if(!OB)return;if(a==='ob-skip'){if(!OB.only)obSkipSetup();closeOnb();return}if(a==='ob-next'){OB.step++;renderOnb();$('#onbbox').scrollTop=0;return}if(a==='ob-back'){OB.step--;renderOnb();return}
+function obAct(a,el){if(!OB)return;if(a==='ob-skip'){if(!OB.only)obSkipSetup();closeOnb();return}if(a==='ob-next'){OB.step++;renderOnb();$('#onbbox').scrollTop=0;return}if(a==='ob-back'){if(OB.prev){OB.prev=false;renderOnb();return}const ST=obSteps();if(ST[OB.step]==='tips'&&OB.det){OB.det=false;renderOnb();return}OB.step--;renderOnb();return}
  if(a==='ob-k'){const k=el.dataset.k;OB.kinds.has(k)?OB.kinds.delete(k):OB.kinds.add(k);OB.names=null;OB.wh={}}
  else if(a==='ob-crsadd'){OB.crs.push({n:'',e:'',h:''})}
  else if(a==='ob-d')OB.days=el.dataset.v;else if(a==='ob-r')OB.rule=el.dataset.v;else if(a==='ob-bdet')OB.brkDet=true;
@@ -2169,7 +2169,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  S.settings.keys={...KEYDEF};S.settings.keyRate=true;S.settings.keysOn=true;KCAP=null;keyMsg('');save(true);renderKeys()});
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target;
- if(!$('#onb').hidden){if(e.key==='Escape'&&OB&&OB.only)closeOnb();return}
+ if(!$('#onb').hidden){if(e.key==='Escape'&&OB&&OB.prev){OB.prev=false;renderOnb()}else if(e.key==='Escape'&&OB&&OB.only)closeOnb();return}
  if(e.key==='Escape'){$('#banner').hidden=true;return}
  if(tg.closest&&tg.closest('input,textarea,select,button,[contenteditable]'))return;
  if($('#v-simdi').hidden)return;
