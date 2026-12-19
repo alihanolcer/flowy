@@ -16,3 +16,5 @@ Kapsananlar · Covered: tanıtım etiketi ve noktalar, odak/bölünme/yenileme/m
 GitHub Actions bu testleri her push ve çekme isteğinde çalıştırır (`.github/workflows/tests.yml`). · GitHub Actions runs these tests on every push and pull request (`.github/workflows/tests.yml`).
 
 `security.py`: gerçek saldırılar (oda, yedek, bağlantılar, çeviri, çerçeve, sunucudan gelen veri, şişen aktarma bağlantısı). `storage_full.py`: tarayıcı deposu dolunca kayıt kaybolmuyor. `offline_update.py`: güncelleme yarıda kalırsa çevrimdışı kopya bozulmuyor. · `security.py`: real attacks (room, backup, links, translations, framing, data from a server, an oversized transfer link). `storage_full.py`: nothing is lost when the browser's storage is full. `offline_update.py`: an update that stops halfway leaves the offline copy working.
+
+`course_fields.py`: Plan → Görevler'de ders saatleri gün gün dakika olarak giriliyor, alan kilitlenmiyor, haftalık toplam güncelleniyor. · Plan → Tasks: class time is entered per day in minutes, the boxes never lock, the weekly total updates.

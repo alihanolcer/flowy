@@ -43,3 +43,4 @@ jobs:
           python storage_full.py
           python offline_update.py
           python transfer.py
+          python course_fields.py

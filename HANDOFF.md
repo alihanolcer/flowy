@@ -73,6 +73,7 @@ Merhaba Claude. Alihan Ölçer'in açık kaynak odak sayacı **Flowy** üzerinde
 
 ## Bu oturumda bitenler (GitHub'da)
 
+- **Sürüm 2026.12.20d çıktı** (Alihan onayladı, 20 Aralık): `renderTasks()`'ta `data-cw` (haftalık saat) kutusu kaldırıldı; gün gün dakika kutuları (`data-cc`) hep görünür, toplam `#ctot-<id>` / `clsTot()` ile, `rCrs()` günceller (artık tüm listeyi yeniden çizmiyor, odak kalıyor). Eski `clsW` `clsW()` içinde yedek olarak sayılmaya devam ediyor. Yeni metinler `crsDaysL`, `crsClsTot` (ders bölümü zaten başka dillere çevrilmemiş). Test: `tests/course_fields.py`. Açık: rehberdeki ders sorusu (`obCrs…`) hâlâ haftalık saat soruyor; Alihan'a sorulabilir.
 - **Sürüm 2026.12.20c çıktı** (Alihan onayladı, 20 Aralık): Amharca (`am`) ve Hausaca (`ha`) metinler eril tekil hitaptan cinsiyetsiz hitaba geçti: Amharcada kibar "እርስዎ" (ይችላሉ, -ዎ, düğmelerde ይጀምሩ/ያክሉ gibi kibar emir), Hausacada çoğul "ku" (kuna, -nku, kuka). Yeni çeviri yazarken bu biçimler kullanılmalı. Arapçada `-ك` yazımı iki cinsiyete de okunabildiği için değişmedi; yalnız emir kipleri (اختر، ابدأ) eril, arayüzlerde yaygın olan bu. İbranice zaten cinsiyetsiz. Bu iki dile anadili konuşan biri yine bakmalı.
 - **20 Aralık, sürümsüz (ikinci hesap, yama olarak geldi): verimlilik + güvenlik turu.** Alihan'ın kuralı: güvenlik taraması işin **en sonunda**, kodun son hâli üzerinde (AI-GUIDE kural 12).
   - Önce ölçüldü: 8000 oturumla bile sekme geçişi ≤50 ms, boşta 3 ms/10 sn, çalışırken 8–12 ms/10 sn. Büyük bir hız sorunu yok.

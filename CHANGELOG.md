@@ -2,6 +2,9 @@
 
 Her sürüm `versions/` klasöründe tek dosya olarak da durur. · Every version is also kept as a single file in `versions/`.
 
+## 2026.12.20d
+- Plan → Görevler: "Haftada derste (saat)" kutusu kaldırıldı (gün gün dakika yazılınca kilitleniyordu). Ders saatleri gün gün dakika olarak yazılıyor, kutular hep açık, haftalık toplam altında görünüyor; eski haftalık saat bilgisi kaybolmuyor. · Plan → Tasks: the "In class per week (hours)" box is gone (it locked once days were filled). Class time is entered per day in minutes, the boxes are always open and the weekly total shows below them; an earlier weekly-hours value still counts.
+
 ## 2026.12.20c
 - Amharca ve Hausaca metinler erkeğe hitap ediyordu (Amharca "ትችላለህ", Hausaca "ka"). Artık Amharcada kibar "እርስዎ" biçimi (düğmeler dahil), Hausacada çoğul "ku" kullanılıyor. · Amharic and Hausa texts addressed the reader as male (Amharic "ትችላለህ", Hausa "ka"). They now use the polite "እርስዎ" form in Amharic (buttons included) and the plural "ku" in Hausa.
 

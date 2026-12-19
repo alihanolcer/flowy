@@ -423,6 +423,8 @@
     "crsClsL": "In class per week (hours)",
     "crsCalc": "{0} ECTS → ~{1} h of work a week\n− {2} h in class\n= ~{3} h a week outside class",
     "crsDaysQ": "Enter class times day by day?",
+    "crsDaysL": "Minutes in class on each day",
+    "crsClsTot": "In class per week: {0}",
     "crsDaysP": "In minutes. Then the Week plan takes class time out of that day’s free time.",
     "crsHelpT": "What are ECTS and the expected time?",
     "crsHelp": "ECTS credits show how much work a course takes. 1 ECTS is about 25–30 hours of work; Flowy uses the middle, 27.5. A term is about 16 weeks, so a 6-ECTS course is about 10 hours of work a week. Part of that is spent in class; the rest is the study expected outside class. Think of it as an official upper estimate; if it doesn’t fit you, enter your own estimate under the course. In Week, “Weekly total” shows this expected time for each course as a thin line.",
