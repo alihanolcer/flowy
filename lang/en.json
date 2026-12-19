@@ -357,7 +357,7 @@
     "obCrsH": "In class (h/week)",
     "obCrsAdd": "Add a course",
     "obWeekT": "How much time a week would you like for each?",
-    "obWeekP": "In hours. A realistic number is enough; Flowy splits it over the days. You can change it later in Plan.",
+    "obWeekP": "In hours. The faded numbers are only examples; a task you leave empty gets no target. Flowy splits what you enter over the days, and you can change it later in Plan.",
     "obWeekC": " expected ~{0} h",
     "obHw": "h/week",
     "obWeekSum": "In total {0} a week, about {1} a day.",
